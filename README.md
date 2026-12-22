@@ -2,7 +2,7 @@
 
 How many squared neurons does a network need to output the exact one-hot vector of $a+b \bmod p$? This is open problem [MAIS-O62](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O62.md). The best published lower bound is about $1.5p$, and the best known circuits use about $2p$. This repository raises the lower bound to about $1.75p$, with a proof checked in Lean 4, and to about $1.83p$ if one more lemma holds.
 
-**[Read the paper](PAPER.md)** · **[Interactive explainer](site/index.html)** ([live](DEMO_URL)) · discussion on [MAIS #94](https://github.com/Math-for-AI-Safety/MAIS/issues/94)
+**[Read the paper](PAPER.md)** · **[Interactive explainer](site/index.html)** ([live](https://mais-o62-width-production.up.railway.app)) · discussion on [MAIS #94](https://github.com/Math-for-AI-Safety/MAIS/issues/94)
 
 ## What is claimed, and how it is checked
 
