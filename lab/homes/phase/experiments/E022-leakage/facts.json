@@ -1,0 +1,182 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 5,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:14:02Z",
+    "by": "runner-E022",
+    "unit": "marked pairs at most per row",
+    "sha256": "cc5e6de33710e6d8715f370e6730d8bc00cc0a5f6e790ca4eaa6045831fe4be3"
+   }
+  ]
+ },
+ "predicted_rate": {
+  "versions": [
+   {
+    "value": 3.6,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:14:02Z",
+    "by": "runner-E022",
+    "unit": "leading lower bound per frequency pair",
+    "sha256": "cc5e6de33710e6d8715f370e6730d8bc00cc0a5f6e790ca4eaa6045831fe4be3"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 5,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:15:15Z",
+    "by": "runner-E022",
+    "unit": "marked frequency pairs per row at most",
+    "sha256": "30e1becde74abe49cd266bdcac6eac2a03a8abf4ff01952009448e64a8777103"
+   }
+  ]
+ },
+ "rate": {
+  "versions": [
+   {
+    "value": 3.6,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:15:15Z",
+    "by": "runner-E022",
+    "unit": "leading lower bound per frequency pair",
+    "sha256": "30e1becde74abe49cd266bdcac6eac2a03a8abf4ff01952009448e64a8777103"
+   }
+  ]
+ },
+ "minimum_marks": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:15:15Z",
+    "by": "runner-E022",
+    "unit": "doubled error per eligible component at least",
+    "sha256": "30e1becde74abe49cd266bdcac6eac2a03a8abf4ff01952009448e64a8777103"
+   }
+  ]
+ },
+ "lower_3": {
+  "versions": [
+   {
+    "value": 4,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:15:15Z",
+    "by": "runner-E022",
+    "unit": "neurons at least",
+    "sha256": "30e1becde74abe49cd266bdcac6eac2a03a8abf4ff01952009448e64a8777103"
+   }
+  ]
+ },
+ "lower_5": {
+  "versions": [
+   {
+    "value": 8,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:15:15Z",
+    "by": "runner-E022",
+    "unit": "neurons at least",
+    "sha256": "30e1becde74abe49cd266bdcac6eac2a03a8abf4ff01952009448e64a8777103"
+   }
+  ]
+ },
+ "lower_7": {
+  "versions": [
+   {
+    "value": 12,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:15:15Z",
+    "by": "runner-E022",
+    "unit": "neurons at least",
+    "sha256": "30e1becde74abe49cd266bdcac6eac2a03a8abf4ff01952009448e64a8777103"
+   }
+  ]
+ },
+ "lower_9": {
+  "versions": [
+   {
+    "value": 15,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:15:15Z",
+    "by": "runner-E022",
+    "unit": "neurons at least",
+    "sha256": "30e1becde74abe49cd266bdcac6eac2a03a8abf4ff01952009448e64a8777103"
+   }
+  ]
+ },
+ "lower_11": {
+  "versions": [
+   {
+    "value": 19,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:15:15Z",
+    "by": "runner-E022",
+    "unit": "neurons at least",
+    "sha256": "30e1becde74abe49cd266bdcac6eac2a03a8abf4ff01952009448e64a8777103"
+   }
+  ]
+ },
+ "lower_13": {
+  "versions": [
+   {
+    "value": 23,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:15:15Z",
+    "by": "runner-E022",
+    "unit": "neurons at least",
+    "sha256": "30e1becde74abe49cd266bdcac6eac2a03a8abf4ff01952009448e64a8777103"
+   }
+  ]
+ },
+ "lower_15": {
+  "versions": [
+   {
+    "value": 26,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:15:15Z",
+    "by": "runner-E022",
+    "unit": "neurons at least",
+    "sha256": "30e1becde74abe49cd266bdcac6eac2a03a8abf4ff01952009448e64a8777103"
+   }
+  ]
+ },
+ "lower_17": {
+  "versions": [
+   {
+    "value": 30,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:15:15Z",
+    "by": "runner-E022",
+    "unit": "neurons at least",
+    "sha256": "30e1becde74abe49cd266bdcac6eac2a03a8abf4ff01952009448e64a8777103"
+   }
+  ]
+ },
+ "lower_25": {
+  "versions": [
+   {
+    "value": 44,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:15:15Z",
+    "by": "runner-E022",
+    "unit": "neurons at least",
+    "sha256": "30e1becde74abe49cd266bdcac6eac2a03a8abf4ff01952009448e64a8777103"
+   }
+  ]
+ },
+ "lower_31": {
+  "versions": [
+   {
+    "value": 55,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:15:15Z",
+    "by": "runner-E022",
+    "unit": "neurons at least",
+    "sha256": "30e1becde74abe49cd266bdcac6eac2a03a8abf4ff01952009448e64a8777103"
+   }
+  ]
+ }
+}

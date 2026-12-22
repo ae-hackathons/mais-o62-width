@@ -1,0 +1,2 @@
+{"id": "V038", "target": "E017", "kind": "result", "time": "2026-12-18T22:55:12Z", "by": "runner-E017"}
+{"close": {"verdict": "pass", "by": "critic-E017", "why": "H1 and exploratory H2 follow on paper. Density forces nonzero entries and distinct nodes. The multiplier argument handles common zeros, and the pole contradiction uses degree at most 2d−2 on 2d−1 nodes. All three controls and fact sources check out. Dense feasibility and dimensions one and two remain open. No Lean verification."}, "time": "2026-12-18T22:55:49Z"}

@@ -1,0 +1,158 @@
+{
+ "schema": 2,
+ "id": "E019",
+ "home": "phase",
+ "slug": "split",
+ "title": "Can two active pairs or disconnected supports survive at seven?",
+ "template": "theory",
+ "narrative": "N03",
+ "secondary": [],
+ "serves": [
+  "N03.C6"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "A singleton component leaks its doubled harmonic. A tight joint support for two planes may also be unable to cancel its missing frequency.",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "V041 passed both exclusions, including the degenerate products and zero coefficients. The unrestricted minimum at seven remains open.",
+ "next": "Combine with the separate eight-row remainder audit only after independent review. Examine the connected case.",
+ "question": "Can a smallest deficient pair of subspaces leave exactly two active pairs, or three with a disconnected graph of output supports?",
+ "why": "Excluding these cases tests how a smaller circuit would have to mix the three Fourier planes.",
+ "design": "Audit the earlier support sketches using the projection and minimal pair of E016. Check singleton components, dependent remainder rows, partial supports and cancellation on each input separately. Compare with the four-square pure block and the eight-unit network at five.",
+ "kill": "A verified fit with an excluded pattern refutes that exclusion. A gap in a rank, zero-set or offset step leaves the affected conclusion open.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E019",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "Exact real quadratic one-hot adder at seven, width twelve, no free output bias. Remove a column with nonzero sum by E003 and classify a dimension-minimizing pair as in E016.",
+  "assumptions": "Both input tables arbitrary. All choices of projection and all minimizing pairs. Edges mean overlapping projected output supports among the rows retained by that pair.",
+  "prediction": "Zero fits with exactly two active pairs. Zero fits with three active pairs split across two or three components.",
+  "data_for_check": "A paper proof for every pattern. Audit degenerate products, one-sided rows and the full and partial support cases. Obtain independent review and confirm positive controls."
+ },
+ "answers": {
+  "track": "Exact neural representation and interpretation of output mixing.",
+  "novel": "The proposed support restrictions build on E016. No priority claim.",
+  "demo": "Trace which rows carry each pair. A component with too few rows has to get a correction from somewhere else."
+ },
+ "plain": {
+  "one_line": "Check every two-pair case and every disconnected three-pair case at width twelve.",
+  "findings": [
+   "At width twelve, the restricted readout must use either one frequency pair or three connected pairs. No two-pair pattern works."
+  ],
+  "running": [],
+  "limits": [
+   "Paper audit only. One pair and three connected pairs require separate arguments."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Zero width-twelve exact fits at seven admit an E016 projection and minimizing subspace pair with exactly two active frequency pairs.",
+   "claim": "N03.C6",
+   "prior": 0.84,
+   "sense": "supports",
+   "status": "holds",
+   "result": "No two-pair configurations",
+   "qualifier": "Any minimizing subspaces after projection",
+   "evidence": [
+    "observed",
+    "joint_rows",
+    "remainder",
+    "kernel",
+    "mixed_control"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T23:01:12Z",
+   "registered_at": "2026-12-18T22:57:19Z",
+   "post_hoc": false
+  },
+  {
+   "id": "H2",
+   "statement": "Zero width-twelve exact fits at seven admit three active frequency pairs with disconnected supports under an E016 projection and minimizing subspace pair.",
+   "claim": "N03.C6",
+   "prior": 0.92,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Every three-pair graph is connected",
+   "qualifier": "Conditional on a width-twelve fit",
+   "evidence": [
+    "observed_split",
+    "pure_control"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T23:01:12Z",
+   "registered_at": "2026-12-18T22:57:19Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "Specify both forbidden cases, the definition of active and the positive controls before the check.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Test zero for each specified pattern. Check the pure four-row block and the mixed circuit at five.",
+   "at": "2026-12-18T22:57:19Z",
+   "started": "2026-12-18T22:57:19Z"
+  },
+  {
+   "step": 1,
+   "question": "Do the case counts, cancellation arguments and positive controls survive the audit?",
+   "cost": "varies",
+   "go": "Confirm each exclusion only if every subcase has a proof, the positive controls pass and independent review finds no unresolved blocker.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Both patterns excluded on paper. The connected two-pair case uses a pairing on the remaining nonzero rows. Independent review requested.",
+   "at": "2026-12-18T22:59:17Z",
+   "started": "2026-12-18T22:57:19Z"
+  }
+ ],
+ "validity": {
+  "extra:controls": {
+   "result": "pass",
+   "note": "The pure four-row block exceeds tightness. At five an offset reenters the doubled marginal.",
+   "at": "2026-12-18T22:59:17Z"
+  },
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "Any projection and any minimizing subspace pair, real tables including zero products. Minimality follows by adjoining a constant and using E016.",
+   "at": "2026-12-18T22:59:17Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T22:55:41Z",
+ "registered": "2026-12-18T22:57:19Z",
+ "done_at": "2026-12-18T23:01:12Z",
+ "sessions": [],
+ "reached": "done"
+}

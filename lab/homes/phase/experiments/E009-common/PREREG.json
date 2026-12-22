@@ -1,0 +1,37 @@
+{
+ "registered_at": "2026-12-18T22:05:12Z",
+ "by": "runner-E009",
+ "question": "Can an optimal five-residue adder keep its mixed left and right units disjoint?",
+ "kill": "A width-eight fit with disjoint sets of mixed input tables refutes the claim. A missing case or an unproved rank assertion makes the proof incomplete.",
+ "design": "Audit a pre-existing exploratory argument using Fourier coefficients, a kernel dimension count and a cubic obstruction. Include mismatched, one-sided, offset and inactive units.",
+ "design_fields": {
+  "model": "Arbitrary real tables and readout. Width eight, one-hot addition modulo five, no free bias.",
+  "assumptions": "Mixed means both nontrivial Fourier pairs have nonzero coefficients in a single table. Only exact fits. E005 minimality and the E004 cubic lemma may be reused.",
+  "prediction": "Zero exact fits without an active neuron with both input tables mixed.",
+  "data_for_check": "Paper reduction to restricted kernels, cubic direction counts and proportional squares. E002 as positive control. E007 nine-unit pure construction as boundary control."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "Pin a single shared index, real weights, all table shapes and the two boundary controls."
+  },
+  {
+   "step": 1,
+   "question": "Does the disjointness assumption force a contradiction under every support pattern?",
+   "go": "Derive all rank statements and cover active, inactive, mismatched, constant-side and repeated directions. Recheck both controls."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Zero exact width-eight modular adders at five lack an active neuron whose left and right tables each have both nonconstant Fourier pairs.",
+   "claim": "N01.C4",
+   "prior": 0.81,
+   "sense": "supports",
+   "registered_at": "2026-12-18T22:05:12Z"
+  }
+ ],
+ "amendments": []
+}

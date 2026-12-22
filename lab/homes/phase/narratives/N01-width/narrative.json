@@ -1,0 +1,173 @@
+{
+ "schema": 2,
+ "id": "N01",
+ "home": "phase",
+ "slug": "width",
+ "title": "How many neurons must addition use?",
+ "thesis": "The complex multiplication tensor and the unwanted square terms together pin down the minimum width for exact addition modulo five.",
+ "one_line": "Exact addition modulo five takes eight neurons. If each neuron uses a single frequency, it takes nine.",
+ "why": "A width limit can make mixing mandatory, so a search for one interpretable frequency in each hidden unit can miss a correct and optimal circuit.",
+ "kill": "Stop the eight-neuron claim if seven works or eight is excluded. Preserve any certified one-sided bound.",
+ "scope": "MAIS-O62. Real quadratic lookup tables, all one-hot output coordinates, no free bias.",
+ "state": "active",
+ "created": "2026-12-18T21:05:45Z",
+ "objective_version": 1,
+ "budget": {
+  "gpu_hours": 0,
+  "agent_hours": 0,
+  "until": "",
+  "max_experiments": 0
+ },
+ "claims": [
+  {
+   "id": "C1",
+   "statement": "Eight real quadratic neurons suffice for exact addition modulo five.",
+   "role": "core",
+   "scope": "MAIS-O62 at p=5",
+   "general": false,
+   "strength_bar": {
+    "min_seeds": 0
+   },
+   "still_needed": "",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T21:06:00Z"
+  },
+  {
+   "id": "C2",
+   "statement": "Seven real quadratic neurons cannot compute exact addition modulo five.",
+   "role": "core",
+   "scope": "MAIS-O62 at p=5",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "Lean verified the lower bound in E005. The default rule requires three random seeds. Deductive proofs use none.",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T21:06:00Z"
+  },
+  {
+   "id": "C3",
+   "statement": "Every exact width-eight fit at five uses a neuron outside the single-frequency form.",
+   "role": "supporting",
+   "scope": "Two input tables per neuron, constants allowed, MAIS-O6 frequency definition only.",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "E007 verifies the stronger two-sided result in Lean. The default evidence rule still requires three seeds.",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T21:11:30Z"
+  },
+  {
+   "id": "C4",
+   "statement": "In every exact width-eight adder at five, one active neuron mixes both frequency pairs on both input sides simultaneously.",
+   "role": "supporting",
+   "scope": "",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "E013 verifies the common witness in Lean. The empirical seed rule expects three random seeds. The proof uses none.",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T22:03:57Z"
+  },
+  {
+   "id": "C5",
+   "statement": "The minimum number of neurons mixing both input tables in an exact width-eight fit at five is three.",
+   "role": "supporting",
+   "scope": "",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "E013 verifies the sharp count in Lean, including the zero case and matching example. The empirical rule expects three seeds.",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T22:10:30Z"
+  },
+  {
+   "id": "C6",
+   "statement": "For q=(5^r−1)/4, exact addition in the vector group of dimension r over five elements requires exactly 1+7q neurons.",
+   "role": "supporting",
+   "scope": "Positive dimension, real quadratic lookup tables, all one-hot coordinates and no free output bias.",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "V053 audited the paper lower bound. The matching construction has Lean verification. Full vector optimality awaits formalization.",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T23:20:57Z"
+  },
+  {
+   "id": "C7",
+   "statement": "At the minimum width for those vector groups, the minimum number of active neurons mixing both input tables is exactly 3q.",
+   "role": "supporting",
+   "scope": "Mixing means more than one nonconstant conjugate character pair in each of the two tables.",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "V053 and V058 audited the paper lower bound and the equality case. Lean verifies attainment. The empirical seed requirement remains unchanged.",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T23:20:57Z"
+  },
+  {
+   "id": "C8",
+   "statement": "For every dimension r over five elements, Lean verifies a one-hot vector adder of width 1+7q with exactly 3q simultaneous mixers, where q=(5^r−1)/4.",
+   "role": "supporting",
+   "scope": "",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "V056 independently rebuilt the Lean proof for all dimensions. The default seed rule still applies to the ledger.",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T23:27:18Z"
+  }
+ ],
+ "arc": [
+  "C1",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C6",
+  "C7",
+  "C8"
+ ],
+ "history": [
+  {
+   "time": "2026-12-18T21:05:45Z",
+   "version": 1,
+   "thesis": "The complex multiplication tensor and the unwanted square terms together pin down the minimum width for exact addition modulo five.",
+   "reason": "seeded"
+  }
+ ],
+ "state_history": [
+  {
+   "time": "2026-12-18T21:05:45Z",
+   "state": "seed",
+   "reason": "seeded",
+   "by": "director-phase"
+  },
+  {
+   "time": "2026-12-18T21:06:44Z",
+   "state": "active",
+   "reason": "its first experiment was registered",
+   "by": "runner-E002"
+  }
+ ],
+ "parent": "",
+ "merged_into": "",
+ "pinned": false,
+ "rescored_version": 1
+}

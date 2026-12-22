@@ -1,0 +1,10 @@
+mode=only2b p=7 a=1 b=2 q=[4, 3] sides=LR trials=10 seed=3 time=47s  genuine=10  min res=1.69e-15
+  res=1.7e-15 |V|=2.2e+00 smin=5.6e-01 supp a/b/ov=3/7/3 min|y|=3.4e-19 min|v|=2.5e-19 #y0=3 #v0=3 sameZ=True
+  res=2.0e-15 |V|=2.9e+00 smin=5.6e-01 supp a/b/ov=3/7/3 min|y|=1.9e-19 min|v|=7.5e-20 #y0=3 #v0=3 sameZ=True
+  res=2.2e-15 |V|=5.3e+01 smin=5.6e-01 supp a/b/ov=3/7/3 min|y|=2.4e-18 min|v|=4.4e-18 #y0=3 #v0=3 sameZ=True
+  res=2.5e-15 |V|=1.1e+01 smin=5.6e-01 supp a/b/ov=3/7/3 min|y|=2.6e-18 min|v|=2.1e-18 #y0=3 #v0=3 sameZ=True
+  res=4.6e-15 |V|=6.7e-01 smin=7.7e-01 supp a/b/ov=3/4/0 min|y|=7.0e-16 min|v|=3.0e-16 #y0=3 #v0=3 sameZ=True
+  res=7.3e-15 |V|=4.2e+00 smin=5.6e-01 supp a/b/ov=3/7/3 min|y|=1.3e-16 min|v|=7.8e-17 #y0=3 #v0=3 sameZ=True
+  res=8.0e-15 |V|=6.7e-01 smin=6.1e-01 supp a/b/ov=3/4/0 min|y|=2.7e-16 min|v|=6.9e-16 #y0=3 #v0=3 sameZ=True
+  res=1.0e-14 |V|=4.6e+01 smin=5.6e-01 supp a/b/ov=3/7/3 min|y|=1.8e-16 min|v|=1.9e-16 #y0=3 #v0=3 sameZ=True
+  genuine with y and v zero-free (would contradict Case A): 0

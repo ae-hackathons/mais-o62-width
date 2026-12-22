@@ -1,0 +1,139 @@
+{
+ "schema": 2,
+ "id": "E020",
+ "home": "phase",
+ "slug": "ranks",
+ "title": "Must every output pair see mixed input slopes?",
+ "template": "theory",
+ "narrative": "N03",
+ "secondary": [],
+ "serves": [
+  "N03.C7"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "A pure side on an entire support would force both unused right frequencies to occupy the span of the pure side. Their marginal phases may conflict.",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "V044 checked the rank restriction and its mixing corollary. Width twelve remains open.",
+ "next": "Study whether five supporting rows of ranks three and three can satisfy the full marginal equations.",
+ "question": "In a connected three-pair projection at seven, can any readout support have slope rank two on even one input side?",
+ "why": "A rank restriction on each output support goes beyond knowing that mixing is required somewhere in the network.",
+ "design": "Audit a prior exploratory rank argument for each supported pair. If one side has rank two, use the opposite slope span, both marginal identities and the minimum number of remaining products. Check against the four-row pure circuit at seven and the observed support ranks at five.",
+ "kill": "A width-twelve fit with three connected active pairs and rank two on a support refutes the claim. A missing implication or control gives an inconclusive audit.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E020",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "Arbitrary exact real width-twelve quadratic addition at seven without free output bias. Apply any E016 projection and any minimizing pair leaving all three outputs active in one connected component.",
+  "assumptions": "Support uses only readout columns nonzero at that projected pair. Use real rank of centered input tables on those rows. No symmetry, genericity or existence assumption.",
+  "prediction": "Zero instances with a support rank below three on either side. Tightness would imply at least five rows per output pair.",
+  "data_for_check": "Full paper audit with independent review. Verify the positive controls from E002 and E006, the rank transition, the marginal phase equation and all zero patterns."
+ },
+ "answers": {
+  "track": "Interpretability of exact quadratic addition circuits.",
+  "novel": "Extends a local obstruction from E019. No priority claim.",
+  "demo": "Highlight all neurons contributing to one output frequency. A single input frequency has two directions. Test whether the circuit needs more."
+ },
+ "plain": {
+  "one_line": "Determine whether each output pair needs at least three independent centered input slopes on each side in the connected case.",
+  "findings": [
+   "Each output pair uses at least five rows in the connected case. Each side has a neuron mixing that pair with another. The two indices can differ."
+  ],
+  "running": [],
+  "limits": [
+   "Paper audit. This does not establish the existence of a twelve-unit fit."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Zero connected three-pair projections of exact width-twelve adders at seven have centered slope rank below three on either side of any output support.",
+   "claim": "N03.C7",
+   "prior": 0.88,
+   "sense": "supports",
+   "status": "holds",
+   "result": "At least three independent directions per side",
+   "qualifier": "Conditional on three connected active pairs",
+   "evidence": [
+    "observed",
+    "rank_bound",
+    "support_bound",
+    "pure_rows",
+    "pure_rank",
+    "mixed_rows",
+    "mixed_rank"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T23:05:08Z",
+   "registered_at": "2026-12-18T23:03:19Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "Fix the conditional quantifiers, rank threshold and comparison circuits.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Fix any connected three-pair projection and any support. Test three independent directions per side. Use E002 and E006 as controls.",
+   "at": "2026-12-18T23:03:20Z",
+   "started": "2026-12-18T23:03:19Z"
+  },
+  {
+   "step": 1,
+   "question": "Does a rank-two side contradict the marginal and interaction equations, including cases where the other coefficients vanish?",
+   "cost": "varies",
+   "go": "Confirm only with complete coverage of rank two on either side, matching positive controls and independent review.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Rank two forces five rows and two distinct extra lines on the other side. Their coefficients contradict the marginal at frequency four. Independent review pending.",
+   "at": "2026-12-18T23:04:18Z",
+   "started": "2026-12-18T23:03:20Z"
+  }
+ ],
+ "validity": {
+  "extra:controls": {
+   "result": "pass",
+   "note": "Pure blocks have four rows of ranks two and two. Both supports at five use five rows of ranks three and three.",
+   "at": "2026-12-18T23:04:18Z"
+  },
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "Conditional on three connected active pairs. Complementary left slopes at the original pair remain arbitrary.",
+   "at": "2026-12-18T23:04:18Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T23:01:57Z",
+ "registered": "2026-12-18T23:03:19Z",
+ "done_at": "2026-12-18T23:05:08Z",
+ "sessions": [],
+ "reached": "done"
+}

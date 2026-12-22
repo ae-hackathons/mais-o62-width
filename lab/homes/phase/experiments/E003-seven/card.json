@@ -1,0 +1,126 @@
+{
+ "schema": 2,
+ "id": "E003",
+ "home": "phase",
+ "slug": "seven",
+ "title": "Can equality in the tensor rank bound survive the square terms?",
+ "template": "theory",
+ "narrative": "N01",
+ "secondary": [],
+ "serves": [],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "At modulus five, seven units are impossible. The same reasoning gives a stronger lower bound for all odd moduli above three.",
+ "next": "Combine with E002, then formalize the rank lemma and Fourier reduction.",
+ "question": "Must exact quadratic addition modulo five use at least eight units?",
+ "why": "The tensor bound discards square terms. Restoring them could turn a descriptive Fourier interpretation into a necessary constraint.",
+ "design": "Assume an exact seven-unit fit. Analyze all minimal decompositions after double centering, then test the omitted single-input harmonics against the full target. Require a contradiction for every case, with the known modulus-three solution as a negative control.",
+ "kill": "A verified seven-unit exact fit refutes the bound. Any unhandled mixed-frequency or one-sided unit leaves it open.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E003",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "Sum of vector-weighted squares of two real lookup tables, targeting one-hot addition modulo five.",
+  "assumptions": "Real unrestricted tables and outputs. Exact equality on the entire grid. No free output bias. No single-frequency assumption.",
+  "prediction": "Zero feasible seven-unit decompositions. The doubled-frequency obstruction must disappear at modulus three.",
+  "data_for_check": "All Fourier coefficients of the exact target. Check algebraically on the full domain, without sampling or tolerance."
+ },
+ "answers": {
+  "track": "Mechanistic interpretability and harmonic analysis",
+  "novel": "MAIS-O62 records a lower bound of seven. The new target is eight, with no architectural restriction.",
+  "demo": "Show how the unavoidable double-frequency term contradicts the constant one-input average."
+ },
+ "plain": {
+  "one_line": "Test whether the square terms rule out every seven-unit decomposition.",
+  "findings": [
+   "Seven neurons would force three directions in each complex plane. Their squares cannot cancel the second harmonic. This proves the lower bound of eight on paper."
+  ],
+  "running": [],
+  "limits": [
+   "Lean checks the final algebraic contradiction. The Fourier reduction and rank lemma still require human review."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Exactly zero real width-seven fits exist at modulus five, including mixed frequencies and degenerate units.",
+   "claim": "N01.C2",
+   "prior": 0.87,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Zero feasible fits",
+   "qualifier": "Deductive proof, final obstruction checked in Lean",
+   "evidence": [
+    "observed"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T21:09:27Z",
+   "registered_at": "2026-12-18T21:07:17Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "A testable harmonic obstruction for every candidate",
+   "approval": "",
+   "outcome": "pass",
+   "note": "All terms must split into triples. The first block would need three distinct real lines whose complex squares share one real line.",
+   "at": "2026-12-18T21:07:24Z",
+   "started": "2026-12-18T21:07:17Z"
+  },
+  {
+   "step": 1,
+   "question": "Does the obstruction contradict every case while allowing modulus three?",
+   "cost": "varies",
+   "go": "Zero feasible cases by exhaustive algebra and no spurious rejection of three",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Both signed second harmonics vanish only if three distinct real directions occupy two lines. Modulus three allows the offset to cancel the harmonic.",
+   "at": "2026-12-18T21:08:28Z",
+   "started": "2026-12-18T21:07:24Z"
+  }
+ ],
+ "validity": {
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "The proof starts with all real lookup tables and arbitrary output vectors. The projection removes the entire extra unit. Modulus three passes the negative control.",
+   "at": "2026-12-18T21:08:28Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T21:06:00Z",
+ "registered": "2026-12-18T21:07:17Z",
+ "done_at": "2026-12-18T21:09:27Z",
+ "sessions": [],
+ "reached": "done"
+}

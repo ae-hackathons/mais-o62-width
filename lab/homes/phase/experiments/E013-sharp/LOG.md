@@ -1,0 +1,27 @@
+# E013 log
+
+Append-only. One line per event, written by `lab.py log`.
+
+- 2026-12-18 22:30Z · Hunch · Hunch: Use the complementary sets where one frequency vanishes to reuse the verified cubic profile bound for the zero case. [by director-phase]
+- 2026-12-18 22:31Z · Registered · H1, H2 registered with priors 0.78, 0.77. Kill: Any exact width-eight fit with fewer than three common rows refutes sharpness. A formal endpoint with extra assumptions or a failed rebuild leaves verification incomplete. [by runner-E013]
+- 2026-12-18 22:31Z · Launch · step 0 started: Derive the prediction [by runner-E013]
+- 2026-12-18 22:31Z · Fact · E013:predicted = 0 · source PREREG.json [by runner-E013]
+- 2026-12-18 22:31Z · Fact · E013:predicted_count = 3 · source PREREG.json [by runner-E013]
+- 2026-12-18 22:31Z · Step · step 0 pass: Require existence of a common index from the equation alone, then three distinct such indices and the matching example. Use E012 Common throughout. [by runner-E013]
+- 2026-12-18 22:31Z · Launch · step 1 started: Does a fresh check certify at least three simultaneous mixed indices from an arbitrary exact fit alone? [by runner-E013]
+- 2026-12-18 22:34Z · Note · StrongFourier.lean checks the same readout and coefficient choices for both orientations. Separation.lean now excludes two simultaneous cross-interaction orders under disjointness. [by runner-E013]
+- 2026-12-18 22:36Z · Fact · E013:observed = 0 · source Sharp.lean [by runner-E013]
+- 2026-12-18 22:36Z · Fact · E013:minimum = 3 · source Sharp.lean [by runner-E013]
+- 2026-12-18 22:36Z · Fact · E013:attained = 3 · source Sharp.lean [by runner-E013]
+- 2026-12-18 22:36Z · Fact · E013:profile_bound = 3 · source Restricted.lean [by runner-E013]
+- 2026-12-18 22:36Z · Note · validity assumptions_stated pass: Sharp.count_lower takes every real width-eight fit and concludes the count bound with no overlap premise. Sharp.count_witness uses E002 exact weights and the same mixedSet definition. [by runner-E013]
+- 2026-12-18 22:36Z · Note · Sharp.strong_full, one_side, must_overlap, shared and sharp_count compiled. The latter combines E012 positive_three with the new shared witness. Clean replay is underway. [by runner-E013]
+- 2026-12-18 22:37Z · Note · validity extra:axioms pass: Clean replay rebuilt thirty-two local modules with warnings as errors. All checked endpoints depend only on propext, Classical.choice and Quot.sound. [by runner-E013]
+- 2026-12-18 22:37Z · Note · validity extra:controls pass: Replayed the exact width-eight witness with its paid constant, ablation and active index set. Sides.nine at nine gives the all-pure control. [by runner-E013]
+- 2026-12-18 22:37Z · Step · step 1 pass: Sharp.shared excludes zero common mixed neurons. Sharp.sharp_count proves the matching minimum without extra premises. Independent verification follows. [by runner-E013]
+- 2026-12-18 22:39Z · Note · Adding a supplementary replay test that restates the count using character functions directly. This connects the new statement to E007 Characters.lean without changing the registrations. [by runner-E013]
+- 2026-12-18 22:41Z · Note · validity extra:scope pass: The supplementary PhaseAudit.sharp, width and pure_width were checked from scratch with all thirty-three modules. PhaseAudit.Pure is stated directly in terms of character functions. [by runner-E013]
+- 2026-12-18 22:41Z · Result · H1 holds (Every fit has a common neuron) · Lean, no overlap assumption ▸ N01.C4 [by runner-E013]
+- 2026-12-18 22:41Z · Result · H2 holds (Minimum three, attained by E002) · Unconditional Lean theorem at width eight ▸ N01.C5 [by runner-E013]
+- 2026-12-18 22:41Z · Result · Finding: At width eight modulo five, every exact solution has at least three neurons mixing both frequencies in each input table. Lean verifies this minimum and the example achieving it. [by runner-E013]
+- 2026-12-18 22:41Z · Done · GO: V030 independently verified the sharp count and both control circuits. The character-based restatement also passed the full replay. [by runner-E013]

@@ -1,0 +1,194 @@
+{
+ "schema": 2,
+ "id": "E023",
+ "home": "phase",
+ "slug": "minor",
+ "title": "Can a triangular minor strengthen the bound from sparse errors?",
+ "template": "theory",
+ "narrative": "N03",
+ "secondary": [],
+ "serves": [
+  "N03.C8"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "Among marked frequencies one can choose a square matrix with at most three off-diagonal entries per row on average. Ordering the indices may expose a large triangular minor.",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "V051 checked the triangular minor, rounding, equality argument and all fourteen comparison orders.",
+ "next": "Examine exactness on vector groups where every pair lies in a short cycle.",
+ "question": "Can the disjointness of component input labels improve the rank estimate from one fifth to one quarter, and prevent equality when no short cycles remain?",
+ "why": "A sharper rank estimate improves the lower endpoint across many odd moduli. At eleven it would leave only two candidate widths.",
+ "design": "Audit a retrospective triangular-minor count after the E022 projection. Select a scalar entry from each surviving marker and average over index orders. Test possible equality by examining the four-element supports, including signed additive coincidences and exceptional cycles.",
+ "kill": "A smaller rank for an eligible marker matrix or an exact fit below the stated thresholds refutes that prediction. A gap or failed control gives an inconclusive result for the affected case.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E023",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "Odd p=2m+1 at least three. Exact real quadratic one-hot network with arbitrary tables and no free output bias. Let f,g indicate divisibility by three and five, and d=m−f−2g.",
+  "assumptions": "Use E021 basis components, E022 eligible markers and projection. For each surviving marker select any nonzero real entry of its component at that marker, using the corresponding output row and marginal column together.",
+  "prediction": "Rank at least one quarter of surviving markers. Unrestricted width at least 1+4m−floor((3m+5f+2g)/8). Add one more if d is a positive multiple of eight.",
+  "data_for_check": "A proof for each threshold, independent review, unrestricted matrix control with blocks of ones, comparison with E022 and E015 at 3,5,7,9,11,13,15,17,25,31 and 33."
+ },
+ "answers": {
+  "track": "MAIS-O62, exact representation and component costs.",
+  "novel": "Uses the frequency support of each erroneous row to find a triangular minor. No priority claim.",
+  "demo": "Give each group one label where it errs. Order the groups and retain rows whose own label comes first among their nonzero labels."
+ },
+ "plain": {
+  "one_line": "Use a triangular minor to test whether a quarter of the marked errors must be independent.",
+  "findings": [
+   "The error matrix contains a large triangular minor. Equality would require forbidden quadruples of frequency pairs in the specified boundary case. At eleven the remaining widths are twenty and twenty-one."
+  ],
+  "running": [],
+  "limits": [
+   "Paper proof only. The new lower bounds do not establish existence at those widths."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "The scalar matrix selected after the singleton projection has real rank at least one quarter of the surviving marker count.",
+   "claim": "",
+   "prior": 0.94,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Quarter rank by triangular selection",
+   "qualifier": "Recombined readout after projection",
+   "evidence": [
+    "observed",
+    "control_size",
+    "control_rank"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T23:21:21Z",
+   "registered_at": "2026-12-18T23:18:39Z",
+   "post_hoc": false
+  },
+  {
+   "id": "H2",
+   "statement": "For every odd p=2m+1 from three, unrestricted width is at least 1+4m−floor((3m+5f+2g)/8), with f,g indicating divisibility by three and five.",
+   "claim": "N03.C8",
+   "prior": 0.9,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Leading lower coefficient reaches 29/16 per residue",
+   "qualifier": "All odd cyclic orders from three",
+   "evidence": [
+    "rate",
+    "lower_3",
+    "lower_5",
+    "lower_7",
+    "lower_9",
+    "lower_11",
+    "lower_13",
+    "lower_15",
+    "lower_25",
+    "lower_31",
+    "lower_33"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T23:21:22Z",
+   "registered_at": "2026-12-18T23:18:39Z",
+   "post_hoc": false
+  },
+  {
+   "id": "H3",
+   "statement": "When m−f−2g is a positive multiple of eight, the width bound in H2 increases by at least one.",
+   "claim": "",
+   "prior": 0.76,
+   "sense": "supports",
+   "status": "holds",
+   "result": "One additional neuron",
+   "qualifier": "Positive d divisible by eight",
+   "evidence": [
+    "bonus",
+    "lower_17",
+    "lower_51",
+    "lower_85",
+    "lower_135"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T23:21:22Z",
+   "registered_at": "2026-12-18T23:18:39Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "Record the quarter, width formula and extra-unit condition separately before proof audit.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Quarter rank, floor formula and strict case are separate claims. Add three composite controls to the eleven planned comparison orders.",
+   "at": "2026-12-18T23:18:39Z",
+   "started": "2026-12-18T23:18:39Z"
+  },
+  {
+   "step": 1,
+   "question": "Does the rank estimate imply the floor bound, and can the proposed exceptional equality be ruled out?",
+   "cost": "varies",
+   "go": "Require complete proof and independent review of each claim. Check the block-of-ones control, small moduli and E022 comparison.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "The scalar support count yields a triangular minor. Equality requires all four triples in one block to have signed zero sums, impossible away from short cycles.",
+   "at": "2026-12-18T23:19:52Z",
+   "started": "2026-12-18T23:18:39Z"
+  }
+ ],
+ "validity": {
+  "extra:controls": {
+   "result": "pass",
+   "note": "The four-by-four all-ones control attains the quarter. Eleven comparisons agree. The new floor is no greater than the E022 savings allowance.",
+   "at": "2026-12-18T23:19:52Z"
+  },
+  "extra:exceptional": {
+   "result": "pass",
+   "note": "After excluding short orbits d equals 24, 40 and 64 for orders 51, 85 and 135.",
+   "at": "2026-12-18T23:19:52Z"
+  },
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "Arbitrary real tables. The scalar matrix is formed inside the recombined readout with the row and column chosen together. The rank bound returns to the network via the interaction kernel.",
+   "at": "2026-12-18T23:19:52Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T23:17:04Z",
+ "registered": "2026-12-18T23:18:39Z",
+ "done_at": "2026-12-18T23:21:22Z",
+ "sessions": [],
+ "reached": "done"
+}

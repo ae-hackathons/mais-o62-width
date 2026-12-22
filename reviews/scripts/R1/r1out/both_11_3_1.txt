@@ -1,0 +1,8 @@
+p=11 a=3 b=1 mode=both q=[6, 5, 2, 9] trials=60 seed=1
+  res=9.068e-04 smin(T)=1.480e-02 |V|max=4.105e+06 supp a/b/ov=4/7/4
+  res=9.142e-04 smin(T)=1.462e-02 |V|max=4.216e+06 supp a/b/ov=4/7/4
+  res=9.446e-04 smin(T)=6.541e-02 |V|max=9.146e+05 supp a/b/ov=4/7/4
+  res=9.537e-04 smin(T)=1.555e-02 |V|max=3.561e+06 supp a/b/ov=4/7/4
+  res=1.010e-03 smin(T)=1.386e-02 |V|max=4.809e+06 supp a/b/ov=4/7/4
+  res=1.051e-03 smin(T)=1.588e-02 |V|max=3.233e+06 supp a/b/ov=4/7/4
+  #res<1e-9: 0  #genuine(res<1e-9,|V|<1e3,smin>1e-4): 0  min res 9.068e-04

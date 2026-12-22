@@ -1,0 +1,110 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PREREG.json",
+    "time": "2026-12-18T22:57:19Z",
+    "by": "runner-E019",
+    "unit": "fits with two active pairs",
+    "sha256": "7028a1ae64de488dc3adf2603266d03ea0bfcf0c34b23643db6d81757dff03cf"
+   }
+  ]
+ },
+ "predicted_split": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PREREG.json",
+    "time": "2026-12-18T22:57:19Z",
+    "by": "runner-E019",
+    "unit": "fits with three disconnected pairs",
+    "sha256": "7028a1ae64de488dc3adf2603266d03ea0bfcf0c34b23643db6d81757dff03cf"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:59:16Z",
+    "by": "runner-E019",
+    "unit": "fits with two active pairs",
+    "sha256": "2e670afac7413de721b6b7d59b24bb4c394b8f65fdbd45fee646813e0d1b864b"
+   }
+  ]
+ },
+ "observed_split": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:59:16Z",
+    "by": "runner-E019",
+    "unit": "fits with three disconnected pairs",
+    "sha256": "2e670afac7413de721b6b7d59b24bb4c394b8f65fdbd45fee646813e0d1b864b"
+   }
+  ]
+ },
+ "joint_rows": {
+  "versions": [
+   {
+    "value": 7,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:59:16Z",
+    "by": "runner-E019",
+    "unit": "retained rows in the connected two-pair case",
+    "sha256": "2e670afac7413de721b6b7d59b24bb4c394b8f65fdbd45fee646813e0d1b864b"
+   }
+  ]
+ },
+ "remainder": {
+  "versions": [
+   {
+    "value": 4,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:59:16Z",
+    "by": "runner-E019",
+    "unit": "rows in its remainder",
+    "sha256": "2e670afac7413de721b6b7d59b24bb4c394b8f65fdbd45fee646813e0d1b864b"
+   }
+  ]
+ },
+ "kernel": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:59:16Z",
+    "by": "runner-E019",
+    "unit": "dimensions",
+    "sha256": "2e670afac7413de721b6b7d59b24bb4c394b8f65fdbd45fee646813e0d1b864b"
+   }
+  ]
+ },
+ "pure_control": {
+  "versions": [
+   {
+    "value": 4,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:59:17Z",
+    "by": "runner-E019",
+    "unit": "rows in a pure block",
+    "sha256": "2e670afac7413de721b6b7d59b24bb4c394b8f65fdbd45fee646813e0d1b864b"
+   }
+  ]
+ },
+ "mixed_control": {
+  "versions": [
+   {
+    "value": 8,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:59:17Z",
+    "by": "runner-E019",
+    "unit": "neurons in the fit at five",
+    "sha256": "2e670afac7413de721b6b7d59b24bb4c394b8f65fdbd45fee646813e0d1b864b"
+   }
+  ]
+ }
+}

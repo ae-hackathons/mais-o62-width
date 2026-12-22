@@ -1,0 +1,25 @@
+# E005 log
+
+Append-only. One line per event, written by `lab.py log`.
+
+- 2026-12-18 21:31Z · Hunch · Hunch: Formalize the seven-unit impossibility at five. For two planes, can a common kernel of three input forms replace the general basis argument? [by director-phase]
+- 2026-12-18 21:32Z · Registered · H1 registered with priors 0.83. Kill: An exact seven-unit fit refutes the claim. Any unproved reduction, additional assumption or unexpected axiom leaves the verification incomplete. [by runner-E005]
+- 2026-12-18 21:32Z · Launch · step 0 started: Derive the prediction [by runner-E005]
+- 2026-12-18 21:32Z · Fact · E005:predicted = 0 · source PREREG.json [by runner-E005]
+- 2026-12-18 21:32Z · Step · step 0 pass: Negate E002.width_eight with both hidden index types replaced by Fin 7. Three common zeros force a singular multiplier. Two planes should then give two triples. [by runner-E005]
+- 2026-12-18 21:32Z · Launch · step 1 started: Does Lean check the entire lower bound and both controls? [by runner-E005]
+- 2026-12-18 21:33Z · Note · Handoff from director after J001. V009 passed in a separate critic session. Subsessions will verify the Fourier coordinates and the six-product reduction separately. The runner will eliminate a column and join the results, checking both the exact type and smaller widths. [by runner-E005]
+- 2026-12-18 21:37Z · Fact · E005:observed = 0 · source Minimum.lean [by runner-E005]
+- 2026-12-18 21:37Z · Fact · E005:minimum = 8 · source Minimum.lean [by runner-E005]
+- 2026-12-18 21:37Z · Fact · E005:excluded_width = 7 · source Minimum.lean [by runner-E005]
+- 2026-12-18 21:37Z · Fact · E005:modulus = 5 · source Minimum.lean [by runner-E005]
+- 2026-12-18 21:37Z · Fact · E005:products = 6 · source Rigidity.lean [by runner-E005]
+- 2026-12-18 21:37Z · Fact · E005:per_plane = 3 · source Rigidity.lean [by runner-E005]
+- 2026-12-18 21:37Z · Note · validity assumptions_stated pass: Lower.no_seven quantifies over both arbitrary real tables and the real readout at every pair and coordinate. Lower.minimum states the complete threshold with no premises. [by runner-E005]
+- 2026-12-18 21:37Z · Note · validity extra:controls pass: The source replay verifies WidthFive.width_eight and WidthFive.remove_constant, with the known error of one fifth at coordinate zero for every pair. [by runner-E005]
+- 2026-12-18 21:37Z · Note · validity extra:axioms pass: Fresh compilation with Lean 4.24.0, no warnings. All checked theorems depend only on propext, Classical.choice and Quot.sound. [by runner-E005]
+- 2026-12-18 21:37Z · Step · step 1 pass: The unrestricted seven-unit negation and both controls passed a clean source replay. The combined theorem also covers all smaller and larger widths. [by runner-E005]
+- 2026-12-18 21:37Z · Result · The supervised replay lab/proofs/verify.sh --prepare rebuilt every local import using the pinned mathlib and checked Lower.rigid, Lower.no_seven and Lower.minimum. V009 P1 is covered by direct types and padding. [by runner-E005]
+- 2026-12-18 21:38Z · Result · H1 holds (Zero width-seven fits) · Lean proof, modulus five ▸ N01.C2 [by runner-E005]
+- 2026-12-18 21:38Z · Result · Finding: Seven neurons cannot work, regardless of the real lookup tables or readout. Lean combines this result with an explicit construction to certify that the exact minimum width at five is eight. [by runner-E005]
+- 2026-12-18 21:38Z · Done · GO: Lean verifies the exact minimum of eight at modulus five. Independent review checked the theorem types, controls, padding and fresh source replay. [by runner-E005]

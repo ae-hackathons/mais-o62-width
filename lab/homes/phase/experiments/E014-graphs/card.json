@@ -1,0 +1,182 @@
+{
+ "schema": 2,
+ "id": "E014",
+ "home": "phase",
+ "slug": "graphs",
+ "title": "Which directed corrections allow several affine squares to be saved?",
+ "template": "theory",
+ "narrative": "N02",
+ "secondary": [],
+ "serves": [
+  "N02.C4",
+  "N02.C5"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "Can a minimal subspace with too few active slopes force an isolated short cycle or a missing input term?",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "Independent review V032 passed. Both exact minima and all controls hold on real inputs, including mixed slopes across disconnected components.",
+ "next": "Before using this count on a finite phase grid, check whether equality on that grid determines the required polynomial coefficients.",
+ "question": "Can any mixing of slopes save more squares than counting sources and isolated cycles of length one or two predicts?",
+ "why": "A count from the correction graph would tell us when a quadratic layer can share hidden units, even across disconnected components.",
+ "design": "Audit the earlier sketch in .proof-cache/perm.md on paper. Check how minimal subspaces constrain readout supports, force activity onto isolated cycles and exclude long cycles. Expand matching constructions and cross-check boundary cases by a separate Jacobian rank argument.",
+ "kill": "An exact counterexample to either minimum refutes that prediction. An unresolved proof gap or failed validity check leaves the audit inconclusive.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E014",
+ "depends_on": [],
+ "knowledge": [
+  "K02",
+  "K07",
+  "K09"
+ ],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "For d ≥ 1 minimize the number r of shared real affine squares spanning every u_i² plus its optional single weighted linear correction, with the constant 1 freely available. Draw i→j when output i uses linear u_j.",
+  "assumptions": "Identity on all real inputs. Each present edge has any nonzero real weight. Outdegree ≤ 1, unlimited indegree, loops allowed. Slopes, offsets, readout coefficients and output constants are arbitrary. Additional diagonal terms are handled by translation.",
+  "prediction": "For all graphs the residual 2d−r−p−s₀ is zero. Here p counts indegree-zero vertices, including isolated vertices, and s₀ counts isolated one- and two-cycles once each. For a single cycle with d ≥ 3, the saving 2d−r is zero.",
+  "data_for_check": "Check the pre-existing sketch by exact paper derivation, including mixed slopes, padded rows, tight sets, cycle obstruction and signed constructions. Recheck controls using Jacobian minors and E010. Require matching universal bounds and every stated control, with zero tolerance."
+ },
+ "answers": {
+  "track": "Mathematical interpretability of shared squared affine units in phase circuits.",
+  "novel": "The graph extension appeared in the prior exploratory sketch. This audit makes no priority claim.",
+  "demo": "Draw an isolated two-cycle, then add an incoming edge. The new source earns a saving while the cycle loses its own."
+ },
+ "plain": {
+  "one_line": "Each source and each isolated loop or two-cycle saves one affine square. Even mixing coordinates across disconnected components cannot save more.",
+  "findings": [
+   "The minimum is d plus the rank of the off-diagonal correction matrix, minus one per isolated two-cycle. An edge points from an output to the input it requests. A source can supply its square alone.",
+   "A cycle of length at least three needs two units per coordinate. An isolated two-cycle needs three units. Adding one vertex pointing into that pair raises the minimum to five."
+  ],
+  "running": [],
+  "limits": [
+   "The off-diagonal correction matrix has at most one nonzero per row. The identities must hold on all real inputs.",
+   "This paper audit checks a prior exploratory argument. It supplies no Lean verification or unrestricted network width bound.",
+   "The minimum alone leaves the directions of optimal slopes undetermined."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "For every single cycle of length d ≥ 3 with nonzero real weights, the minimum number of real affine squares spanning the corrected squares modulo constants is exactly 2d.",
+   "claim": "N02.C4",
+   "prior": 0.98,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Exactly 2d squares for d ≥ 3",
+   "qualifier": "Paper audit of a prior sketch",
+   "evidence": [
+    "cycle_saving",
+    "triangle"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T22:40:12Z",
+   "registered_at": "2026-12-18T22:34:52Z",
+   "post_hoc": false
+  },
+  {
+   "id": "H2",
+   "statement": "With at most one nonzero real correction edge per output, the exact affine-square saving from 2d modulo constants equals the number of indegree-zero vertices plus the number of isolated cycles of length one or two.",
+   "claim": "N02.C5",
+   "prior": 0.93,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Exact saving p+s₀ on every allowed graph",
+   "qualifier": "Paper audit on all real inputs",
+   "evidence": [
+    "observed",
+    "isolated_vertex",
+    "loop",
+    "two_cycle",
+    "path_saving",
+    "branch",
+    "attached_loop",
+    "attached_pair",
+    "mixed",
+    "triangle",
+    "two_triangles"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T22:40:12Z",
+   "registered_at": "2026-12-18T22:34:52Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "What does the proposed graph count predict for long cycles, paths, branches and isolated or attached short cycles?",
+   "cost": "Paper only",
+   "go": "Specify both residuals and the boundary predictions, and identify which implications would rule out further savings.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Graph residual and long-cycle saving predicted zero. Boundary counts and required lower-bound implications specified in PREDICTIONS.md.",
+   "at": "2026-12-18T22:35:23Z",
+   "started": "2026-12-18T22:34:53Z"
+  },
+  {
+   "step": 1,
+   "question": "Do the support argument, constructions and independent checks establish both exact counts for arbitrary real parameters?",
+   "cost": "Paper only",
+   "go": "Prove both universal equalities, with matching constructions, exact control counts and invariance under diagonal shifts.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Both exact counts follow on the full real domain. All controls match, including the attached pair and two disjoint triangles. Translation gives the off-diagonal rank formula.",
+   "at": "2026-12-18T22:38:01Z",
+   "started": "2026-12-18T22:35:23Z"
+  }
+ ],
+ "validity": {
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "PROOF.md states identities on all real inputs, unrestricted affine forms and readout, free output constants, and edges from outputs to requested inputs. Zero weights remove edges. Loops and extra diagonal terms are explicit.",
+   "at": "2026-12-18T22:38:01Z"
+  },
+  "extra:supports": {
+   "result": "pass",
+   "note": "Equations (3)–(5) allow arbitrary rows, prove tightness and both intersection and minimality properties, and use diagonal ratios only on the common support and its coordinate kernel. A triangle has the required three independent functionals.",
+   "at": "2026-12-18T22:38:01Z"
+  },
+  "extra:graph": {
+   "result": "pass",
+   "note": "Padding excludes all sources and one vertex per isolated short cycle. Counting incoming edges on the active set forces a permutation with no outside predecessors. Translation and loop deletion preserve the formula, including attachments.",
+   "at": "2026-12-18T22:38:01Z"
+  },
+  "extra:controls": {
+   "result": "pass",
+   "note": "Signed interpolation and output rescaling give three for a pair. Jacobian minors prove the first seven control rows independently. The global obstruction agrees with E010 on a triangle and applies unchanged to two triangles with mixed slopes.",
+   "at": "2026-12-18T22:38:01Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T22:30:19Z",
+ "registered": "2026-12-18T22:34:52Z",
+ "done_at": "2026-12-18T22:40:12Z",
+ "sessions": [],
+ "reached": "done"
+}

@@ -1,0 +1,2 @@
+{"id": "V051", "target": "E023", "kind": "result", "time": "2026-12-18T23:19:52Z", "by": "runner-E023"}
+{"close": {"verdict": "pass", "by": "critic-E023", "why": "H1 follows by averaging triangular minors with at most 3q off-diagonal entries overall. The E021–E022 rank and projection arguments justify H2. Equality exhausts all exceptional orbits and forces complete quartets whose signed triples contradict doubling, proving H3. All 14 comparisons, the all-ones control and 22 fact hashes check. Retrospective paper proof only."}, "time": "2026-12-18T23:20:50Z"}

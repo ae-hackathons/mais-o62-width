@@ -1,0 +1,159 @@
+{
+ "schema": 2,
+ "id": "E017",
+ "home": "phase",
+ "slug": "dense",
+ "title": "Can a projected readout use every frequency on every row?",
+ "template": "theory",
+ "narrative": "N03",
+ "secondary": [],
+ "serves": [
+  "N03.C4"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "Dense readouts at twice the real input dimension minus one should force rational interpolation incompatible with the two single-input marginals.",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "V038 verified both overlap bounds on paper. The proposed general dense exclusion remains open.",
+ "next": "Check which partial readout supports can satisfy the same marginals.",
+ "question": "At seven and width twelve, can every projected column use every frequency pair while the centered activation spaces share three dimensions?",
+ "why": "This measures an input-side consequence of dense output mixing. The support count in E016 permits such readouts.",
+ "design": "Audit a retrospective rational interpolation argument. Derive the parametrization from density alone and bound the dimension of the intersection using the two marginal identities. Check an interaction-only construction, the order-three endpoint and a sparse width-eight network at five.",
+ "kill": "Any exact fit satisfying density and sharing at least three dimensions at seven refutes H1. Missing cases or a failed control give an inconclusive audit.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E017",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "After removing any output column with nonzero sum by E003, take centered left and right input table matrices. Dense means every remaining output column has nonzero projection on every signed nonconstant frequency.",
+  "assumptions": "Arbitrary real tables, exact one-hot decoding, no free output bias, odd modulus at least five and width 2p−2. No generic rank, nonzero input entries or distinct nodes assumed.",
+  "prediction": "At most two shared real dimensions after every dense projection of a width-twelve fit at seven. Exploratory extension to width 2p−2 for all odd p≥5.",
+  "data_for_check": "A complete proof and independent paper audit. Compare with the interaction-only interpolation formula, the explicit order-three circuit and the eight-unit witness at five."
+ },
+ "answers": {
+  "track": "Exact representation and interpretability in MAIS-O62.",
+  "novel": "This applies a proposed interpolation argument to hidden activations. No priority claim.",
+  "demo": "At seven two six-dimensional spaces lie in eleven dimensions. Test whether a full readout forces them to share only one or two dimensions."
+ },
+ "plain": {
+  "one_line": "Test whether a dense projected readout forces small overlap between the two spaces of centered activations.",
+  "findings": [
+   "If every projected readout column uses every frequency pair, the two centered input spaces share at most two dimensions. The constraint comes from cancelling terms that depend on only one input."
+  ],
+  "running": [],
+  "limits": [
+   "A paper result. It leaves sparse readouts and the existence of dense fits open."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "For any exact width-twelve fit at seven, every dense projection leaves at most two shared real dimensions between the two centered input column spaces.",
+   "claim": "N03.C4",
+   "prior": 0.86,
+   "sense": "supports",
+   "status": "holds",
+   "result": "At most two shared dimensions",
+   "qualifier": "Dense projection, paper proof",
+   "evidence": [
+    "observed",
+    "minimum_possible",
+    "side_rank",
+    "rows",
+    "interaction_only"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T22:56:05Z",
+   "registered_at": "2026-12-18T22:54:05Z",
+   "post_hoc": false
+  },
+  {
+   "id": "H2",
+   "statement": "The same upper bound of two holds at every odd p at least five for width 2p−2 after every dense projection.",
+   "claim": "",
+   "prior": 0.81,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Same ceiling at width twice p minus two",
+   "qualifier": "Odd moduli from five, dense projections only",
+   "evidence": [
+    "observed",
+    "at_three",
+    "at_five"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T22:56:05Z",
+   "registered_at": "2026-12-18T22:54:05Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "Specify the dimension cutoff, density condition, three controls and limitations before the audit.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Fix a dense projection. Test an upper bound of two on the intersection, allowing both smaller cases and all sparse readouts. Three controls specified.",
+   "at": "2026-12-18T22:54:05Z",
+   "started": "2026-12-18T22:54:05Z"
+  },
+  {
+   "step": 1,
+   "question": "Does the intersection bound follow without assuming distinct nodes or particular table coefficients?",
+   "cost": "varies",
+   "go": "Confirm each hypothesis only with a gap-free derivation, correct controls and independent review.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "The left marginal alone gives the intersection bound of two in both scopes. The proof leaves smaller dimensions and sparse readouts open.",
+   "at": "2026-12-18T22:55:12Z",
+   "started": "2026-12-18T22:54:05Z"
+  }
+ ],
+ "validity": {
+  "extra:boundaries": {
+   "result": "pass",
+   "note": "Interaction interpolation permits six at seven. Order three permits two. The width-eight witness at five omits an output pair on four surviving columns.",
+   "at": "2026-12-18T22:55:12Z"
+  },
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "All qualifying eliminations tested. Density is required only on projected readout columns. The proof derives node distinctness and treats common zeros.",
+   "at": "2026-12-18T22:55:12Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T22:51:59Z",
+ "registered": "2026-12-18T22:54:05Z",
+ "done_at": "2026-12-18T22:56:06Z",
+ "sessions": [],
+ "reached": "done"
+}

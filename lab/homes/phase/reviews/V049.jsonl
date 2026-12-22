@@ -1,0 +1,2 @@
+{"id": "V049", "target": "E022", "kind": "result", "time": "2026-12-18T23:15:15Z", "by": "runner-E022"}
+{"close": {"verdict": "pass", "by": "critic-E022", "why": "Both hypotheses hold on paper. E021 needs only the doubled marginals. Projection loses at most one marker per singleton path. A basis of projected eligible rows covers the rest, at most five per row. Joint rank, exceptional cycles, floors and all ten comparisons check out. Markers describe the recombined readout only. No Lean verification."}, "time": "2026-12-18T23:16:26Z"}

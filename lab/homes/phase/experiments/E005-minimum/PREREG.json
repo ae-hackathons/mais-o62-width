@@ -1,0 +1,37 @@
+{
+ "registered_at": "2026-12-18T21:32:32Z",
+ "by": "runner-E005",
+ "question": "Can Lean rule out every real width-seven network computing exact addition modulo five?",
+ "kill": "An exact seven-unit fit refutes the claim. Any unproved reduction, additional assumption or unexpected axiom leaves the verification incomplete.",
+ "design": "Start from unrestricted tables and eliminate one output column. Prove that the remaining products split between the two frequency planes and force an impossible second harmonic. Replay the original positive witness and its constant-unit ablation with the new lower bound.",
+ "design_fields": {
+  "model": "One-hot addition at modulus five with seven weighted squares of sums, using the E002 signature.",
+  "assumptions": "Arbitrary real lookup tables and output vectors, no free bias, equality at every input and output coordinate.",
+  "prediction": "Zero exact width-seven fits. Lean must verify this without nonstandard axioms.",
+  "data_for_check": "Lean theorem types, axiom reports, positive width-eight witness and ablation at coordinate zero."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "An exact impossibility statement matching E002 at width seven."
+  },
+  {
+   "step": 1,
+   "question": "Does Lean check the entire lower bound and both controls?",
+   "go": "Zero fits proved from the given architecture with standard axioms only and successful controls."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "There are zero exact width-seven fits under the E002 architecture, certified end to end by Lean with only standard axioms.",
+   "claim": "N01.C2",
+   "prior": 0.83,
+   "sense": "supports",
+   "registered_at": "2026-12-18T21:32:32Z"
+  }
+ ],
+ "amendments": []
+}

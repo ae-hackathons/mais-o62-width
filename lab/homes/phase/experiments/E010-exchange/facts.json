@@ -1,0 +1,80 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PREREG.json",
+    "time": "2026-12-18T22:06:46Z",
+    "by": "runner-E010",
+    "unit": "squares",
+    "note": "Predicted saving 2d−r for every d at least three and all nonzero weights.",
+    "sha256": "c88b7f39f2242902ee18ffaee2ee9ade295858fd7f167e699f1355550681653c"
+   }
+  ]
+ },
+ "predicted_two_cycle": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PREREG.json",
+    "time": "2026-12-18T22:06:46Z",
+    "by": "runner-E010",
+    "unit": "squares",
+    "note": "Predicted two-cycle minimum for every pair of nonzero weights.",
+    "sha256": "c88b7f39f2242902ee18ffaee2ee9ade295858fd7f167e699f1355550681653c"
+   }
+  ]
+ },
+ "predicted_deleted_edge_saving": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PREREG.json",
+    "time": "2026-12-18T22:06:46Z",
+    "by": "runner-E010",
+    "unit": "square",
+    "note": "Predicted saving exhibited by the deleted-edge construction. Its optimum is outside the audit.",
+    "sha256": "c88b7f39f2242902ee18ffaee2ee9ade295858fd7f167e699f1355550681653c"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:08:38Z",
+    "by": "runner-E010",
+    "unit": "squares",
+    "note": "Exact saving 2d−r on the full polynomial domain for every d at least three and all nonzero real weights.",
+    "sha256": "f726b5a3eb40d4a1eedab7b4f0fd62d39bb6d6c031a093330fb2137b3fe1a6cd"
+   }
+  ]
+ },
+ "two_cycle": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:08:38Z",
+    "by": "runner-E010",
+    "unit": "squares",
+    "note": "Exact minimum for all nonzero real pairs of weights after independent output rescalings.",
+    "sha256": "f726b5a3eb40d4a1eedab7b4f0fd62d39bb6d6c031a093330fb2137b3fe1a6cd"
+   }
+  ]
+ },
+ "deleted_edge_saving": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:08:38Z",
+    "by": "runner-E010",
+    "unit": "square",
+    "note": "Saving exhibited with λ_d zero using u_1² alone and paired squares for the others. Only an upper bound on cost.",
+    "sha256": "f726b5a3eb40d4a1eedab7b4f0fd62d39bb6d6c031a093330fb2137b3fe1a6cd"
+   }
+  ]
+ }
+}

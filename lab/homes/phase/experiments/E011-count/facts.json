@@ -1,0 +1,75 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PREREG.json",
+    "time": "2026-12-18T22:16:59Z",
+    "by": "runner-E011",
+    "unit": "neurons",
+    "sha256": "ce9100e13414e9e0b0df21a106d07f95c3454b5f32baf7689a6dd81a54195227"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:18:16Z",
+    "by": "runner-E011",
+    "unit": "neurons",
+    "sha256": "b70c52f7cc67f0692b57da44ec81bd8e5321d541415f847daede377abe88525b"
+   }
+  ]
+ },
+ "witness": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:18:16Z",
+    "by": "runner-E011",
+    "unit": "neurons",
+    "sha256": "b70c52f7cc67f0692b57da44ec81bd8e5321d541415f847daede377abe88525b"
+   }
+  ]
+ },
+ "at_nine": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:18:16Z",
+    "by": "runner-E011",
+    "unit": "neurons",
+    "sha256": "b70c52f7cc67f0692b57da44ec81bd8e5321d541415f847daede377abe88525b"
+   }
+  ]
+ },
+ "span_rank": {
+  "versions": [
+   {
+    "value": 7,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:18:16Z",
+    "by": "runner-E011",
+    "unit": "dimensions",
+    "sha256": "b70c52f7cc67f0692b57da44ec81bd8e5321d541415f847daede377abe88525b"
+   }
+  ]
+ },
+ "exclusive_bound": {
+  "versions": [
+   {
+    "value": 2,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:18:16Z",
+    "by": "runner-E011",
+    "unit": "dimensions",
+    "note": "Upper bound under the hypothesis of one or two common rows only.",
+    "sha256": "b70c52f7cc67f0692b57da44ec81bd8e5321d541415f847daede377abe88525b"
+   }
+  ]
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "registered_at": "2026-12-18T22:57:19Z",
+ "by": "runner-E019",
+ "question": "Can a smallest deficient pair of subspaces leave exactly two active pairs, or three with a disconnected graph of output supports?",
+ "kill": "A verified fit with an excluded pattern refutes that exclusion. A gap in a rank, zero-set or offset step leaves the affected conclusion open.",
+ "design": "Audit the earlier support sketches using the projection and minimal pair of E016. Check singleton components, dependent remainder rows, partial supports and cancellation on each input separately. Compare with the four-square pure block and the eight-unit network at five.",
+ "design_fields": {
+  "model": "Exact real quadratic one-hot adder at seven, width twelve, no free output bias. Remove a column with nonzero sum by E003 and classify a dimension-minimizing pair as in E016.",
+  "assumptions": "Both input tables arbitrary. All choices of projection and all minimizing pairs. Edges mean overlapping projected output supports among the rows retained by that pair.",
+  "prediction": "Zero fits with exactly two active pairs. Zero fits with three active pairs split across two or three components.",
+  "data_for_check": "A paper proof for every pattern. Audit degenerate products, one-sided rows and the full and partial support cases. Obtain independent review and confirm positive controls."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "Specify both forbidden cases, the definition of active and the positive controls before the check."
+  },
+  {
+   "step": 1,
+   "question": "Do the case counts, cancellation arguments and positive controls survive the audit?",
+   "go": "Confirm each exclusion only if every subcase has a proof, the positive controls pass and independent review finds no unresolved blocker."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Zero width-twelve exact fits at seven admit an E016 projection and minimizing subspace pair with exactly two active frequency pairs.",
+   "claim": "N03.C6",
+   "prior": 0.84,
+   "sense": "supports",
+   "registered_at": "2026-12-18T22:57:19Z"
+  },
+  {
+   "id": "H2",
+   "statement": "Zero width-twelve exact fits at seven admit three active frequency pairs with disconnected supports under an E016 projection and minimizing subspace pair.",
+   "claim": "N03.C6",
+   "prior": 0.92,
+   "sense": "supports",
+   "registered_at": "2026-12-18T22:57:19Z"
+  }
+ ],
+ "amendments": []
+}

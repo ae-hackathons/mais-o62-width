@@ -1,0 +1,2 @@
+{"id": "V017", "target": "E008", "kind": "result", "time": "2026-12-18T22:03:39Z", "by": "runner-E008"}
+{"close": {"verdict": "pass", "by": "critic-E008", "why": "H1–H3 hold on paper. The Jacobian rank bound and both controls check. All mixed ranks, repeated or zero slopes, reducible conics and the five-root quintic argument work for nonzero corrections of either sign. Centered cosine–sine products force the grid converse. Width thirteen is exact only for the paid dictionary. Discovery predates registration and E008 claims no Lean check."}, "time": "2026-12-18T22:04:19Z"}

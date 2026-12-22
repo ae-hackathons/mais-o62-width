@@ -1,0 +1,25 @@
+# E020 log
+
+Append-only. One line per event, written by `lab.py log`.
+
+- 2026-12-18 23:01Z · Hunch · Hunch: A pure side on an entire support would force both unused right frequencies to occupy the span of the pure side. Their marginal phases may conflict. [by director-phase]
+- 2026-12-18 23:02Z · Note · validity extra:controls pending: Check the pure block at thirteen and the actual rank and support counts at five. [by runner-E020]
+- 2026-12-18 23:03Z · Registered · H1 registered with priors 0.88. Kill: A width-twelve fit with three connected active pairs and rank two on a support refutes the claim. A missing implication or control gives an inconclusive audit. [by runner-E020]
+- 2026-12-18 23:03Z · Launch · step 0 started: Derive the prediction [by runner-E020]
+- 2026-12-18 23:03Z · Fact · E020:predicted = 0 · source PREREG.json [by runner-E020]
+- 2026-12-18 23:03Z · Fact · E020:predicted_rank = 3 · source PREREG.json [by runner-E020]
+- 2026-12-18 23:03Z · Step · step 0 pass: Fix any connected three-pair projection and any support. Test three independent directions per side. Use E002 and E006 as controls. [by runner-E020]
+- 2026-12-18 23:03Z · Launch · step 1 started: Does a rank-two side contradict the marginal and interaction equations, including cases where the other coefficients vanish? [by runner-E020]
+- 2026-12-18 23:04Z · Fact · E020:observed = 0 · source PROOF.md [by runner-E020]
+- 2026-12-18 23:04Z · Fact · E020:rank_bound = 3 · source PROOF.md [by runner-E020]
+- 2026-12-18 23:04Z · Fact · E020:support_bound = 5 · source PROOF.md [by runner-E020]
+- 2026-12-18 23:04Z · Fact · E020:pure_rows = 4 · source PROOF.md [by runner-E020]
+- 2026-12-18 23:04Z · Fact · E020:pure_rank = 2 · source PROOF.md [by runner-E020]
+- 2026-12-18 23:04Z · Fact · E020:mixed_rows = 5 · source PROOF.md [by runner-E020]
+- 2026-12-18 23:04Z · Fact · E020:mixed_rank = 3 · source PROOF.md [by runner-E020]
+- 2026-12-18 23:04Z · Note · validity assumptions_stated pass: Conditional on three connected active pairs. Complementary left slopes at the original pair remain arbitrary. [by runner-E020]
+- 2026-12-18 23:04Z · Note · validity extra:controls pass: Pure blocks have four rows of ranks two and two. Both supports at five use five rows of ranks three and three. [by runner-E020]
+- 2026-12-18 23:04Z · Step · step 1 pass: Rank two forces five rows and two distinct extra lines on the other side. Their coefficients contradict the marginal at frequency four. Independent review pending. [by runner-E020]
+- 2026-12-18 23:05Z · Result · H1 holds (At least three independent directions per side) · Conditional on three connected active pairs ▸ N03.C7 [by runner-E020]
+- 2026-12-18 23:05Z · Result · Finding: Each output pair uses at least five rows in the connected case. Each side has a neuron mixing that pair with another. The two indices can differ. [by runner-E020]
+- 2026-12-18 23:05Z · Done · GO: V044 checked the rank restriction and its mixing corollary. Width twelve remains open. [by runner-E020]

@@ -1,0 +1,134 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 7,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:28:51Z",
+    "by": "runner-E025",
+    "unit": "nonconstant units per direction",
+    "sha256": "96ac65d48edd83f5d83ef6a4f323483c5e89bc5367b635f3d01dcaf06e93a714"
+   }
+  ]
+ },
+ "predicted_mix": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:28:51Z",
+    "by": "runner-E025",
+    "unit": "active simultaneous mixers per direction",
+    "sha256": "96ac65d48edd83f5d83ef6a4f323483c5e89bc5367b635f3d01dcaf06e93a714"
+   }
+  ]
+ },
+ "predicted_two": {
+  "versions": [
+   {
+    "value": 43,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:28:51Z",
+    "by": "runner-E025",
+    "unit": "total units 1+7((5^2−1)/4) at dimension two",
+    "sha256": "96ac65d48edd83f5d83ef6a4f323483c5e89bc5367b635f3d01dcaf06e93a714"
+   }
+  ]
+ },
+ "predicted_two_mix": {
+  "versions": [
+   {
+    "value": 18,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:28:51Z",
+    "by": "runner-E025",
+    "unit": "active simultaneous mixers 3((5^2−1)/4) at dimension two",
+    "sha256": "96ac65d48edd83f5d83ef6a4f323483c5e89bc5367b635f3d01dcaf06e93a714"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 7,
+    "source": "VectorWitness.lean",
+    "time": "2026-12-18T23:31:24Z",
+    "by": "runner-E025",
+    "unit": "rows per direction plus one paid constant",
+    "sha256": "dafae802dd036e5f2a205036059b1e210ad46ba0f9de17060b4c33e558134add"
+   }
+  ]
+ },
+ "observed_mix": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "VectorWitness.lean",
+    "time": "2026-12-18T23:31:24Z",
+    "by": "runner-E025",
+    "unit": "active simultaneous mixers per direction",
+    "sha256": "dafae802dd036e5f2a205036059b1e210ad46ba0f9de17060b4c33e558134add"
+   }
+  ]
+ },
+ "two_width": {
+  "versions": [
+   {
+    "value": 43,
+    "source": "VectorWitness.lean",
+    "time": "2026-12-18T23:31:24Z",
+    "by": "runner-E025",
+    "unit": "total neurons at dimension two",
+    "sha256": "dafae802dd036e5f2a205036059b1e210ad46ba0f9de17060b4c33e558134add"
+   }
+  ]
+ },
+ "two_mix": {
+  "versions": [
+   {
+    "value": 18,
+    "source": "VectorWitness.lean",
+    "time": "2026-12-18T23:31:24Z",
+    "by": "runner-E025",
+    "unit": "active simultaneous mixers at dimension two",
+    "sha256": "dafae802dd036e5f2a205036059b1e210ad46ba0f9de17060b4c33e558134add"
+   }
+  ]
+ },
+ "two_shift": {
+  "versions": [
+   {
+    "value": -0.04,
+    "source": "VectorWitness.lean",
+    "time": "2026-12-18T23:31:24Z",
+    "by": "runner-E025",
+    "unit": "coordinate zero shift after constant deletion at dimension two",
+    "sha256": "dafae802dd036e5f2a205036059b1e210ad46ba0f9de17060b4c33e558134add"
+   }
+  ]
+ },
+ "zero_width": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "VectorWitness.lean",
+    "time": "2026-12-18T23:31:24Z",
+    "by": "runner-E025",
+    "unit": "paid constant in dimension zero",
+    "sha256": "dafae802dd036e5f2a205036059b1e210ad46ba0f9de17060b4c33e558134add"
+   }
+  ]
+ },
+ "zero_mix": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "VectorWitness.lean",
+    "time": "2026-12-18T23:31:24Z",
+    "by": "runner-E025",
+    "unit": "active simultaneous mixers at dimension zero",
+    "sha256": "dafae802dd036e5f2a205036059b1e210ad46ba0f9de17060b4c33e558134add"
+   }
+  ]
+ }
+}

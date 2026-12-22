@@ -1,0 +1,37 @@
+{
+ "registered_at": "2026-12-18T22:06:46Z",
+ "by": "runner-E010",
+ "question": "Can any real cycle of length d at least three save one of the 2d affine squares when every correction is nonzero?",
+ "kill": "Any representation with fewer than 2d squares in scope refutes the claim. A gap in the argument or a failed control leaves the audit inconclusive.",
+ "design": "Audit the pre-existing proof in .proof-cache/cyclic-rank.md on paper. Verify the derivative bound, closure under exchanging basis rows, and the diagonal rescaling that would force a symmetric shift. Check the paired upper bound and try to break the obstruction at length two and with a missing correction.",
+ "design_fields": {
+  "model": "Least number r of squared real affine forms whose real span with the constant contains all polynomials u_i² + λ_i u_{i+1}, with cyclic indexing.",
+  "assumptions": "All u in real d-space, d at least three, each λ_i real and nonzero with either sign. Slopes, offsets and the linear readout are arbitrary. Zero, unused, proportional and repeated rows are allowed.",
+  "prediction": "Exactly 2d squares for every such cycle, hence savings 2d−r equal zero. Control predictions are a minimum of three for every nonzero two-cycle and a construction with 2d−1 if one weight vanishes.",
+  "data_for_check": "Verify the existing exploratory derivation from .proof-cache/cyclic-rank.md line by line. Require exact rank arguments, both kernel comparisons, explicit paired squares, the rescaled E002 identity at d=2 and a construction after deleting one edge. No sampling or numerical tolerance."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "What necessary symmetry would a one-square saving impose, and where could it fail?",
+   "go": "State the predicted saving, the symmetry condition and both exceptions."
+  },
+  {
+   "step": 1,
+   "question": "Do the exchange and symmetry proofs cover arbitrary real parameters and pass the construction checks?",
+   "go": "Exact proof for every d at least three, with a matching upper bound and successful two-cycle and deleted-edge controls."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "For all d at least three and all nonzero real λ_i, recovering every u_i² + λ_i u_{i+1} cyclically by real linear readout of affine squares modulo constants requires exactly 2d squares.",
+   "claim": "N02.C4",
+   "prior": 0.94,
+   "sense": "supports",
+   "registered_at": "2026-12-18T22:06:46Z"
+  }
+ ],
+ "amendments": []
+}

@@ -1,0 +1,45 @@
+{
+ "registered_at": "2026-12-18T22:31:54Z",
+ "by": "runner-E013",
+ "question": "Can Lean exclude zero common rows and certify three as the minimum from the exact network equation?",
+ "kill": "Any exact width-eight fit with fewer than three common rows refutes sharpness. A formal endpoint with extra assumptions or a failed rebuild leaves verification incomplete.",
+ "design": "Formalize the disjointness contradiction using the kernel, local marginal squares and the cubic dimension bound. Combine it with E012 and check the real construction.",
+ "design_fields": {
+  "model": "Real width-eight squared sums with arbitrary lookup tables and readouts. All one-hot equations modulo five. No free bias.",
+  "assumptions": "Use Sides.Active and Sides.Pure. One common index means both tables of one active neuron fail purity. No nonzero-coefficient or overlap premise.",
+  "prediction": "Every fit has an active common index, hence three distinct such indices by E012. The E002 witness attains three.",
+  "data_for_check": "Lean theorem types and axiom reports. Controls at eight and nine. Rebuild every local module with warnings as errors and independently check statement scope."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "Specify the unconditional existential and sharp bound using the same predicate as E012."
+  },
+  {
+   "step": 1,
+   "question": "Does a fresh check certify at least three simultaneous mixed indices from an arbitrary exact fit alone?",
+   "go": "End-to-end proofs without warning or additional axioms, explicit attainment at three and pure control at nine, and independent scope review."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Lean certifies zero width-eight exact fits modulo five with disjoint sets of active left-mixed and right-mixed neurons.",
+   "claim": "N01.C4",
+   "prior": 0.78,
+   "sense": "supports",
+   "registered_at": "2026-12-18T22:31:54Z"
+  },
+  {
+   "id": "H2",
+   "statement": "Lean certifies at least three distinct common mixed indices in every exact width-eight fit at five, attained by E002.",
+   "claim": "N01.C5",
+   "prior": 0.77,
+   "sense": "supports",
+   "registered_at": "2026-12-18T22:31:54Z"
+  }
+ ],
+ "amendments": []
+}

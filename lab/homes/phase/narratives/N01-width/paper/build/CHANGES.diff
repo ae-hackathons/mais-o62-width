@@ -1,0 +1,22 @@
+--- previous
++++ now
+@@ -9,7 +9,7 @@
+ 
+ [MAIS-O62](https://github.com/Math-for-AI-Safety/MAIS/blob/f5f8b929714a117397be5d38b2777107733b8e3f/open-problems/MAIS-O62.md) asks for the minimum at odd moduli. [Opus and Iris Shi](https://github.com/Math-for-AI-Safety/MAIS/blob/f5f8b929714a117397be5d38b2777107733b8e3f/open-problems/O62/MAIS-O62-progress-1.md) obtained a lower bound of 7 here and numerical candidates at the next width. Their candidates suggested grouping neurons by frequency. The proof uses exact algebraic weights and requires no numerical parameters.
+ 
+-**Prior results.** In October 2026, before this lab began, Mitchell Owen with Claude Opus [described examples with a mixed triple](https://github.com/Math-for-AI-Safety/MAIS/issues/2#issuecomment-6132277820) and [reported Lean proofs of the exact minima at five and seven](https://github.com/Math-for-AI-Safety/MAIS/issues/2#issuecomment-6226221666). Here we ask which features of those examples **every** optimal circuit must share. We also study coordinatewise addition of vectors, where the same constraint on mixing repeats for each direction.
++**Prior results.** In October 2026, before this lab began, Mitchell Owen and Claude Opus [identified two pure neurons per frequency pair and three mixed neurons](https://github.com/Math-for-AI-Safety/MAIS/issues/2#issuecomment-6132277820) in the numerical candidates. In one example they described perpendicular directions within each pure pair and shared phase directions across the mixed triple. They subsequently [reported Lean proofs of the exact minima at five and seven](https://github.com/Math-for-AI-Safety/MAIS/issues/2#issuecomment-6226221666). Here we ask which features follow from minimum width alone and which also require the smallest possible mixer count. We also study coordinatewise addition of vectors, where the same constraint on mixing repeats for each direction.
+ 
+ [Tian](https://arxiv.org/pdf/2410.01779#page=3) studies quadratic networks on finite abelian groups with a loss that projects away the output mean. Our full one-hot equation charges the network for that mean. [Seinari](https://github.com/Math-for-AI-Safety/MAIS/issues/94) also describes how to share a constant across constructions for coprime divisors of a cyclic modulus.
+ 
+@@ -97,7 +97,9 @@
+ 
+ ## Limits
+ 
+-The formal minimum concerns exact one-hot outputs modulo five. It says nothing about approximate classification, training outcomes or the learning-coefficient conjecture in MAIS-O6. The [general unrestricted lower bound](../../../../experiments/E003-seven/PROOF.md) and the [restricted formula for odd moduli](../../../../experiments/E006-cycles/PROOF.md) are paper results. For odd $p\ge 3$, requiring pure tables on one side costs $H_{\rm pure}(p)=2p-1-\mathbf{1}_{\{3\mid p\}}$ neurons in total. This last statement was exploratory. The minimum for general odd moduli remains unresolved. All lab reviews were internal. We make no claim of priority.
++The lab's formal minimum concerns exact one-hot outputs modulo five. It says nothing about approximate classification, training outcomes or the learning-coefficient conjecture in MAIS-O6.
++
++For odd $p\ge 5$, [our E003 derivation](../../../../experiments/E003-seven/PROOF.md) of the unrestricted lower bound $H\ge(3p+1)/2$ is on paper. [Owen and Claude Opus reported an earlier Lean proof of this bound in October](https://github.com/Math-for-AI-Safety/MAIS/issues/2#issuecomment-6226221666). For odd $p\ge 3$, requiring pure tables on one side costs $H_{\rm pure}(p)=2p-1-\mathbf{1}_{\{3\mid p\}}$ neurons in total. This [restricted formula](../../../../experiments/E006-cycles/PROOF.md) is an exploratory paper result. The minimum for general odd moduli remains unresolved. All lab reviews were internal. We make no claim of priority.
+ 
+ ## Replay
+ 

@@ -1,0 +1,91 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PREREG.json",
+    "time": "2026-12-18T21:32:32Z",
+    "by": "runner-E005",
+    "unit": "fits",
+    "sha256": "c9fc9de6c5e3f9971157d1dce9b472399c0f23b81736f1a4a8b22b5c54422b07"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "Minimum.lean",
+    "time": "2026-12-18T21:37:02Z",
+    "by": "runner-E005",
+    "unit": "fits",
+    "note": "Lower.no_seven negates the E002 existential with exactly seven units.",
+    "sha256": "0498f6855857df93a83038c29ad7423e8c880b386c01c022cff481e574964b56"
+   }
+  ]
+ },
+ "minimum": {
+  "versions": [
+   {
+    "value": 8,
+    "source": "Minimum.lean",
+    "time": "2026-12-18T21:37:02Z",
+    "by": "runner-E005",
+    "unit": "neurons",
+    "note": "Lower.minimum gives both directions for every natural width, including zero.",
+    "sha256": "0498f6855857df93a83038c29ad7423e8c880b386c01c022cff481e574964b56"
+   }
+  ]
+ },
+ "excluded_width": {
+  "versions": [
+   {
+    "value": 7,
+    "source": "Minimum.lean",
+    "time": "2026-12-18T21:37:02Z",
+    "by": "runner-E005",
+    "unit": "neurons",
+    "note": "Largest impossible width.",
+    "sha256": "0498f6855857df93a83038c29ad7423e8c880b386c01c022cff481e574964b56"
+   }
+  ]
+ },
+ "modulus": {
+  "versions": [
+   {
+    "value": 5,
+    "source": "Minimum.lean",
+    "time": "2026-12-18T21:37:02Z",
+    "by": "runner-E005",
+    "unit": "residues",
+    "sha256": "0498f6855857df93a83038c29ad7423e8c880b386c01c022cff481e574964b56"
+   }
+  ]
+ },
+ "products": {
+  "versions": [
+   {
+    "value": 6,
+    "source": "Rigidity.lean",
+    "time": "2026-12-18T21:37:02Z",
+    "by": "runner-E005",
+    "unit": "terms",
+    "note": "The projected hypothetical bilinear decomposition.",
+    "sha256": "ced1f2d6d01f8c20049043f308c0f5bdd6c5ce0615764811ee8ccb4001011a1b"
+   }
+  ]
+ },
+ "per_plane": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "Rigidity.lean",
+    "time": "2026-12-18T21:37:02Z",
+    "by": "runner-E005",
+    "unit": "terms",
+    "note": "The first block has cardinality three and the second is its complement.",
+    "sha256": "ced1f2d6d01f8c20049043f308c0f5bdd6c5ce0615764811ee8ccb4001011a1b"
+   }
+  ]
+ }
+}

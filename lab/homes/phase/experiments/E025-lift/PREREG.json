@@ -1,0 +1,45 @@
+{
+ "registered_at": "2026-12-18T23:28:51Z",
+ "by": "runner-E025",
+ "question": "Can Lean check the full vector construction, shared constant, and mixer count in all dimensions?",
+ "kill": "A counterexample refutes its prediction. Missing proof, extra axioms, circular assumptions or dimension-specific checking leave the affected prediction inconclusive.",
+ "design": "Prove an incidence identity by adding one coordinate at a time. Combine the scalar decoders, charging a shared constant, and transfer character purity using additive sections. Check the complete equation, active mixer count and constant deletion in Lean and obtain independent review.",
+ "design_fields": {
+  "model": "Vectors Fin r → Fin 5 with componentwise addition. Real lookup tables feed a single square per neuron and a real linear readout, one output per vector.",
+  "assumptions": "All natural r, q=(5^r−1)/4. No free bias. A neuron is active if its contribution is ever nonzero. A pure table is an affine real combination of the real and imaginary parts of one normalized complex group character.",
+  "prediction": "One circuit in every dimension with width 1+7q, exact one-hot outputs, exactly 3q active simultaneous mixers and shift −1/5^r at coordinate zero on every input after deleting its constant.",
+  "data_for_check": "Pinned Lean replay with warnings fatal, only propext, Classical.choice and Quot.sound allowed. Independent audit of quantifiers, dimension zero and two, activation criterion, ablation and shared indices."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "Record the general formulas and the dimension-two specialization before Lean verification."
+  },
+  {
+   "step": 1,
+   "question": "Does Lean verify one indexed network with the required output, activity count, width and ablation for all dimensions?",
+   "go": "Require clean pinned replay under the stated axioms and independent review. Record partial coverage explicitly."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "For all r≥0, Lean verifies an exact real one-hot vector adder modulo five of width 1+7q where q=(5^r−1)/4.",
+   "claim": "N01.C8",
+   "prior": 0.94,
+   "sense": "supports",
+   "registered_at": "2026-12-18T23:28:51Z"
+  },
+  {
+   "id": "H2",
+   "statement": "Lean verifies that the same circuit has exactly 3q active neurons whose left and right tables each fail the single-character test.",
+   "claim": "N01.C8",
+   "prior": 0.88,
+   "sense": "supports",
+   "registered_at": "2026-12-18T23:28:51Z"
+  }
+ ],
+ "amendments": []
+}

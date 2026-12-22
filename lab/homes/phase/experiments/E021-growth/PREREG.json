@@ -1,0 +1,53 @@
+{
+ "registered_at": "2026-12-18T23:07:57Z",
+ "by": "runner-E021",
+ "question": "Can the gap between the unrestricted lower bound and the four-neuron construction per pair be reduced for every large odd modulus?",
+ "kill": "A fit below a proposed bound or a smaller connected realization refutes the corresponding prediction. Missing rank, marginal or equality cases are inconclusive.",
+ "design": "Select independent products after the output projection and bound the number of rows in each connected readout component. Charge marginal errors to the dimension lost by discarding dependent products. Test equality with two-pair components and compare with exact small cases and the signed construction.",
+ "design_fields": {
+  "model": "Exact real quadratic one-hot addition on an odd cyclic group of order p=2m+1≥3. The readout has no free bias. Define f=1 if three divides p and zero otherwise.",
+  "assumptions": "Arbitrary real input and output tables. A basis of interaction tensors is chosen among the rows after removing a nonzero-sum output column. Delete unused basis terms only from the interaction expansion.",
+  "prediction": "On h pairs a connected component needs at least 4h−1 rows. Width is at least 1+4m−floor((m+f)/2). For even m and p coprime to fifteen raise it by one.",
+  "data_for_check": "A complete paper proof for each claim, independent review, boundary checks at three and five and comparisons at seven, nine, eleven, thirteen, fifteen and twenty-five."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "Fix the three inequalities, the boundary cases and the comparison moduli before the paper audit."
+  },
+  {
+   "step": 1,
+   "question": "Can every inequality be proved including unused products, complete doubling cycles and the two-pair equality case?",
+   "go": "Judge each statement separately. Require every needed case, matching controls and independent review for a positive conclusion."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Every connected component on h output pairs in the specified independent interaction expansion uses at least 4h−1 rows.",
+   "claim": "",
+   "prior": 0.93,
+   "sense": "supports",
+   "registered_at": "2026-12-18T23:07:57Z"
+  },
+  {
+   "id": "H2",
+   "statement": "For odd p=2m+1 at least three, unrestricted width is at least 1+4m−floor((m+f)/2), with f indicating divisibility by three.",
+   "claim": "N03.C8",
+   "prior": 0.88,
+   "sense": "supports",
+   "registered_at": "2026-12-18T23:07:57Z"
+  },
+  {
+   "id": "H3",
+   "statement": "For even m and p=2m+1 at least five coprime to fifteen, unrestricted width is at least 2+4m−m/2.",
+   "claim": "",
+   "prior": 0.77,
+   "sense": "supports",
+   "registered_at": "2026-12-18T23:07:57Z"
+  }
+ ],
+ "amendments": []
+}

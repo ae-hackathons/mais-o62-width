@@ -1,0 +1,26 @@
+# E019 log
+
+Append-only. One line per event, written by `lab.py log`.
+
+- 2026-12-18 22:55Z · Hunch · Hunch: A singleton component leaks its doubled harmonic. A tight joint support for two planes may also be unable to cancel its missing frequency. [by director-phase]
+- 2026-12-18 22:56Z · Note · validity extra:controls pending: Allow the four-row pure block at seven and the eight-unit mixed circuit at five. [by runner-E019]
+- 2026-12-18 22:57Z · Registered · H1, H2 registered with priors 0.84, 0.92. Kill: A verified fit with an excluded pattern refutes that exclusion. A gap in a rank, zero-set or offset step leaves the affected conclusion open. [by runner-E019]
+- 2026-12-18 22:57Z · Launch · step 0 started: Derive the prediction [by runner-E019]
+- 2026-12-18 22:57Z · Fact · E019:predicted = 0 · source PREREG.json [by runner-E019]
+- 2026-12-18 22:57Z · Fact · E019:predicted_split = 0 · source PREREG.json [by runner-E019]
+- 2026-12-18 22:57Z · Step · step 0 pass: Test zero for each specified pattern. Check the pure four-row block and the mixed circuit at five. [by runner-E019]
+- 2026-12-18 22:57Z · Launch · step 1 started: Do the case counts, cancellation arguments and positive controls survive the audit? [by runner-E019]
+- 2026-12-18 22:59Z · Fact · E019:observed = 0 · source PROOF.md [by runner-E019]
+- 2026-12-18 22:59Z · Fact · E019:observed_split = 0 · source PROOF.md [by runner-E019]
+- 2026-12-18 22:59Z · Fact · E019:joint_rows = 7 · source PROOF.md [by runner-E019]
+- 2026-12-18 22:59Z · Fact · E019:remainder = 4 · source PROOF.md [by runner-E019]
+- 2026-12-18 22:59Z · Fact · E019:kernel = 3 · source PROOF.md [by runner-E019]
+- 2026-12-18 22:59Z · Fact · E019:pure_control = 4 · source PROOF.md [by runner-E019]
+- 2026-12-18 22:59Z · Fact · E019:mixed_control = 8 · source PROOF.md [by runner-E019]
+- 2026-12-18 22:59Z · Note · validity assumptions_stated pass: Any projection and any minimizing subspace pair, real tables including zero products. Minimality follows by adjoining a constant and using E016. [by runner-E019]
+- 2026-12-18 22:59Z · Note · validity extra:controls pass: The pure four-row block exceeds tightness. At five an offset reenters the doubled marginal. [by runner-E019]
+- 2026-12-18 22:59Z · Step · step 1 pass: Both patterns excluded on paper. The connected two-pair case uses a pairing on the remaining nonzero rows. Independent review requested. [by runner-E019]
+- 2026-12-18 23:01Z · Result · H1 holds (No two-pair configurations) · Any minimizing subspaces after projection ▸ N03.C6 [by runner-E019]
+- 2026-12-18 23:01Z · Result · H2 holds (Every three-pair graph is connected) · Conditional on a width-twelve fit ▸ N03.C6 [by runner-E019]
+- 2026-12-18 23:01Z · Result · Finding: At width twelve, the restricted readout must use either one frequency pair or three connected pairs. No two-pair pattern works. [by runner-E019]
+- 2026-12-18 23:01Z · Done · GO: V041 passed both exclusions, including the degenerate products and zero coefficients. The unrestricted minimum at seven remains open. [by runner-E019]

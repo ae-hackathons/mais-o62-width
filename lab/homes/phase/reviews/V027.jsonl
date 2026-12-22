@@ -1,0 +1,3 @@
+{"id": "V027", "target": "E012", "kind": "result", "time": "2026-12-18T22:30:04Z", "by": "runner-E012"}
+{"point": {"id": "P1", "text": "Report H1 as exclusion of counts one and two. H2 establishes attainment at three for C5. The zero count follows from Sides.nine at width nine only. E012 leaves the zero case at width eight open in Lean.", "by": "critic-E012", "blocking": false}, "time": "2026-12-18T22:31:13Z"}
+{"close": {"verdict": "pass", "by": "critic-E012", "why": "All six fact hashes match. Clean replay passed 25 modules with only standard axioms. Local square identities and rank seven follow from the fit. Independent Lean counts exclude one and two, confirm E002 indices 5,6,7 and give zero at nine."}, "time": "2026-12-18T22:31:13Z"}

@@ -1,0 +1,86 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 6,
+    "source": "PREREG.json",
+    "time": "2026-12-18T22:02:22Z",
+    "by": "runner-E008",
+    "unit": "squares",
+    "sha256": "1345f12212b4344c9f7b5bda6c2409f52f1de0144ad69ed4948154f6600a8763"
+   }
+  ]
+ },
+ "predicted_fits": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PREREG.json",
+    "time": "2026-12-18T22:02:22Z",
+    "by": "runner-E008",
+    "unit": "fits",
+    "sha256": "1345f12212b4344c9f7b5bda6c2409f52f1de0144ad69ed4948154f6600a8763"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 6,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:03:39Z",
+    "by": "runner-E008",
+    "unit": "squares",
+    "sha256": "5336f2a29bfd403134ac15b394c711775f90b3afcabb5c4fdb1d2a00dcf53963"
+   }
+  ]
+ },
+ "max_saving": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:03:39Z",
+    "by": "runner-E008",
+    "unit": "square",
+    "sha256": "5336f2a29bfd403134ac15b394c711775f90b3afcabb5c4fdb1d2a00dcf53963"
+   }
+  ]
+ },
+ "two_cycle": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:03:39Z",
+    "by": "runner-E008",
+    "unit": "squares",
+    "sha256": "5336f2a29bfd403134ac15b394c711775f90b3afcabb5c4fdb1d2a00dcf53963"
+   }
+  ]
+ },
+ "fixed_fits": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:03:39Z",
+    "by": "runner-E008",
+    "unit": "fits",
+    "sha256": "5336f2a29bfd403134ac15b394c711775f90b3afcabb5c4fdb1d2a00dcf53963"
+   }
+  ]
+ },
+ "fixed_width": {
+  "versions": [
+   {
+    "value": 13,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:03:39Z",
+    "by": "runner-E008",
+    "unit": "neurons",
+    "sha256": "5336f2a29bfd403134ac15b394c711775f90b3afcabb5c4fdb1d2a00dcf53963"
+   }
+  ]
+ }
+}

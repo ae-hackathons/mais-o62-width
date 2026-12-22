@@ -1,0 +1,3 @@
+{"id": "V005", "target": "E004", "kind": "design", "time": "2026-12-18T21:12:09Z", "by": "runner-E004"}
+{"point": {"id": "P1", "text": "Check that lower rank degeneracies and arbitrary constant shifts were allowed. Avoid asserting both tables must individually mix unless separately proved.", "by": "critic-self", "blocking": false}, "time": "2026-12-18T21:12:25Z"}
+{"close": {"verdict": "pass", "by": "critic-self", "why": "Proof audit scoped to one-frequency-per-neuron at five with width nine as a control."}, "time": "2026-12-18T21:12:25Z"}

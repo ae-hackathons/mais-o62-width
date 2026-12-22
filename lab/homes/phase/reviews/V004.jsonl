@@ -1,0 +1,2 @@
+{"id": "V004", "target": "E003", "kind": "result", "time": "2026-12-18T21:08:28Z", "by": "runner-E003"}
+{"close": {"verdict": "pass", "by": "critic-self", "why": "Basis support argument, both signed harmonics and order-three control checked. Human-readable algebra only, pending formal verification."}, "time": "2026-12-18T21:08:53Z"}

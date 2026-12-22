@@ -1,0 +1,25 @@
+name = "O62Width"
+version = "0.1.0"
+defaultTargets = ["O62Width"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
+
+[[require]]
+name = "MAIS"
+git = "https://github.com/seinari-ai/mais-lean"
+rev = "a06426c21b532baa8c0fbd8978fb888a3a1ac759"
+
+[[lean_lib]]
+name = "O62Width"
+
+# Mitchell Owen and Claude Opus's width-12 fit at p = 7 (MAIS issue #2), vendored; see Owen/README.md.
+[[lean_lib]]
+name = "Owen"
+srcDir = "Owen"
+roots = ["Philos"]
+globs = ["Philos.+"]
+leanOptions = {autoImplicit = false}

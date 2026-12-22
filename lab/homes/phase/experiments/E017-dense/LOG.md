@@ -1,0 +1,25 @@
+# E017 log
+
+Append-only. One line per event, written by `lab.py log`.
+
+- 2026-12-18 22:51Z · Hunch · Hunch: Dense readouts at twice the real input dimension minus one should force rational interpolation incompatible with the two single-input marginals. [by director-phase]
+- 2026-12-18 22:53Z · Note · validity extra:boundaries pending: Check interaction-only interpolation, the order-three endpoint and sparse projection at five. [by runner-E017]
+- 2026-12-18 22:54Z · Registered · H1, H2 registered with priors 0.86, 0.81. Kill: Any exact fit satisfying density and sharing at least three dimensions at seven refutes H1. Missing cases or a failed control give an inconclusive audit. [by runner-E017]
+- 2026-12-18 22:54Z · Launch · step 0 started: Derive the prediction [by runner-E017]
+- 2026-12-18 22:54Z · Fact · E017:predicted = 2 · source PREREG.json [by runner-E017]
+- 2026-12-18 22:54Z · Step · step 0 pass: Fix a dense projection. Test an upper bound of two on the intersection, allowing both smaller cases and all sparse readouts. Three controls specified. [by runner-E017]
+- 2026-12-18 22:54Z · Launch · step 1 started: Does the intersection bound follow without assuming distinct nodes or particular table coefficients? [by runner-E017]
+- 2026-12-18 22:55Z · Fact · E017:observed = 2 · source PROOF.md [by runner-E017]
+- 2026-12-18 22:55Z · Fact · E017:minimum_possible = 1 · source PROOF.md [by runner-E017]
+- 2026-12-18 22:55Z · Fact · E017:rows = 11 · source PROOF.md [by runner-E017]
+- 2026-12-18 22:55Z · Fact · E017:side_rank = 6 · source PROOF.md [by runner-E017]
+- 2026-12-18 22:55Z · Fact · E017:interaction_only = 6 · source PROOF.md [by runner-E017]
+- 2026-12-18 22:55Z · Fact · E017:at_three = 2 · source PROOF.md [by runner-E017]
+- 2026-12-18 22:55Z · Fact · E017:at_five = 4 · source PROOF.md [by runner-E017]
+- 2026-12-18 22:55Z · Note · validity assumptions_stated pass: All qualifying eliminations tested. Density is required only on projected readout columns. The proof derives node distinctness and treats common zeros. [by runner-E017]
+- 2026-12-18 22:55Z · Note · validity extra:boundaries pass: Interaction interpolation permits six at seven. Order three permits two. The width-eight witness at five omits an output pair on four surviving columns. [by runner-E017]
+- 2026-12-18 22:55Z · Step · step 1 pass: The left marginal alone gives the intersection bound of two in both scopes. The proof leaves smaller dimensions and sparse readouts open. [by runner-E017]
+- 2026-12-18 22:56Z · Result · H1 holds (At most two shared dimensions) · Dense projection, paper proof ▸ N03.C4 [by runner-E017]
+- 2026-12-18 22:56Z · Result · H2 holds (Same ceiling at width twice p minus two) · Odd moduli from five, dense projections only [by runner-E017]
+- 2026-12-18 22:56Z · Result · Finding: If every projected readout column uses every frequency pair, the two centered input spaces share at most two dimensions. The constraint comes from cancelling terms that depend on only one input. [by runner-E017]
+- 2026-12-18 22:56Z · Done · GO: V038 verified both overlap bounds on paper. The proposed general dense exclusion remains open. [by runner-E017]

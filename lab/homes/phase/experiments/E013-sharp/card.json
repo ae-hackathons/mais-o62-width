@@ -1,0 +1,166 @@
+{
+ "schema": 2,
+ "id": "E013",
+ "home": "phase",
+ "slug": "sharp",
+ "title": "Can Lean certify the sharp minimum of three common mixed neurons?",
+ "template": "theory",
+ "narrative": "N01",
+ "secondary": [],
+ "serves": [
+  "N01.C4",
+  "N01.C5"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "Use the complementary sets where one frequency vanishes to reuse the verified cubic profile bound for the zero case.",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "V030 independently verified the sharp count and both control circuits. The character-based restatement also passed the full replay.",
+ "next": "Compare the formal count with explicit examples and seek a classification of other possible common counts.",
+ "question": "Can Lean exclude zero common rows and certify three as the minimum from the exact network equation?",
+ "why": "E012 leaves the zero case open in Lean. Closing it would establish an exact count with no overlap premise.",
+ "design": "Formalize the disjointness contradiction using the kernel, local marginal squares and the cubic dimension bound. Combine it with E012 and check the real construction.",
+ "kill": "Any exact width-eight fit with fewer than three common rows refutes sharpness. A formal endpoint with extra assumptions or a failed rebuild leaves verification incomplete.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E013",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "Real width-eight squared sums with arbitrary lookup tables and readouts. All one-hot equations modulo five. No free bias.",
+  "assumptions": "Use Sides.Active and Sides.Pure. One common index means both tables of one active neuron fail purity. No nonzero-coefficient or overlap premise.",
+  "prediction": "Every fit has an active common index, hence three distinct such indices by E012. The E002 witness attains three.",
+  "data_for_check": "Lean theorem types and axiom reports. Controls at eight and nine. Rebuild every local module with warnings as errors and independently check statement scope."
+ },
+ "answers": {
+  "track": "Exact quantitative restrictions on optimal representations.",
+  "novel": "Formal verification of a prior paper result. A simplified complementary restriction argument was identified before registration. No priority claim.",
+  "demo": "Show both amplitude columns for three mixed units and compare the nine-unit pure implementation."
+ },
+ "plain": {
+  "one_line": "Verify that at least three neurons in every width-eight fit at five mix both inputs.",
+  "findings": [
+   "At width eight modulo five, every exact solution has at least three neurons mixing both frequencies in each input table. Lean verifies this minimum and the example achieving it."
+  ],
+  "running": [],
+  "limits": [
+   "The result concerns exact outputs. It leaves the full range of higher counts and training outcomes open."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Lean certifies zero width-eight exact fits modulo five with disjoint sets of active left-mixed and right-mixed neurons.",
+   "claim": "N01.C4",
+   "prior": 0.78,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Every fit has a common neuron",
+   "qualifier": "Lean, no overlap assumption",
+   "evidence": [
+    "observed",
+    "profile_bound"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T22:41:28Z",
+   "registered_at": "2026-12-18T22:31:54Z",
+   "post_hoc": false
+  },
+  {
+   "id": "H2",
+   "statement": "Lean certifies at least three distinct common mixed indices in every exact width-eight fit at five, attained by E002.",
+   "claim": "N01.C5",
+   "prior": 0.77,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Minimum three, attained by E002",
+   "qualifier": "Unconditional Lean theorem at width eight",
+   "evidence": [
+    "minimum",
+    "attained"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T22:41:28Z",
+   "registered_at": "2026-12-18T22:31:54Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "Specify the unconditional existential and sharp bound using the same predicate as E012.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Require existence of a common index from the equation alone, then three distinct such indices and the matching example. Use E012 Common throughout.",
+   "at": "2026-12-18T22:31:54Z",
+   "started": "2026-12-18T22:31:54Z"
+  },
+  {
+   "step": 1,
+   "question": "Does a fresh check certify at least three simultaneous mixed indices from an arbitrary exact fit alone?",
+   "cost": "varies",
+   "go": "End-to-end proofs without warning or additional axioms, explicit attainment at three and pure control at nine, and independent scope review.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Sharp.shared excludes zero common mixed neurons. Sharp.sharp_count proves the matching minimum without extra premises. Independent verification follows.",
+   "at": "2026-12-18T22:37:45Z",
+   "started": "2026-12-18T22:31:54Z"
+  }
+ ],
+ "validity": {
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "Sharp.count_lower takes every real width-eight fit and concludes the count bound with no overlap premise. Sharp.count_witness uses E002 exact weights and the same mixedSet definition.",
+   "at": "2026-12-18T22:36:39Z"
+  },
+  "extra:axioms": {
+   "result": "pass",
+   "note": "Clean replay rebuilt thirty-two local modules with warnings as errors. All checked endpoints depend only on propext, Classical.choice and Quot.sound.",
+   "at": "2026-12-18T22:37:45Z"
+  },
+  "extra:controls": {
+   "result": "pass",
+   "note": "Replayed the exact width-eight witness with its paid constant, ablation and active index set. Sides.nine at nine gives the all-pure control.",
+   "at": "2026-12-18T22:37:45Z"
+  },
+  "extra:scope": {
+   "result": "pass",
+   "note": "The supplementary PhaseAudit.sharp, width and pure_width were checked from scratch with all thirty-three modules. PhaseAudit.Pure is stated directly in terms of character functions.",
+   "at": "2026-12-18T22:41:09Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T22:30:19Z",
+ "registered": "2026-12-18T22:31:54Z",
+ "done_at": "2026-12-18T22:41:28Z",
+ "sessions": [],
+ "reached": "done"
+}

@@ -1,0 +1,45 @@
+{
+ "registered_at": "2026-12-18T22:39:50Z",
+ "by": "runner-E015",
+ "question": "With fixed sign-adjusted pure helpers and arbitrary squares of mixtures of the projected pairs, which odd moduli save a unit?",
+ "kill": "A smaller dictionary fit or a failure of attainment refutes the formula. Without a justified global lower bound and grid reduction, report only independently verified parts.",
+ "design": "Use a paid constant and two helpers per frequency pair. Prove a two-way reduction from the grid to real cyclic corrections and count all cycles of length one or two.",
+ "design_fields": {
+  "model": "Real quadratic one-hot adder modulo odd p at least three. Fixed signed helpers and arbitrary affine squares of the specified Z projections, linear readout.",
+  "assumptions": "All pairs choose representatives independently. Include composite moduli and both signs, shared constants and unrestricted mixing across all projected variables.",
+  "prediction": "The exact dictionary width is 2p−1−[3 divides p]−[5 divides p]. It is an upper bound for the unrestricted model.",
+  "data_for_check": "Paper derivation, contingent on a verified multi-cycle lemma from E014 or an independent proof. Controls at 3, 5, 7, 9, 15, 17 and 25 and an elementary finite abelian extension."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "State all fixed projections, signs and exact counts, including a two-cycle and multiple long cycles."
+  },
+  {
+   "step": 1,
+   "question": "Does the network reduction yield both bounds with no per-cycle independence assumption?",
+   "go": "Verify both signs and arbitrary readouts on the entire grid, the global polynomial bound and the boundary cases."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "For every odd p at least three the specified dictionary has exact minimum 2p−1−[3 divides p]−[5 divides p], furnishing an unrestricted upper bound.",
+   "claim": "N02.C6",
+   "prior": 0.92,
+   "sense": "supports",
+   "registered_at": "2026-12-18T22:39:50Z"
+  },
+  {
+   "id": "H2",
+   "statement": "For finite abelian groups of odd order n at least three the analogous minimum equals 2n−1−(|G[3]|−1)/2−(|G[5]|−1)/4.",
+   "claim": "",
+   "prior": 0.87,
+   "sense": "supports",
+   "registered_at": "2026-12-18T22:39:50Z"
+  }
+ ],
+ "amendments": []
+}

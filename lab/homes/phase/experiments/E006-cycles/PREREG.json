@@ -1,0 +1,45 @@
+{
+ "registered_at": "2026-12-18T21:48:10Z",
+ "by": "runner-E006",
+ "question": "What is the least width if only the left input tables must be single-frequency?",
+ "kill": "A smaller admissible exact fit or impossibility at the claimed threshold refutes it. A failed construction alone or any proof gap leaves that case open.",
+ "design": "Audit an exploratory proof by tracking each doubled frequency through the global readout kernel. Prove the matching construction, allowing arbitrary offsets, opposite tables and inactive neurons. Check fixed points, cycles of length two and longer cycles, and the known mixed circuit.",
+ "design_fields": {
+  "model": "Real quadratic one-hot addition at an odd modulus p of at least three with no free output bias.",
+  "assumptions": "Each active left table is a constant plus one sine-cosine pair. Partners on the right may have all frequencies. Allow composite p.",
+  "prediction": "Minimum nine at five. In general 2p minus one, with one further saving exactly when three divides p.",
+  "data_for_check": "Exact symbolic proof, upper-bound synthesis, cycle rank, p equal to 3,5,7,9, and E002 after dropping the restriction."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "A formula covering the fixed point and every nontrivial doubling cycle."
+  },
+  {
+   "step": 1,
+   "question": "Does the rank count survive cancellation and agree with an exact construction?",
+   "go": "Proof covers all cases, critical review passes and controls give widths 4, 9, 13, 16 at moduli 3, 5, 7, 9."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "At modulus five, nine neurons are necessary and sufficient if only the left input tables are single-frequency. At width eight each side must therefore have a mixed table.",
+   "claim": "N01.C3",
+   "prior": 0.94,
+   "sense": "supports",
+   "registered_at": "2026-12-18T21:48:10Z"
+  },
+  {
+   "id": "H2",
+   "statement": "For every odd p at least three the left-pure minimum equals 2p minus one minus the indicator that three divides p.",
+   "claim": "",
+   "prior": 0.82,
+   "sense": "supports",
+   "registered_at": "2026-12-18T21:48:10Z"
+  }
+ ],
+ "amendments": []
+}

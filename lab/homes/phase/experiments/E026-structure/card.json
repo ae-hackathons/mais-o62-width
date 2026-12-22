@@ -1,0 +1,171 @@
+{
+ "schema": 2,
+ "id": "E026",
+ "home": "phase",
+ "slug": "structure",
+ "title": "What do adders with the fewest mixed neurons look like?",
+ "template": "theory",
+ "narrative": "N01",
+ "secondary": [],
+ "serves": [
+  "N01.C7"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "After projecting an optimal adder, seven independent tensors give a stronger restriction than the eight-row count alone. Tightness might force four pure rows, aligned mixed directions and a unique constant square.",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "V058 checked the equality structure assuming E024, including the pure offsets, common multipliers, positive constant square and sign control.",
+ "next": "Test any forced features in a formal audit or use them to classify the remaining free scalar parameters.",
+ "question": "At the minimum mixer count, which rows must be pure and must there be one constant square?",
+ "why": "The scalar example has four pure rows, a constant square and three aligned mixers. A universal description would identify features learned directly from width and frequency support.",
+ "design": "Audit a proposed equality analysis using the independent seven-row groups of E024 and the two cross tensors in E011. Classify the exclusive supports, then vary the eliminated column and test whether the total constant output can involve several rows. Compare the explicit circuit and a sign-changing control.",
+ "kill": "An exact sharp example violating a registered property refutes that property. An unproved rank, direction or projection reduction leaves it inconclusive.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E026",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "Exact vector addition over the five-element field for positive dimension r, q=(5^r−1)/4. Width 1+7q, arbitrary real whole-vector tables, linear readout of squared sums, no free bias.",
+  "assumptions": "At most 3q active simultaneous mixers. Both tables of each mixer contain at least two nonconstant character pairs each. Work after any elimination of an original column of nonzero coordinate sum. Mean offset is the sum of the two table averages.",
+  "prediction": "Every projected line has three simultaneous mixers and two pure rows per pair with zero mean offset. One nonzero-sum column has constant squared activation. On each line all mixed cross tensors share a single list of real coefficients.",
+  "data_for_check": "Retrospective paper audit with independent review. Test the E002 and E024 examples and replace the constant preactivation by a sign depending on a single input to show the boundary."
+ },
+ "answers": {
+  "track": "Interpretability through sharp width and frequency support.",
+  "novel": "Adds necessity to the observed structure. Priority unassessed.",
+  "demo": "Highlight which features of the eight-neuron circuit are forced and flip the constant neuron’s sign without changing its square."
+ },
+ "plain": {
+  "one_line": "Determine which features of the example are forced if both width and simultaneous mixing are minimal.",
+  "findings": [
+   "At both minima, each direction has three aligned simultaneous mixers and two perpendicular pure rows per frequency pair. Each pure row has zero combined mean. Only one column carries the output sum and its square is constant."
+  ],
+  "running": [],
+  "limits": [
+   "Uses E024’s paper theorem. The sign before squaring can vary. Higher mixer counts remain unclassified."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "At minimum width with at most 3q simultaneous mixers, each projected line has exactly three and two rows pure on both sides per pair with zero sum of means. This is attained.",
+   "claim": "N01.C7",
+   "prior": 0.87,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Three mixed and four pure per line",
+   "qualifier": "Paper proof using E024",
+   "evidence": [
+    "observed",
+    "pure",
+    "pure_line",
+    "offset",
+    "pure_two"
+   ],
+   "seeds": 0,
+   "families": [],
+   "since": "2026-12-21T12:34:43Z",
+   "registered_at": "2026-12-21T12:28:50Z",
+   "post_hoc": false
+  },
+  {
+   "id": "H2",
+   "statement": "In every such circuit exactly one readout column has nonzero coordinate sum. Its squared activation is constant.",
+   "claim": "",
+   "prior": 0.82,
+   "sense": "supports",
+   "status": "holds",
+   "result": "One nonzero-sum column with constant square",
+   "qualifier": "Exploratory paper proof",
+   "evidence": [
+    "dc"
+   ],
+   "seeds": 0,
+   "families": [],
+   "since": "2026-12-21T12:34:43Z",
+   "registered_at": "2026-12-21T12:28:50Z",
+   "post_hoc": false
+  },
+  {
+   "id": "H3",
+   "statement": "On the three mixed rows of each projected line, both cross tensors factor through the same nonzero real coefficient list, with separate fixed tensors.",
+   "claim": "",
+   "prior": 0.85,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Common real multipliers for both tensors",
+   "qualifier": "Exploratory paper proof",
+   "evidence": [
+    "rank"
+   ],
+   "seeds": 0,
+   "families": [],
+   "since": "2026-12-21T12:34:43Z",
+   "registered_at": "2026-12-21T12:28:50Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "Record the projection, sharp count, offset, alignment and constant predictions before the detailed paper audit.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "For any permitted projection predict three mixers sharing one coefficient list and two pure rows with zero combined mean per pair. Predict a unique nonzero-sum column with constant square.",
+   "at": "2026-12-21T12:29:03Z",
+   "started": "2026-12-21T12:28:50Z"
+  },
+  {
+   "step": 1,
+   "question": "Can the rank argument force these features in every sharp circuit?",
+   "cost": "varies",
+   "go": "Require a complete paper argument and independent review. Check both example families and the sign control. Judge each conclusion separately.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "V058 audited the rank cases, actual projections, offsets, shared multipliers, unique constant square and both examples with the sign control.",
+   "at": "2026-12-21T12:34:42Z",
+   "started": "2026-12-21T12:29:04Z"
+  }
+ ],
+ "validity": {
+  "extra:boundary": {
+   "result": "pass",
+   "note": "E002 and E024 have the forced rows. Flipping the constant preactivation sign at one input preserves every square and the simultaneous count.",
+   "at": "2026-12-21T12:32:41Z"
+  },
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "Uses E024 for every qualifying projection. Sections 1–4 keep actual centered tables, offsets, all empty supports and all kernel ranks.",
+   "at": "2026-12-21T12:32:41Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T23:31:36Z",
+ "registered": "2026-12-21T12:28:50Z",
+ "done_at": "2026-12-21T12:34:55Z",
+ "sessions": [],
+ "reached": "done"
+}

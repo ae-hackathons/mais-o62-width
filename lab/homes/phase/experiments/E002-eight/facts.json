@@ -1,0 +1,42 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PREREG.json",
+    "time": "2026-12-18T21:08:39Z",
+    "by": "runner-E002",
+    "n": 125,
+    "unit": "mismatches",
+    "sha256": "774f9fcf58712d173a5ef434cd4f0381bf0f9fc10ecccbddcc048174b4a7de55"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "Eight.lean",
+    "time": "2026-12-18T21:12:13Z",
+    "by": "runner-E002",
+    "n": 125,
+    "unit": "mismatches",
+    "note": "width_eight, all Fin 5 triples",
+    "sha256": "2c728c8f834ec2f7f04cc4fee70ade3f0a815db36f0951ef74c52692d2f59caa"
+   }
+  ]
+ },
+ "deletion_errors_min": {
+  "versions": [
+   {
+    "value": 25,
+    "source": "Eight.lean",
+    "time": "2026-12-18T21:12:13Z",
+    "by": "runner-E002",
+    "unit": "mismatches",
+    "note": "remove_constant changes coordinate zero for every input pair",
+    "sha256": "2c728c8f834ec2f7f04cc4fee70ade3f0a815db36f0951ef74c52692d2f59caa"
+   }
+  ]
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "registered_at": "2026-12-18T22:48:29Z",
+ "by": "runner-E016",
+ "question": "Can any eleven real squares implement the entire one-hot output at seven?",
+ "kill": "An exact fit at eleven refutes the exclusion. Missing cases, unjustified rank transfer or failed controls require an inconclusive verdict.",
+ "design": "Audit an exploratory minimal-subspace argument after eliminating one neuron. Check every possible number of active frequency pairs, including dependent interactions, and use the previous purity obstruction only where its assumptions hold. Test the boundaries at five and thirteen units at seven.",
+ "design_fields": {
+  "model": "One-hot addition at odd p. A hidden unit squares the sum of two arbitrary real lookup tables. Output columns are arbitrary real vectors.",
+  "assumptions": "All pairs must be exact, with no free output bias. No symmetry, generic rank, support, helper, nonzero weight or offset assumption.",
+  "prediction": "Zero exact width-eleven fits at seven. Exploratory extension to a lower bound of 3m+3 for p=2m+1≥7 coprime to three.",
+  "data_for_check": "A complete paper case split with independent review. A counterexample must satisfy every output on the whole grid. No trials or stored runs."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "Freeze the two exclusion criteria and the tests at five and seven before the paper audit."
+  },
+  {
+   "step": 1,
+   "question": "Do projection, rank transfer, all possible remainders and both controls survive a full proof check?",
+   "go": "GO on the main claim requires a complete proof at seven, correct controls and independent review. Judge the extension separately."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "There are zero exact width-eleven real quadratic adders modulo seven with unrestricted tables and no free output bias.",
+   "claim": "N03.C1",
+   "prior": 0.91,
+   "sense": "supports",
+   "registered_at": "2026-12-18T22:48:29Z"
+  },
+  {
+   "id": "H2",
+   "statement": "For every odd p=2m+1 at least seven coprime to three, exact quadratic addition requires at least 3m+3 real neurons.",
+   "claim": "",
+   "prior": 0.79,
+   "sense": "supports",
+   "registered_at": "2026-12-18T22:48:29Z"
+  }
+ ],
+ "amendments": []
+}

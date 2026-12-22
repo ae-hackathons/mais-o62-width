@@ -1,0 +1,2 @@
+{"id": "V046", "target": "E021", "kind": "design", "time": "2026-12-18T23:07:34Z", "by": "runner-E021"}
+{"close": {"verdict": "pass", "by": "critic-E021", "why": "H2 exactly matches N03.C8 and specializes to twelve at seven. H1 and H3 remain exploratory. V045 fixed all three predictions and priors before the premature step marker. L007–L011 show only predictions, no audit results. Preserve their history and record sourced versions after registration."}, "time": "2026-12-18T23:07:47Z"}

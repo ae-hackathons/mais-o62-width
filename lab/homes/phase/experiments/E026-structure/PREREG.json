@@ -1,0 +1,53 @@
+{
+ "registered_at": "2026-12-21T12:28:50Z",
+ "by": "runner-E026",
+ "question": "At the minimum mixer count, which rows must be pure and must there be one constant square?",
+ "kill": "An exact sharp example violating a registered property refutes that property. An unproved rank, direction or projection reduction leaves it inconclusive.",
+ "design": "Audit a proposed equality analysis using the independent seven-row groups of E024 and the two cross tensors in E011. Classify the exclusive supports, then vary the eliminated column and test whether the total constant output can involve several rows. Compare the explicit circuit and a sign-changing control.",
+ "design_fields": {
+  "model": "Exact vector addition over the five-element field for positive dimension r, q=(5^r−1)/4. Width 1+7q, arbitrary real whole-vector tables, linear readout of squared sums, no free bias.",
+  "assumptions": "At most 3q active simultaneous mixers. Both tables of each mixer contain at least two nonconstant character pairs each. Work after any elimination of an original column of nonzero coordinate sum. Mean offset is the sum of the two table averages.",
+  "prediction": "Every projected line has three simultaneous mixers and two pure rows per pair with zero mean offset. One nonzero-sum column has constant squared activation. On each line all mixed cross tensors share a single list of real coefficients.",
+  "data_for_check": "Retrospective paper audit with independent review. Test the E002 and E024 examples and replace the constant preactivation by a sign depending on a single input to show the boundary."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "Record the projection, sharp count, offset, alignment and constant predictions before the detailed paper audit."
+  },
+  {
+   "step": 1,
+   "question": "Can the rank argument force these features in every sharp circuit?",
+   "go": "Require a complete paper argument and independent review. Check both example families and the sign control. Judge each conclusion separately."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "At minimum width with at most 3q simultaneous mixers, each projected line has exactly three and two rows pure on both sides per pair with zero sum of means. This is attained.",
+   "claim": "N01.C7",
+   "prior": 0.87,
+   "sense": "supports",
+   "registered_at": "2026-12-21T12:28:50Z"
+  },
+  {
+   "id": "H2",
+   "statement": "In every such circuit exactly one readout column has nonzero coordinate sum. Its squared activation is constant.",
+   "claim": "",
+   "prior": 0.82,
+   "sense": "supports",
+   "registered_at": "2026-12-21T12:28:50Z"
+  },
+  {
+   "id": "H3",
+   "statement": "On the three mixed rows of each projected line, both cross tensors factor through the same nonzero real coefficient list, with separate fixed tensors.",
+   "claim": "",
+   "prior": 0.85,
+   "sense": "supports",
+   "registered_at": "2026-12-21T12:28:50Z"
+  }
+ ],
+ "amendments": []
+}

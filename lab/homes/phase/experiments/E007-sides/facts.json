@@ -1,0 +1,78 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PREREG.json",
+    "time": "2026-12-18T21:49:22Z",
+    "by": "runner-E007",
+    "unit": "fits",
+    "sha256": "1addf9120efee3ae24a37d741ec69ebad130c3e6f3ef8b9682d18c85d794a075"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "BothSides.lean",
+    "time": "2026-12-18T21:56:23Z",
+    "by": "runner-E007",
+    "unit": "fits",
+    "note": "Sides.both_sides excludes a width-eight fit having an entirely pure side. Witness indices are independent.",
+    "sha256": "344a74969471b849445ca6b591d8dff234164ea11e981fece16cd80cd07878c6"
+   }
+  ]
+ },
+ "restricted_minimum": {
+  "versions": [
+   {
+    "value": 9,
+    "source": "BothSides.lean",
+    "time": "2026-12-18T21:56:23Z",
+    "by": "runner-E007",
+    "unit": "neurons",
+    "note": "Sides.pure_minimum combines the lower bound for active pure left tables with the common-frequency nine-unit construction.",
+    "sha256": "344a74969471b849445ca6b591d8dff234164ea11e981fece16cd80cd07878c6"
+   }
+  ]
+ },
+ "upper": {
+  "versions": [
+   {
+    "value": 9,
+    "source": "Nine.lean",
+    "time": "2026-12-18T21:56:23Z",
+    "by": "runner-E007",
+    "unit": "neurons",
+    "note": "A paid constant and four real units per nonconstant frequency pair.",
+    "sha256": "bc1663fd09b93693864cb02b603335a4282a6c7bacc8d9edae22f220ba5f3ca8"
+   }
+  ]
+ },
+ "kernel_dimension": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "SideRank.lean",
+    "time": "2026-12-18T21:56:23Z",
+    "by": "runner-E007",
+    "unit": "dimensions",
+    "note": "An eight-column surjective readout to five output coordinates.",
+    "sha256": "68d5fa7cccdbd20ff7ba20dcbef5d9ba8333a1eb8884748101b3110abb43ec21"
+   }
+  ]
+ },
+ "block_product_rank": {
+  "versions": [
+   {
+    "value": 2,
+    "source": "SideRank.lean",
+    "time": "2026-12-18T21:56:23Z",
+    "by": "runner-E007",
+    "unit": "dimensions",
+    "sha256": "68d5fa7cccdbd20ff7ba20dcbef5d9ba8333a1eb8884748101b3110abb43ec21"
+   }
+  ]
+ }
+}

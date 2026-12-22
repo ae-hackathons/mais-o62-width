@@ -1,0 +1,173 @@
+{
+ "schema": 2,
+ "id": "E015",
+ "home": "phase",
+ "slug": "signed",
+ "title": "Which odd moduli save neurons with signed doubling corrections?",
+ "template": "theory",
+ "narrative": "N02",
+ "secondary": [],
+ "serves": [
+  "N02.C6"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "Choose each pair of pure helpers by the sign of doubling, then apply a global affine-square lower bound to the remaining corrections.",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "V033 checked the signed helpers and joint polynomial reduction. The construction gives general upper bounds, with exact minima only for its dictionary.",
+ "next": "Test restrictions that can be removed, especially for arbitrary tables at seven.",
+ "question": "With fixed sign-adjusted pure helpers and arbitrary squares of mixtures of the projected pairs, which odd moduli save a unit?",
+ "why": "A sharp construction would extend the five-residue example to composite moduli, including cycles of both signs.",
+ "design": "Use a paid constant and two helpers per frequency pair. Prove a two-way reduction from the grid to real cyclic corrections and count all cycles of length one or two.",
+ "kill": "A smaller dictionary fit or a failure of attainment refutes the formula. Without a justified global lower bound and grid reduction, report only independently verified parts.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E015",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "Real quadratic one-hot adder modulo odd p at least three. Fixed signed helpers and arbitrary affine squares of the specified Z projections, linear readout.",
+  "assumptions": "All pairs choose representatives independently. Include composite moduli and both signs, shared constants and unrestricted mixing across all projected variables.",
+  "prediction": "The exact dictionary width is 2p−1−[3 divides p]−[5 divides p]. It is an upper bound for the unrestricted model.",
+  "data_for_check": "Paper derivation, contingent on a verified multi-cycle lemma from E014 or an independent proof. Controls at 3, 5, 7, 9, 15, 17 and 25 and an elementary finite abelian extension."
+ },
+ "answers": {
+  "track": "Signed doubling and exact neural representation.",
+  "novel": "The deduction was sketched before registration. No claim of priority for the upper bound or restricted result.",
+  "demo": "Contrast the return sign at five with a length-three orbit at seven. Show both savings at fifteen."
+ },
+ "plain": {
+  "one_line": "Test the exact price of the signed Fourier construction across all odd moduli.",
+  "findings": [
+   "The fixed helpers and arbitrary projected squares need two neurons per residue less one, with one additional saving when three divides the odd modulus and another when five divides it."
+  ],
+  "running": [],
+  "limits": [
+   "The lower bound is for this dictionary. Other networks may use fewer neurons."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "For every odd p at least three the specified dictionary has exact minimum 2p−1−[3 divides p]−[5 divides p], furnishing an unrestricted upper bound.",
+   "claim": "N02.C6",
+   "prior": 0.92,
+   "sense": "supports",
+   "status": "holds",
+   "result": "One saving per divisor among three, five",
+   "qualifier": "Paper theorem, specified dictionary only",
+   "evidence": [
+    "observed",
+    "cyclic_three",
+    "cyclic_five",
+    "cyclic_seven",
+    "cyclic_nine",
+    "cyclic_fifteen",
+    "cyclic_seventeen",
+    "cyclic_twenty_five"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T22:42:51Z",
+   "registered_at": "2026-12-18T22:39:50Z",
+   "post_hoc": false
+  },
+  {
+   "id": "H2",
+   "statement": "For finite abelian groups of odd order n at least three the analogous minimum equals 2n−1−(|G[3]|−1)/2−(|G[5]|−1)/4.",
+   "claim": "",
+   "prior": 0.87,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Torsion counts determine the savings",
+   "qualifier": "Exploratory paper theorem, odd finite abelian groups",
+   "evidence": [
+    "elementary_nine",
+    "elementary_twenty_five",
+    "cyclic_nine",
+    "cyclic_twenty_five"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T22:42:51Z",
+   "registered_at": "2026-12-18T22:39:50Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "State all fixed projections, signs and exact counts, including a two-cycle and multiple long cycles.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Each pair uses two paid helpers. Predict one square saved per order-three pair and order-five swap. At cyclic orders 3, 5, 7, 9, 15, 17 and 25 predict 4, 8, 13, 16, 27, 33 and 48.",
+   "at": "2026-12-18T22:39:50Z",
+   "started": "2026-12-18T22:39:50Z"
+  },
+  {
+   "step": 1,
+   "question": "Does the network reduction yield both bounds with no per-cycle independence assumption?",
+   "cost": "varies",
+   "go": "Verify both signs and arbitrary readouts on the entire grid, the global polynomial bound and the boundary cases.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "A global application of E014 applies after the grid reduction. Single and repeated cyclic factors give the predicted savings. Independent review requested.",
+   "at": "2026-12-18T22:41:09Z",
+   "started": "2026-12-18T22:39:50Z"
+  }
+ ],
+ "validity": {
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "Odd finite abelian groups, paid constant and both helpers per pair. Adjustable affine forms may mix all pairs. Only an upper bound is inferred for unrestricted architectures.",
+   "at": "2026-12-18T22:41:09Z"
+  },
+  "extra:signs": {
+   "result": "pass",
+   "note": "Both sign expansions give the signed corrected square, with signed cosine recovery and a common sine equation.",
+   "at": "2026-12-18T22:41:09Z"
+  },
+  "extra:grid": {
+   "result": "pass",
+   "note": "All cross-orbit cosine-sine entries isolate the quadratic part. The remaining helper and marginal coefficients vanish.",
+   "at": "2026-12-18T22:41:09Z"
+  },
+  "extra:controls": {
+   "result": "pass",
+   "note": "Nine control groups including two pairs of equal order with different torsion. Order seventeen exercises two length-four orbits.",
+   "at": "2026-12-18T22:41:09Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T22:37:17Z",
+ "registered": "2026-12-18T22:39:50Z",
+ "done_at": "2026-12-18T22:42:52Z",
+ "sessions": [],
+ "reached": "done"
+}

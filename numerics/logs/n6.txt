@@ -1,0 +1,1 @@
+p=9 pairs=[1],[2] R=7 zero_at=[2, 4] trials=40 exact_hits(<1e-9)=0 best=3.33e-05 (max|W|=26192.7) median=2.83e-04 time=59s

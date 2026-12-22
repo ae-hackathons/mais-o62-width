@@ -1,0 +1,143 @@
+{
+ "schema": 2,
+ "id": "E018",
+ "home": "phase",
+ "slug": "remainder",
+ "title": "Can eight rows cancel a lone active pair at seven?",
+ "template": "theory",
+ "narrative": "N03",
+ "secondary": [],
+ "serves": [
+  "N03.C5"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "After identifying a lone active triple, the remaining two planes have only eight rows to cover their own interactions and both single-input corrections.",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "A minimum deficient pair after projection must activate at least two frequency pairs. Independent review passed the exploratory paper proof.",
+ "next": "Audit the remaining configurations of active pairs and connected supports separately.",
+ "question": "After eliminating any nonzero-sum output column from an exact twelve-unit adder at seven, can a smallest deficient pair of subspaces activate exactly one frequency pair?",
+ "why": "Three rows would have to share their doubled harmonic with eight others. Ruling this out narrows the possible supports at width twelve.",
+ "design": "Audit the preexisting exploratory draft on paper. Derive the pure triple and the rank-six or rank-seven alternatives for the remainder. Check separated supports, mixed supports, repeated nodes, and the dense interpolation argument, retaining every marginal and both input sides.",
+ "kill": "A valid projected counterexample refutes the exclusion. Any unresolved rank, repeated-node, or support case makes the exclusion inconclusive.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E018",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "MAIS-O62 real one-hot quadratic adder at seven. Project away any nonzero-sum column at width twelve as in E016 and choose a deficient subspace pair of minimum positive dimension sum.",
+  "assumptions": "Real arbitrary lookup tables with both offsets included. No output bias. Retain either nonzero restriction. Only one active conjugate pair. Cite E003 rigidity, E006 purity and E016 lower bound. No genericity or simple-node assumption.",
+  "prediction": "Zero such projected configurations. No incomplete case counts as verification. Earlier sketches and the full pre-registration draft in .proof-cache/seven-original.md make this exploratory.",
+  "data_for_check": "Paper audit against signed Fourier interaction and marginal identities, including rank six, separated strips, one or both pure classes, and dense rows. Recheck polynomial degrees and every repeated-node exception. Independent critic review. No seed or family exceptions requested."
+ },
+ "answers": {
+  "track": "Exact interpretability of quadratic modular adders, N03.C5.",
+  "novel": "The argument extends E016 to one additional remaining row. Earlier sketches and a full draft precede registration. No priority claim.",
+  "demo": "Show the triple, its doubled harmonic, and how one allowed interaction dependence constrains eight rows. The full case audit takes longer."
+ },
+ "plain": {
+  "one_line": "Audit whether eight remaining rows can cancel both single-input errors left by a single active frequency pair at seven.",
+  "findings": [
+   "One active frequency pair would require a pure triple. The other eight rows cannot repair both input errors while producing the remaining outputs."
+  ],
+  "running": [
+   "The eight remaining rows must fix both single-input errors. The proposed proof checks each support pattern, including repeated interpolation points."
+  ],
+  "limits": [
+   "Exploratory paper proof without Lean verification. Width twelve remains undecided."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Zero projected width-eleven configurations from exact twelve-unit real adders at seven have a minimum-dimension deficient pair with exactly one active frequency pair.",
+   "claim": "N03.C5",
+   "prior": 0.78,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Zero configurations with one active pair",
+   "qualifier": "Exploratory paper proof reviewed in V042",
+   "evidence": [
+    "predicted",
+    "observed",
+    "retained",
+    "remainder",
+    "rank_floor",
+    "rank_ceiling",
+    "control_width",
+    "control_projected",
+    "control_deficient_pairs"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T23:06:06Z",
+   "registered_at": "2026-12-18T22:57:36Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "What are the exact rank and support alternatives for the eight remaining rows?",
+   "cost": "hours",
+   "go": "Derive the triple, the required correction on both sides and the rank-six or rank-seven split.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "The surviving triple needs a correction on each side. Eight remaining interactions have rank six or seven.",
+   "at": "2026-12-18T22:58:33Z",
+   "started": "2026-12-18T22:57:36Z"
+  },
+  {
+   "step": 1,
+   "question": "Does every remainder alternative contradict the full Fourier equations?",
+   "cost": "varies",
+   "go": "Complete an auditable paper proof covering all supports and repeated nodes, or supply a valid counterexample.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "The proposed paper proof contradicts every rank and support case, including repeated parameters. The thirteen-unit construction passes its boundary check.",
+   "at": "2026-12-18T23:02:15Z",
+   "started": "2026-12-18T22:58:33Z"
+  }
+ ],
+ "validity": {
+  "extra:boundary": {
+   "result": "pass",
+   "note": "Section 10 verifies that each plane in the thirteen-unit construction has enough surviving coordinate directions to exclude deficiency. Section 2 independently excludes empty activation.",
+   "at": "2026-12-18T23:02:15Z"
+  },
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "Sections 1–2 specify real tables, offsets, exact one-hot outputs and the projected support definition. A shorter projected list lifts before E016 is applied. Sections 5–9 explicitly treat zeros and repeated parameters.",
+   "at": "2026-12-18T23:02:15Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T22:55:41Z",
+ "registered": "2026-12-18T22:57:36Z",
+ "done_at": "2026-12-18T23:06:06Z",
+ "sessions": [],
+ "reached": "done"
+}

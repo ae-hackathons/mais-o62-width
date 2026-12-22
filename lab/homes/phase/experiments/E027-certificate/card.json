@@ -1,0 +1,145 @@
+{
+ "schema": 2,
+ "id": "E027",
+ "home": "phase",
+ "slug": "certificate",
+ "title": "Does Owen’s twelve-unit certificate exactly compute addition modulo seven?",
+ "template": "theory",
+ "narrative": "N03",
+ "secondary": [],
+ "serves": [
+  "N03.C2"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "Owen reports a real solution with a quintet of mixed squares. A local exact audit could refute the twelve-unit obstruction. The external result and certificate were known before registration.",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "Owen’s twelve real squares fit all 343 coordinates. Independent review passed. Combined with E016, this gives exact width twelve at seven.",
+ "next": "Use the unrestricted witness to distinguish general structural constraints from the restrictions imposed by the E008 dictionary.",
+ "question": "Does the reported certificate give a real width-twelve exact adder on seven residues?",
+ "why": "The local lower bound is twelve. A matching witness refutes the proposed impossibility in C2 and explains why a search limited to the E008 projections misses optimal adders.",
+ "design": "Audit the published certificate by exact reduction for all input and output triples. Prove that the defining equations admit real parameters, justify all divisions and check the quintet summation. Require a negative control and independent review.",
+ "kill": "One verified unequal coordinate or an impossible real embedding defeats this witness. Missing validation or a failed control leaves it inconclusive.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E027",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "Two arbitrary real lookup tables per unit. Square their sum, linearly combine twelve outputs with no free bias, and require every coordinate of the one-hot sum modulo seven.",
+  "assumptions": "Use the October corrected archive. Check a common real embedding, five distinct real quintic roots and all denominators. Do not assume a general lower bound or a prescribed helper family.",
+  "prediction": "All 343 scalar equations hold exactly at width twelve in one real network. Corrupting a target or a constant-square readout changes at least one equation.",
+  "data_for_check": "Retrospective proof audit of Owen’s corrected archive (GitHub attachment 33694057), SHA-256 identification, exact rational reduction, real-root proof, negative control and independent audit. The external result was known before registration."
+ },
+ "answers": {
+  "track": "Exact quadratic networks for addition, MAIS-O62.",
+  "novel": "Replication of Owen’s published result, known before registration.",
+  "demo": "Show how five distinct roots encode five neurons and corrupt one readout or target to demonstrate rejection."
+ },
+ "plain": {
+  "one_line": "Check the exact counterexample reported by Mitchell Owen with Claude Opus 5.5 to a proposed twelve-unit obstruction.",
+  "findings": [
+   "Owen’s twelve real squares compute every one-hot coordinate exactly at seven. The construction refutes N03.C2. A sign-changing table supplies a paid constant square. Combining this with the E016 lower bound gives the exact minimum."
+  ],
+  "running": [
+   "Auditing the exact certificate and real roots in the corrected archive."
+  ],
+  "limits": [
+   "External construction. Local certificate verification covers the upper bound only. External Lean statements inspected without rebuilding."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Owen’s certificate realizes a width-twelve real adder modulo seven satisfying all 343 one-hot identities exactly.",
+   "claim": "N03.C2",
+   "prior": 0.97,
+   "sense": "refutes",
+   "status": "holds",
+   "result": "Twelve real units refute C2",
+   "qualifier": "Owen’s certificate, exact local replay",
+   "evidence": [
+    "observed",
+    "width",
+    "explicit",
+    "roots",
+    "base",
+    "residual"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-21T12:34:32Z",
+   "registered_at": "2026-12-21T12:31:12Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "Record the expected width and exact count before the local audit.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Seven residues for both inputs and outputs require 343 identities. Twelve squares must account for the whole output.",
+   "at": "2026-12-21T12:31:12Z",
+   "started": "2026-12-21T12:31:12Z"
+  },
+  {
+   "step": 1,
+   "question": "Does the exact certificate realize the claimed real adder?",
+   "cost": "varies",
+   "go": "Require all 343 identities, real parameters and roots, justified divisions, a rejecting negative control and independent review.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "V059 independently replayed the 343 equations and unit residual. It checked both base roots, all five quintic brackets and the external Lean statement.",
+   "at": "2026-12-21T12:34:32Z",
+   "started": "2026-12-21T12:31:12Z"
+  }
+ ],
+ "validity": {
+  "extra:control": {
+   "result": "pass",
+   "note": "The same residual function certified all 343 targets generated from the indices. Changing the target at (0,0,0) from one to zero gave the rational constant +1 at every real specialization.",
+   "at": "2026-12-21T12:32:56Z"
+  },
+  "extra:reality": {
+   "result": "pass",
+   "note": "Both base polynomials have sign changes on positive rational intervals. Uniform endpoint signs give five disjoint intervals for the quintic, so its derivative never vanishes at the five roots. All stored denominators are positive.",
+   "at": "2026-12-21T12:32:56Z"
+  },
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "Seven explicit squares include a sign-changing constant square. Each quintic root gives one real square. Every neuron has two seven-entry real input tables and seven real output coefficients.",
+   "at": "2026-12-21T12:32:56Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-21T12:29:52Z",
+ "registered": "2026-12-21T12:31:12Z",
+ "done_at": "2026-12-21T12:34:32Z",
+ "sessions": [],
+ "reached": "done"
+}

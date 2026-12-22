@@ -1,0 +1,4 @@
+only2b p=11: res=1.1e-15 Z=[1 0 1 0 0 0 1] supp(cA)=[1 0 1 0 0 0 1] supp(cB)=[1 1 1 1 1 1 1] Z(v)=Z(y): True
+only2b p=11: res=3.9e-15 Z=[1 0 1 0 0 1 0] supp(cA)=[1 0 1 0 0 1 0] supp(cB)=[1 1 1 1 1 1 1] Z(v)=Z(y): True
+only2b p=11: res=9.4e-15 Z=[1 0 0 1 0 1 0] supp(cA)=[1 0 0 1 0 1 0] supp(cB)=[0 1 1 0 1 0 1] Z(v)=Z(y): True
+only2b p=11: res=1.1e-14 Z=[1 1 1 0 0 0 0] supp(cA)=[1 1 1 0 0 0 0] supp(cB)=[1 1 1 1 1 1 1] Z(v)=Z(y): True

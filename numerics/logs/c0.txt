@@ -1,0 +1,1 @@
+p=5 pairs=[1],[2] R=7 zero_at=[1, 2, 3, 4] trials=10 exact_hits(<1e-9)=1 best=1.04e-15 (max|W|=3.3) median=3.48e-04 time=14s

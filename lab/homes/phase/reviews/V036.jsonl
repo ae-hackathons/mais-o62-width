@@ -1,0 +1,2 @@
+{"id": "V036", "target": "E016", "kind": "result", "time": "2026-12-18T22:49:45Z", "by": "runner-E016"}
+{"close": {"verdict": "pass", "by": "critic-E016", "why": "Both claims hold on paper. Restricting each input separately forces full ranks on each support, and submodularity preserves them on connected unions. E003 handles dependent remainders and E006 applies after restoring one constant. Exact checks at five, seven and twenty-five agree. Width twelve at seven remains open."}, "time": "2026-12-18T22:51:09Z"}

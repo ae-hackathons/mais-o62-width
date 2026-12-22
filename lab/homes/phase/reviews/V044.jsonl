@@ -1,0 +1,2 @@
+{"id": "V044", "target": "E020", "kind": "result", "time": "2026-12-18T23:04:18Z", "by": "runner-E020"}
+{"close": {"verdict": "pass", "by": "critic-E020", "why": "Tightness, complementary triple rigidity and the frequency-four marginal exclude rank two on either side. Both controls and fact hashes check. Independence gives separate mixing witnesses per projected support. Conditional paper proof only."}, "time": "2026-12-18T23:04:50Z"}

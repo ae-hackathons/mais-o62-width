@@ -1,0 +1,35 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PREREG.json",
+    "time": "2026-12-18T21:12:33Z",
+    "by": "runner-E004",
+    "unit": "fits",
+    "sha256": "a12ecd4fcf6c0c598121990f02fea37c87beb41f301aab6a838ab632d4194f5d"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T21:13:45Z",
+    "by": "runner-E004",
+    "unit": "fits",
+    "sha256": "7a068ad05428c941e0e294bda8c17b0c6b4d95b2f2c81262348fe5015b8133c1"
+   },
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T21:40:44Z",
+    "by": "runner-E004",
+    "unit": "fits",
+    "note": "Provenance check after V011. The current paper proof has a different digest and still excludes every single-frequency fit at width eight. Original version retained. No new observation or independent replication.",
+    "sha256": "a7e6da522cd3ad037ec25f83b767313c2a02cd57d9c78b5d69b9a41d310eaf05"
+   }
+  ]
+ }
+}

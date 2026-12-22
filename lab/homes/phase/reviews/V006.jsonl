@@ -1,0 +1,2 @@
+{"id": "V006", "target": "E002", "kind": "result", "time": "2026-12-18T21:12:13Z", "by": "runner-E002"}
+{"close": {"verdict": "pass", "by": "critic-self", "why": "Scope audit. Two unrestricted real tables per unit, exactly eight squared sums, no free bias. The theorem covers all triples and gives only an upper bound."}, "time": "2026-12-18T21:12:25Z"}

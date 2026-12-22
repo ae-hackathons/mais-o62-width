@@ -1,0 +1,38 @@
+{
+ "registered_at": "2026-12-18T21:06:51Z",
+ "by": "scout-E001",
+ "question": "Does the literature already certify a minimum width for addition modulo five?",
+ "kill": "A prior exact resolution closes the novelty claim.",
+ "design": "Audit the open problem, its progress record, subsequent issues and formal references. Check the network definition and separate exact results from approximations.",
+ "design_fields": {
+  "date": "2026-12-18",
+  "queries": "MAIS-O62, minimum width modular addition quadratic network, Fourier structure learning coefficient, MAIS-O6.",
+  "sources": "GitHub MAIS including issues, CSLib Frontier, arXiv, web search.",
+  "nearest_work": "MAIS-A6, Shi and Opus progress report, CSLib Fourier construction.",
+  "how_this_differs": "Seek an exact witness and obstruction at five. Initial scouting preceded this audit."
+ },
+ "template": "literature",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Search",
+   "go": "the queries and sources are recorded"
+  },
+  {
+   "step": 1,
+   "question": "Read the nearest three",
+   "go": "how this differs is stated"
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "The inspected public record reports at least one numerical width-eight candidate without certifying it exactly.",
+   "claim": "",
+   "prior": 0.99,
+   "sense": "supports",
+   "registered_at": "2026-12-18T21:06:51Z"
+  }
+ ],
+ "amendments": []
+}

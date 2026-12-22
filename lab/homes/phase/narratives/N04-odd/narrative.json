@@ -1,0 +1,96 @@
+{
+ "schema": 2,
+ "id": "N04",
+ "home": "phase",
+ "slug": "odd",
+ "title": "How fast must unrestricted width grow?",
+ "thesis": "Separating independent interactions into groups and counting missing marginal corrections can strengthen the general lower bound for odd moduli.",
+ "one_line": "Turn the obstruction at seven into a lower bound growing with the number of frequency pairs.",
+ "why": "A formula for unrestricted width is the wider target. The local results leave a growing gap between three and four neurons per pair.",
+ "kill": "A counterexample to the component count or a fit below the predicted bound refutes that statement. Keep only proved inequalities.",
+ "scope": "Exact real quadratic one-hot addition for odd cyclic groups, unrestricted tables, no free output bias.",
+ "state": "merged",
+ "created": "2026-12-18T23:05:34Z",
+ "objective_version": 1,
+ "budget": {
+  "gpu_hours": 0,
+  "agent_hours": 0,
+  "until": "",
+  "max_experiments": 0
+ },
+ "claims": [
+  {
+   "id": "C1",
+   "statement": "A connected component supplying h frequency pairs with independent interaction tensors uses at least 4h−1 rows.",
+   "role": "core",
+   "scope": "After restricting the projected interaction expansion to an independent basis and removing unused terms. Connectivity refers to overlapping readout supports.",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T23:05:44Z"
+  },
+  {
+   "id": "C2",
+   "statement": "At odd p=2m+1 at least three, unrestricted width is at least one plus 4m minus floor((m+f)/2), with f indicating divisibility by three.",
+   "role": "core",
+   "scope": "Exact real quadratic one-hot addition with no free output bias.",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T23:05:44Z"
+  },
+  {
+   "id": "C3",
+   "statement": "When m is even and p is coprime to fifteen, this lower bound improves by at least one more neuron.",
+   "role": "supporting",
+   "scope": "p=2m+1 at least five. Exact one-hot output with arbitrary real tables.",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T23:05:44Z"
+  }
+ ],
+ "arc": [
+  "C1",
+  "C2",
+  "C3"
+ ],
+ "history": [
+  {
+   "time": "2026-12-18T23:05:34Z",
+   "version": 1,
+   "thesis": "Separating independent interactions into groups and counting missing marginal corrections can strengthen the general lower bound for odd moduli.",
+   "reason": "seeded"
+  }
+ ],
+ "state_history": [
+  {
+   "time": "2026-12-18T23:05:34Z",
+   "state": "seed",
+   "reason": "seeded",
+   "by": "director-phase"
+  },
+  {
+   "time": "2026-12-18T23:07:30Z",
+   "state": "merged",
+   "reason": "merged into N03: The general component count extends E016 and E019 and recovers the lower endpoint at seven. Keep it as one supporting claim under the existing line.",
+   "by": "director-phase"
+  }
+ ],
+ "parent": "",
+ "merged_into": "N03",
+ "pinned": false,
+ "rescored_version": 1
+}

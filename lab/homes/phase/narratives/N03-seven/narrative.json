@@ -1,0 +1,178 @@
+{
+ "schema": 2,
+ "id": "N03",
+ "home": "phase",
+ "slug": "seven",
+ "title": "What is the unrestricted width at seven?",
+ "thesis": "The unrestricted minimum at seven is twelve. A lower bound by interaction rank meets Owen’s verified construction. The signed dictionary needs thirteen.",
+ "one_line": "Owen’s certificate meets the twelve-unit lower bound. Character subgroups and graph coloring give exact minima for vectors over seven elements.",
+ "why": "The fixed helper family costs thirteen at seven. Arbitrary tables can save a neuron, and the saving repeats on every dual line for vector addition.",
+ "kill": "An exact eleven-unit fit refutes the lower bound. A twelve-unit example settles the upper endpoint if the eleven-unit exclusion holds.",
+ "scope": "Exact real quadratic addition modulo seven with both tables arbitrary and no free output bias.",
+ "state": "active",
+ "created": "2026-12-18T22:47:15Z",
+ "objective_version": 1,
+ "budget": {
+  "gpu_hours": 0,
+  "agent_hours": 0,
+  "until": "",
+  "max_experiments": 0
+ },
+ "claims": [
+  {
+   "id": "C1",
+   "statement": "Any exact real quadratic adder modulo seven has width at least twelve.",
+   "role": "core",
+   "scope": "",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "V036 audited the paper proof of the lower bound. A local Lean replay of this bound remains outside that check.",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T22:47:15Z"
+  },
+  {
+   "id": "C2",
+   "statement": "Twelve real quadratic neurons cannot implement exact addition modulo seven.",
+   "role": "core",
+   "scope": "",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "False. Owen’s witness passed independent exact verification in E027 and V059. The weak label reflects zero random seeds.",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T22:47:15Z"
+  },
+  {
+   "id": "C3",
+   "statement": "After removing one column at width twelve, some surviving column must omit a nonconstant output frequency pair.",
+   "role": "supporting",
+   "scope": "Every elimination by the E003 projection at modulus seven with nonzero column sum.",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "Check the dense readout case without assuming nonzero input coefficients or generic interpolation nodes.",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T22:51:59Z"
+  },
+  {
+   "id": "C4",
+   "statement": "Dense projected readouts at width twelve require the two centered input column spaces to intersect in at most two dimensions.",
+   "role": "supporting",
+   "scope": "Modulus seven after a nonzero-sum column projection. Spaces of activation coefficients across the remaining rows, before squaring.",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "Prove the interpolation representation and a degree obstruction. Keep the boundary degrees four and five open.",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T22:52:57Z"
+  },
+  {
+   "id": "C5",
+   "statement": "At projected width eleven for modulus seven, a minimal deficient pair cannot activate just one frequency pair.",
+   "role": "supporting",
+   "scope": "All projections of an exact width-twelve network as in E016.",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "Audit all cases for the eight-row remainder, including repeated nodes.",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T22:55:41Z"
+  },
+  {
+   "id": "C6",
+   "statement": "At projected width eleven for modulus seven, two active pairs and three disconnected active pairs are impossible.",
+   "role": "supporting",
+   "scope": "With three active pairs this excludes every disconnected graph of their supports, including two components.",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "Audit the doubling leakage and kernel arguments on partial supports.",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T22:55:41Z"
+  },
+  {
+   "id": "C7",
+   "statement": "In the connected three-pair case at twelve, each projected output pair uses at least three independent centered slopes on each side.",
+   "role": "supporting",
+   "scope": "Modulus seven. Three active pairs in one component in the E016 restriction.",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "Exclude the case of five rows with pure slopes on one side and four independent slopes on the other.",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T23:01:57Z"
+  },
+  {
+   "id": "C8",
+   "statement": "At odd p=2m+1 at least three, unrestricted width is at least one plus 4m minus floor((m+f)/2), with f indicating divisibility by three.",
+   "role": "supporting",
+   "scope": "A generalization of the eleven-unit obstruction at seven using independent interaction components.",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "V061 checked E028’s stronger lower estimate and odd abelian extension. The proof is on paper and uses no random seeds.",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T23:07:30Z"
+  }
+ ],
+ "arc": [
+  "C1",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C6",
+  "C7",
+  "C8"
+ ],
+ "history": [
+  {
+   "time": "2026-12-18T22:47:15Z",
+   "version": 1,
+   "thesis": "The three-cycle of doubled frequencies forces more than eleven units even when all input tables may mix frequencies. Twelve may also fail.",
+   "reason": "seeded"
+  },
+  {
+   "time": "2026-12-21T12:35:08Z",
+   "version": 2,
+   "thesis": "The unrestricted minimum at seven is twelve. A lower bound by interaction rank meets Owen’s verified construction. The signed dictionary needs thirteen.",
+   "reason": "E027 and V059 checked Owen’s earlier width-twelve certificate. C2 is false. Preserve the failed conjecture in the ledger and investigate larger groups.",
+   "cut": []
+  }
+ ],
+ "state_history": [
+  {
+   "time": "2026-12-18T22:47:15Z",
+   "state": "seed",
+   "reason": "seeded",
+   "by": "director-phase"
+  },
+  {
+   "time": "2026-12-18T22:48:29Z",
+   "state": "active",
+   "reason": "its first experiment was registered",
+   "by": "runner-E016"
+  }
+ ],
+ "parent": "",
+ "merged_into": "",
+ "pinned": false,
+ "rescored_version": 1
+}

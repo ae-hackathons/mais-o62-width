@@ -1,0 +1,27 @@
+# E010 log
+
+Append-only. One line per event, written by `lab.py log`.
+
+- 2026-12-18 22:03Z · Hunch · Hunch: Does attaining the derivative lower bound force diagonal symmetrizability of the weighted shift? [by director-phase]
+- 2026-12-18 22:04Z · Design · Verification only. The full exploratory proof in .proof-cache/cyclic-rank.md was available and read before registration. E008 supplies the derivative bound and E002 supplies a two-cycle identity. The supervisor suggested extending that control to arbitrary nonzero weights by rescaling. The prior reflects this exposure. [by runner-E010]
+- 2026-12-18 22:04Z · Note · validity extra:exchange pending: Show that any d independent rows imply every single row exchange gives another basis. Allow zero padding and repetitions before deriving independence. [by runner-E010]
+- 2026-12-18 22:04Z · Note · validity extra:symmetry pending: Justify full coordinate support and simultaneous diagonal rescaling for arbitrary signs, with no division by an unchecked entry. [by runner-E010]
+- 2026-12-18 22:04Z · Note · validity extra:controls pending: Expand the paired construction. Verify the two-cycle minimum for all nonzero weights, then delete a single edge in a longer cycle and exhibit 2d−1 squares. [by runner-E010]
+- 2026-12-18 22:06Z · Registered · H1 registered with priors 0.94. Kill: Any representation with fewer than 2d squares in scope refutes the claim. A gap in the argument or a failed control leaves the audit inconclusive. [by runner-E010]
+- 2026-12-18 22:06Z · Launch · step 0 started: What necessary symmetry would a one-square saving impose, and where could it fail? [by runner-E010]
+- 2026-12-18 22:06Z · Fact · E010:predicted = 0 · source PREREG.json [by runner-E010]
+- 2026-12-18 22:06Z · Fact · E010:predicted_two_cycle = 3 · source PREREG.json [by runner-E010]
+- 2026-12-18 22:06Z · Fact · E010:predicted_deleted_edge_saving = 1 · source PREREG.json [by runner-E010]
+- 2026-12-18 22:06Z · Step · step 0 pass: A one-square saving would force the shift to be symmetric after invertible row scaling. Predict zero saving for d at least three. Check reverse edges at two and singularity after one edge deletion. [by runner-E010]
+- 2026-12-18 22:06Z · Launch · step 1 started: Do the exchange and symmetry proofs cover arbitrary real parameters and pass the construction checks? [by runner-E010]
+- 2026-12-18 22:08Z · Fact · E010:observed = 0 · source PROOF.md [by runner-E010]
+- 2026-12-18 22:08Z · Fact · E010:two_cycle = 3 · source PROOF.md [by runner-E010]
+- 2026-12-18 22:08Z · Fact · E010:deleted_edge_saving = 1 · source PROOF.md [by runner-E010]
+- 2026-12-18 22:08Z · Note · validity assumptions_stated pass: The proof gives an identity on all real inputs. Arbitrary real offsets and readouts are allowed. Each weight must be nonzero and either sign is permitted. [by runner-E010]
+- 2026-12-18 22:08Z · Note · validity extra:exchange pass: At equality, complement plus any basis member gives a basis. Applying that result again to the new basis permits a single exchange. This rules out dependent subsets and padded zero rows. [by runner-E010]
+- 2026-12-18 22:08Z · Note · validity extra:symmetry pass: Forward and backward recurrences give both kernels full coordinate support. Both ratios in (5) are well-defined before cancellation and the common diagonal rescaling requires no positivity. [by runner-E010]
+- 2026-12-18 22:08Z · Note · validity extra:controls pass: Paired squares give all targets. The signed two-cycle works with separate h_i² output scalings. Setting λ_d to zero removes linear u_1 and gives an upper bound of 2d−1. [by runner-E010]
+- 2026-12-18 22:08Z · Step · step 1 pass: The exchange argument forces symmetry after invertible row scaling. A longer cycle has a missing reverse edge. All constructions and controls check out on paper. [by runner-E010]
+- 2026-12-18 22:08Z · Result · Finding: For every d at least three, all nonzero real weights require exactly 2d affine squares. A two-cycle needs only three. Deleting an edge also permits a saving. [by runner-E010]
+- 2026-12-18 22:10Z · Result · H1 holds (Exactly 2d squares for every d ≥ 3) · Paper audit of a pre-existing polynomial argument ▸ N02.C4 [by runner-E010]
+- 2026-12-18 22:10Z · Done · GO: Independent paper review V021 passed. Longer cycles save zero squares for all nonzero real weights. The signed two-cycle and deleted-edge controls both work. [by runner-E010]

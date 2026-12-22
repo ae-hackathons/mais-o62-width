@@ -1,0 +1,160 @@
+{
+ "schema": 2,
+ "id": "E016",
+ "home": "phase",
+ "slug": "deficit",
+ "title": "Can arbitrary tables save two neurons at seven?",
+ "template": "theory",
+ "narrative": "N03",
+ "secondary": [],
+ "serves": [
+  "N03.C1"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "After projecting away one output, a smallest deficient pair of subspaces should force either uncancelled harmonics or purity on one side.",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "Both paper exclusions passed V036. The unrestricted lower bound at seven rises from eleven to twelve.",
+ "next": "Test width twelve including the connected case where the support count is tight.",
+ "question": "Can any eleven real squares implement the entire one-hot output at seven?",
+ "why": "Earlier arguments allow eleven and restrict the projections used to rule out twelve. This test drops every restriction on individual tables.",
+ "design": "Audit an exploratory minimal-subspace argument after eliminating one neuron. Check every possible number of active frequency pairs, including dependent interactions, and use the previous purity obstruction only where its assumptions hold. Test the boundaries at five and thirteen units at seven.",
+ "kill": "An exact fit at eleven refutes the exclusion. Missing cases, unjustified rank transfer or failed controls require an inconclusive verdict.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E016",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "One-hot addition at odd p. A hidden unit squares the sum of two arbitrary real lookup tables. Output columns are arbitrary real vectors.",
+  "assumptions": "All pairs must be exact, with no free output bias. No symmetry, generic rank, support, helper, nonzero weight or offset assumption.",
+  "prediction": "Zero exact width-eleven fits at seven. Exploratory extension to a lower bound of 3m+3 for p=2m+1≥7 coprime to three.",
+  "data_for_check": "A complete paper case split with independent review. A counterexample must satisfy every output on the whole grid. No trials or stored runs."
+ },
+ "answers": {
+  "track": "Mathematics of exact neural representation in MAIS-O62.",
+  "novel": "The earlier local bound allowed eleven. This is a follow-up to the published question, with no priority claim.",
+  "demo": "Show that eliminating one neuron leaves ten products, too few to cancel the doubled harmonics across three pairs."
+ },
+ "plain": {
+  "one_line": "Test whether the cost of exact addition at seven rises to at least twelve with both input tables unrestricted.",
+  "findings": [
+   "Exact addition modulo seven needs twelve or thirteen neurons. The same counting argument improves the lower bound by one at every odd modulus from seven onward that is coprime to three."
+  ],
+  "running": [],
+  "limits": [
+   "Paper proof only. Width twelve at seven remains open. The extension excludes multiples of three."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "There are zero exact width-eleven real quadratic adders modulo seven with unrestricted tables and no free output bias.",
+   "claim": "N03.C1",
+   "prior": 0.91,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Eleven fails, twelve remains open",
+   "qualifier": "Paper proof with unrestricted tables",
+   "evidence": [
+    "observed",
+    "lower",
+    "upper",
+    "connected",
+    "projected"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T22:51:38Z",
+   "registered_at": "2026-12-18T22:48:29Z",
+   "post_hoc": false
+  },
+  {
+   "id": "H2",
+   "statement": "For every odd p=2m+1 at least seven coprime to three, exact quadratic addition requires at least 3m+3 real neurons.",
+   "claim": "",
+   "prior": 0.79,
+   "sense": "supports",
+   "status": "holds",
+   "result": "One neuron stronger than E003",
+   "qualifier": "Odd, at least seven, coprime to three",
+   "evidence": [
+    "increment",
+    "at_five",
+    "twenty_five_lower",
+    "twenty_five_upper"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T22:51:38Z",
+   "registered_at": "2026-12-18T22:48:29Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "Freeze the two exclusion criteria and the tests at five and seven before the paper audit.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Exclude eleven by contradiction and padding. The extension predicts one more neuron than E003. Check five, seven and twenty-five separately.",
+   "at": "2026-12-18T22:48:29Z",
+   "started": "2026-12-18T22:48:29Z"
+  },
+  {
+   "step": 1,
+   "question": "Do projection, rank transfer, all possible remainders and both controls survive a full proof check?",
+   "cost": "varies",
+   "go": "GO on the main claim requires a complete proof at seven, correct controls and independent review. Judge the extension separately.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Both paper predictions follow by counting support components, pending independent scrutiny of the rank transfer and inactive remainders.",
+   "at": "2026-12-18T22:49:45Z",
+   "started": "2026-12-18T22:48:29Z"
+  }
+ ],
+ "validity": {
+  "extra:boundaries": {
+   "result": "pass",
+   "note": "At five one connected component fits the projected budget. The thirteen-unit construction works at seven. Twenty-five has both a two-cycle and a longer cycle.",
+   "at": "2026-12-18T22:49:45Z"
+  },
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "Arbitrary real tables, exact outputs and no free bias. Projection retains both marginals, including possible contributions from dependent products.",
+   "at": "2026-12-18T22:49:45Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T22:47:15Z",
+ "registered": "2026-12-18T22:48:29Z",
+ "done_at": "2026-12-18T22:51:38Z",
+ "sessions": [],
+ "reached": "done"
+}

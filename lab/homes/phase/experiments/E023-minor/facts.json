@@ -1,0 +1,266 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 0.25,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:18:39Z",
+    "by": "runner-E023",
+    "unit": "rank fraction lower bound",
+    "sha256": "7f848cfa091a17d9eb1d48ab1ba67fd0025a988a046752bf48ba20c58f4690a7"
+   }
+  ]
+ },
+ "predicted_rate": {
+  "versions": [
+   {
+    "value": 3.625,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:18:39Z",
+    "by": "runner-E023",
+    "unit": "leading lower bound per pair",
+    "sha256": "7f848cfa091a17d9eb1d48ab1ba67fd0025a988a046752bf48ba20c58f4690a7"
+   }
+  ]
+ },
+ "predicted_bonus": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:18:39Z",
+    "by": "runner-E023",
+    "unit": "additional neuron when d is a positive multiple of eight",
+    "sha256": "7f848cfa091a17d9eb1d48ab1ba67fd0025a988a046752bf48ba20c58f4690a7"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 0.25,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:19:51Z",
+    "by": "runner-E023",
+    "unit": "rank fraction lower bound",
+    "sha256": "f4b7e28de864f33be61f13c76d9e522356ff727beca4772f40be11cbfa351706"
+   }
+  ]
+ },
+ "rate": {
+  "versions": [
+   {
+    "value": 3.625,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:19:51Z",
+    "by": "runner-E023",
+    "unit": "leading lower bound per pair",
+    "sha256": "f4b7e28de864f33be61f13c76d9e522356ff727beca4772f40be11cbfa351706"
+   }
+  ]
+ },
+ "bonus": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:19:51Z",
+    "by": "runner-E023",
+    "unit": "additional neuron for positive d divisible by eight",
+    "sha256": "f4b7e28de864f33be61f13c76d9e522356ff727beca4772f40be11cbfa351706"
+   }
+  ]
+ },
+ "control_size": {
+  "versions": [
+   {
+    "value": 4,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:19:51Z",
+    "by": "runner-E023",
+    "unit": "rows",
+    "sha256": "f4b7e28de864f33be61f13c76d9e522356ff727beca4772f40be11cbfa351706"
+   }
+  ]
+ },
+ "control_rank": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:19:51Z",
+    "by": "runner-E023",
+    "unit": "rank",
+    "sha256": "f4b7e28de864f33be61f13c76d9e522356ff727beca4772f40be11cbfa351706"
+   }
+  ]
+ },
+ "lower_3": {
+  "versions": [
+   {
+    "value": 4,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:19:51Z",
+    "by": "runner-E023",
+    "unit": "neurons at least",
+    "sha256": "f4b7e28de864f33be61f13c76d9e522356ff727beca4772f40be11cbfa351706"
+   }
+  ]
+ },
+ "lower_5": {
+  "versions": [
+   {
+    "value": 8,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:19:51Z",
+    "by": "runner-E023",
+    "unit": "neurons at least",
+    "sha256": "f4b7e28de864f33be61f13c76d9e522356ff727beca4772f40be11cbfa351706"
+   }
+  ]
+ },
+ "lower_7": {
+  "versions": [
+   {
+    "value": 12,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:19:51Z",
+    "by": "runner-E023",
+    "unit": "neurons at least",
+    "sha256": "f4b7e28de864f33be61f13c76d9e522356ff727beca4772f40be11cbfa351706"
+   }
+  ]
+ },
+ "lower_9": {
+  "versions": [
+   {
+    "value": 15,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:19:51Z",
+    "by": "runner-E023",
+    "unit": "neurons at least",
+    "sha256": "f4b7e28de864f33be61f13c76d9e522356ff727beca4772f40be11cbfa351706"
+   }
+  ]
+ },
+ "lower_11": {
+  "versions": [
+   {
+    "value": 20,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:19:51Z",
+    "by": "runner-E023",
+    "unit": "neurons at least",
+    "sha256": "f4b7e28de864f33be61f13c76d9e522356ff727beca4772f40be11cbfa351706"
+   }
+  ]
+ },
+ "lower_13": {
+  "versions": [
+   {
+    "value": 23,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:19:51Z",
+    "by": "runner-E023",
+    "unit": "neurons at least",
+    "sha256": "f4b7e28de864f33be61f13c76d9e522356ff727beca4772f40be11cbfa351706"
+   }
+  ]
+ },
+ "lower_15": {
+  "versions": [
+   {
+    "value": 26,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:19:51Z",
+    "by": "runner-E023",
+    "unit": "neurons at least",
+    "sha256": "f4b7e28de864f33be61f13c76d9e522356ff727beca4772f40be11cbfa351706"
+   }
+  ]
+ },
+ "lower_17": {
+  "versions": [
+   {
+    "value": 31,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:19:51Z",
+    "by": "runner-E023",
+    "unit": "neurons at least",
+    "sha256": "f4b7e28de864f33be61f13c76d9e522356ff727beca4772f40be11cbfa351706"
+   }
+  ]
+ },
+ "lower_25": {
+  "versions": [
+   {
+    "value": 45,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:19:51Z",
+    "by": "runner-E023",
+    "unit": "neurons at least",
+    "sha256": "f4b7e28de864f33be61f13c76d9e522356ff727beca4772f40be11cbfa351706"
+   }
+  ]
+ },
+ "lower_31": {
+  "versions": [
+   {
+    "value": 56,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:19:52Z",
+    "by": "runner-E023",
+    "unit": "neurons at least",
+    "sha256": "f4b7e28de864f33be61f13c76d9e522356ff727beca4772f40be11cbfa351706"
+   }
+  ]
+ },
+ "lower_33": {
+  "versions": [
+   {
+    "value": 59,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:19:52Z",
+    "by": "runner-E023",
+    "unit": "neurons at least",
+    "sha256": "f4b7e28de864f33be61f13c76d9e522356ff727beca4772f40be11cbfa351706"
+   }
+  ]
+ },
+ "lower_51": {
+  "versions": [
+   {
+    "value": 92,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:19:52Z",
+    "by": "runner-E023",
+    "unit": "neurons at least",
+    "sha256": "f4b7e28de864f33be61f13c76d9e522356ff727beca4772f40be11cbfa351706"
+   }
+  ]
+ },
+ "lower_85": {
+  "versions": [
+   {
+    "value": 154,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:19:52Z",
+    "by": "runner-E023",
+    "unit": "neurons at least",
+    "sha256": "f4b7e28de864f33be61f13c76d9e522356ff727beca4772f40be11cbfa351706"
+   }
+  ]
+ },
+ "lower_135": {
+  "versions": [
+   {
+    "value": 244,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:19:52Z",
+    "by": "runner-E023",
+    "unit": "neurons at least",
+    "sha256": "f4b7e28de864f33be61f13c76d9e522356ff727beca4772f40be11cbfa351706"
+   }
+  ]
+ }
+}

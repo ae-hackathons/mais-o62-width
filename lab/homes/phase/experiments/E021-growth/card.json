@@ -1,0 +1,183 @@
+{
+ "schema": 2,
+ "id": "E021",
+ "home": "phase",
+ "slug": "growth",
+ "title": "Can independent interactions bound unrestricted width for all odd moduli?",
+ "template": "theory",
+ "narrative": "N03",
+ "secondary": [],
+ "serves": [
+  "N03.C8"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "Within a connected group of independent interactions one can save at most one row. Three-row singletons need additional rows for cancelling doubled harmonics.",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "V047 verified the component cost, global formula and extra unit for even pair counts coprime in modulus to fifteen.",
+ "next": "Test whether errors at doubled frequencies from different two-pair groups can occupy one small space.",
+ "question": "Can the gap between the unrestricted lower bound and the four-neuron construction per pair be reduced for every large odd modulus?",
+ "why": "The unrestricted width is the main problem. The support argument at seven suggests a way to count costs jointly without assuming helpers, symmetry or pure inputs.",
+ "design": "Select independent products after the output projection and bound the number of rows in each connected readout component. Charge marginal errors to the dimension lost by discarding dependent products. Test equality with two-pair components and compare with exact small cases and the signed construction.",
+ "kill": "A fit below a proposed bound or a smaller connected realization refutes the corresponding prediction. Missing rank, marginal or equality cases are inconclusive.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E021",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "Exact real quadratic one-hot addition on an odd cyclic group of order p=2m+1≥3. The readout has no free bias. Define f=1 if three divides p and zero otherwise.",
+  "assumptions": "Arbitrary real input and output tables. A basis of interaction tensors is chosen among the rows after removing a nonzero-sum output column. Delete unused basis terms only from the interaction expansion.",
+  "prediction": "On h pairs a connected component needs at least 4h−1 rows. Width is at least 1+4m−floor((m+f)/2). For even m and p coprime to fifteen raise it by one.",
+  "data_for_check": "A complete paper proof for each claim, independent review, boundary checks at three and five and comparisons at seven, nine, eleven, thirteen, fifteen and twenty-five."
+ },
+ "answers": {
+  "track": "Mathematics of unrestricted quadratic neural representation in MAIS-O62.",
+  "novel": "Tests a slope improvement on the paper inequality in E003. Earlier local proofs and the exploratory outline are disclosed. Priority unassessed.",
+  "demo": "Draw a graph of output pairs linked by common products. Compare the savings possible in one group with the corrections needed by isolated triples."
+ },
+ "plain": {
+  "one_line": "Test whether unrestricted width must grow by about seven neurons per two new frequency pairs.",
+  "findings": [
+   "The lower bound grows by seven neurons per two additional frequency pairs up to rounding. At thirteen the minimum is between twenty-three and twenty-five."
+  ],
+  "running": [],
+  "limits": [
+   "Paper proof. The readout in an independent basis can differ from the actual readout."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Every connected component on h output pairs in the specified independent interaction expansion uses at least 4h−1 rows.",
+   "claim": "",
+   "prior": 0.93,
+   "sense": "supports",
+   "status": "holds",
+   "result": "At most one row saved per component",
+   "qualifier": "Independent interaction expansion",
+   "evidence": [
+    "observed"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T23:11:36Z",
+   "registered_at": "2026-12-18T23:07:57Z",
+   "post_hoc": false
+  },
+  {
+   "id": "H2",
+   "statement": "For odd p=2m+1 at least three, unrestricted width is at least 1+4m−floor((m+f)/2), with f indicating divisibility by three.",
+   "claim": "N03.C8",
+   "prior": 0.88,
+   "sense": "supports",
+   "status": "holds",
+   "result": "At least seven per two pairs asymptotically",
+   "qualifier": "All odd cyclic orders from three",
+   "evidence": [
+    "slope",
+    "lower_3",
+    "lower_5",
+    "lower_7",
+    "lower_9",
+    "lower_11",
+    "lower_15",
+    "lower_25"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T23:11:36Z",
+   "registered_at": "2026-12-18T23:07:57Z",
+   "post_hoc": false
+  },
+  {
+   "id": "H3",
+   "statement": "For even m and p=2m+1 at least five coprime to fifteen, unrestricted width is at least 2+4m−m/2.",
+   "claim": "",
+   "prior": 0.77,
+   "sense": "supports",
+   "status": "holds",
+   "result": "One more neuron required",
+   "qualifier": "Even pair count, coprime to fifteen",
+   "evidence": [
+    "bonus",
+    "base_13",
+    "lower_13",
+    "upper_13"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T23:11:36Z",
+   "registered_at": "2026-12-18T23:07:57Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "Fix the three inequalities, the boundary cases and the comparison moduli before the paper audit.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Freeze savings of at most one per independent connected group, the floor formula, the extra neuron in the specified case and all eight comparisons.",
+   "at": "2026-12-18T23:07:57Z",
+   "started": "2026-12-18T23:07:57Z"
+  },
+  {
+   "step": 1,
+   "question": "Can every inequality be proved including unused products, complete doubling cycles and the two-pair equality case?",
+   "cost": "varies",
+   "go": "Judge each statement separately. Require every needed case, matching controls and independent review for a positive conclusion.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "The independent-component count, global lower bound and stricter even-m case all follow on paper. Independent review requested.",
+   "at": "2026-12-18T23:09:58Z",
+   "started": "2026-12-18T23:07:57Z"
+  }
+ ],
+ "validity": {
+  "extra:controls": {
+   "result": "pass",
+   "note": "Eight boundary comparisons agree with the formulas. At three and five the bounds meet the exact constructions.",
+   "at": "2026-12-18T23:09:58Z"
+  },
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "Arbitrary real lookup tables at odd moduli. Basis readout and actual readout are distinguished. The proof covers unused independent terms.",
+   "at": "2026-12-18T23:09:58Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T23:05:51Z",
+ "registered": "2026-12-18T23:07:57Z",
+ "done_at": "2026-12-18T23:11:36Z",
+ "sessions": [],
+ "reached": "done"
+}

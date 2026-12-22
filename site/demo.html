@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eight neurons, two frequencies · Modular addition</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#f8f7f1,#141c1d);--ink:light-dark(#162828,#edf5ef);--soft:light-dark(#536561,#acbbb5);--line:light-dark(#cdd4cb,#3d504f);--one:light-dark(#09685f,#57d7bd);--two:light-dark(#994522,#f7a77b);--mono:ui-monospace,menlo,monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.46 system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:clamp(18px,4vw,44px)}
+header,.row,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header,footer,.label{font:12px/1.5 var(--mono);color:var(--soft)}
+header,.label{text-transform:uppercase;letter-spacing:.1em}
+header{border-bottom:1px solid var(--line);padding-bottom:12px}
+h1{font:normal clamp(34px,5vw,60px)/1.03 Georgia,serif;letter-spacing:-.045em;margin:26px 0 12px}
+p{margin:0 0 20px;max-width:77ch;color:var(--soft)}
+a{color:var(--one);text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,52px)}
+section{min-width:0}
+h2{font-size:17px;font-weight:560;margin:0}
+section>.row:first-child{border-top:2px solid var(--ink);padding-top:14px}
+button{font:inherit;background:transparent;color:inherit;border:1px solid var(--line);border-radius:6px;min-height:38px;padding:5px 12px;cursor:pointer}
+button:hover{border-color:currentColor}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.picker{display:grid;grid-template-columns:32px repeat(5,1fr);align-items:center;gap:6px;margin-top:10px}
+.picker label{font:italic 23px Georgia,serif}
+#sum{font:17px var(--mono);color:var(--one)}
+.plane{display:flex;justify-content:space-between;gap:10px;margin:12px 0 18px}
+figure{margin:0;flex:1;text-align:center}
+svg{width:100%;max-width:192px;display:block;margin:auto;overflow:visible;font:13px var(--mono)}
+figcaption,small{font-size:13px;color:var(--soft)}
+figcaption strong{display:block;font-weight:600}
+.one{color:var(--one)}.two{color:var(--two)}
+.unit,.columns{display:grid;grid-template-columns:minmax(108px,1.55fr) 1fr 1fr 70px;gap:10px;align-items:center}
+.unit{cursor:pointer;border-top:1px solid var(--line);padding:9px 0;font-size:14px}
+.columns{font:12px var(--mono);color:var(--soft);margin:12px 0 6px}
+.columns span:last-child{text-align:right}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#modeDetail{display:block;margin-bottom:24px}
+#signTest{border-left:2px solid var(--one);padding-left:14px;margin-top:18px}
+#signTest .row{justify-content:flex-start}
+#signTest small{display:block;margin-top:8px}
+#signValue{font:15px var(--mono);color:var(--one)}
+.unit input{width:17px;height:17px;margin:0 7px 0 0;vertical-align:middle;accent-color:var(--one)}
+.unit.off{color:var(--soft);text-decoration:line-through}
+.amps{display:grid;gap:4px}
+.amps i{height:6px;background:color-mix(in srgb,var(--line) 50%,transparent)}
+.amps b{height:100%;display:block;background:currentColor}
+.num{font:14px var(--mono);text-align:right}
+.note{font-size:13px;margin:12px 0}
+#output{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0 10px}
+.cell{text-align:center;border-top:1px solid var(--line);padding:6px 0;font:clamp(13px,1.55vw,16px)/1.7 var(--mono)}
+.cell strong{display:block;font-size:12px;color:var(--soft)}
+.cell.goal{background:color-mix(in srgb,var(--one) 11%,transparent);border-top:2px solid var(--one)}
+.bad{color:var(--two)}.ok{color:var(--one)}
+#score{font-weight:600;font-size:15px}
+footer{border-top:1px solid var(--line);padding-top:14px;margin-top:24px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}button,.unit{min-height:44px}.num{font-size:13px}.unit,.columns{grid-template-columns:100px 1fr 1fr 57px;gap:6px}header{font-size:10px}}
+</style>
+<main>
+<header><span>Complex phases &nbsp; / &nbsp; Research lab</span><span>MAIS-O62 &nbsp; · &nbsp; p = 5</span></header>
+<h1>Two frequencies, two ways to add</h1>
+<p>Eight real neurons can add exactly modulo five. If every table for even one input must use a single frequency, the minimum rises to nine. Compare both circuits on the same inputs.</p>
+<div class="switch" role="group" aria-label="Choose a circuit">
+<button id="mixed" aria-pressed="true">8 neurons · mixed</button>
+<button id="pure" aria-pressed="false">9 neurons · pure</button>
+</div>
+<small id="modeDetail" aria-live="polite"></small>
+<div class="grid">
+<section>
+<div class="row"><h2>Choose two residues</h2><output id="sum"></output></div>
+<div class="picker" id="a" role="group" aria-label="First residue"><label>a</label></div>
+<div class="picker" id="b" role="group" aria-label="Second residue"><label>b</label></div>
+<div class="plane">
+<figure class="one"><div id="ring1"></div><figcaption><strong class="one">Frequency 1</strong>One turn per cycle</figcaption></figure>
+<figure class="two"><div id="ring2"></div><figcaption><strong class="two">Frequency 2</strong>Two turns per cycle</figcaption></figure>
+</div>
+<small>Each arrow points to the target sum. Dashes mark the first input. The arc adds the second input.</small>
+<div id="signTest">
+<div class="row"><button id="flip" aria-pressed="false">Flip sign at a = 0</button><output id="signValue" aria-live="polite"></output></div>
+<small>The <a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/homes/phase/experiments/E026-structure/PROOF.md">paper proof</a> forces one constant square at width eight with three simultaneous mixers. Change its left table, then watch the bars and the score.</small>
+</div>
+</section>
+<section>
+<div class="row"><h2>Switch neurons on or off</h2><button id="reset">All on</button></div>
+<div class="columns"><span>Neuron</span><span>Left</span><span>Right</span><span>Square</span></div>
+<div id="units"></div>
+<div class="row note"><small class="one">Top bar · frequency 1</small><small class="two">Bottom bar · frequency 2</small></div>
+<small>Bars show sinusoid amplitudes in each input table, ignoring offsets. Switching circuits restores all neurons.</small>
+</section>
+</div>
+<section style="margin-top:22px">
+<div class="row"><h2>Network output</h2><output id="score" aria-live="polite"></output></div>
+<div id="output" aria-live="polite"></div>
+<small id="detail"></small>
+</section>
+<footer><span>Floating point · tolerance 10⁻⁹</span><a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/homes/phase/experiments/E002-eight/Eight.lean">Eight</a><a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/homes/phase/experiments/E005-minimum/Minimum.lean">Minimum</a><a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/homes/phase/experiments/E007-sides/BothSides.lean">Mixing on each side</a><a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/homes/phase/experiments/E007-sides/Nine.lean">Nine</a><a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/proofs/Scope.lean">Sharp count · Lean</a><a href="widths.html">Explore odd moduli →</a></footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const tau=2*Math.PI, C=x=>Math.cos(tau*x/5), S=x=>Math.sin(tau*x/5), Z=x=>C(x)-S(x);
+const nums=[0,1,2,3,4], selected={a:3,b:4};
+let pure=false, flip=false, on=[];
+function left(x){
+  if(pure) return [1,...[1,2].flatMap(k=>[C(k*x),S(k*x),S(k*x),C(k*x)])];
+  return [flip && x===0 ? -1 : 1,S(x),C(x),C(2*x),S(2*x),Z(x)+Z(2*x)+.75,Z(x)-2*Z(2*x)+1.5,Z(x)+Z(2*x)/2+.25];
+}
+function right(x){
+  if(pure) return [0,...[1,2].flatMap(k=>[C(k*x),-S(k*x),C(k*x),S(k*x)])];
+  return [0,S(x),-C(x),C(2*x),-S(2*x),Z(x)+Z(2*x),Z(x)-2*Z(2*x),Z(x)+Z(2*x)/2];
+}
+function evaluate(a,b,mask){
+  const y=right(b), h=left(a).map((x,j)=>mask[j]?(x+y[j])**2:0);
+  const out=pure?decodeNine(h):decodeEight(h);
+  return {h,out,error:Math.max(...out.map((v,i)=>Math.abs(v-Number(i===(a+b)%5))))};
+}
+function decodeNine(h){
+  return nums.map(c=>[1,2].reduce((sum,k)=>{
+    const j=4*k-3;
+    return sum+C(k*c)*(h[j]+h[j+1]-2*h[0])+S(k*c)*(h[j+2]+h[j+3]-2*h[0]);
+  },h[0])/5);
+}
+function decodeEight(h){
+  const [d,p,q,r,s,f,g,l]=h;
+  const m=-2*f/3+g/15+8*l/5+d/8, n=2*f/3+2*g/15-4*l/5-5*d/8;
+  return nums.map(c=>(d+C(c)*(2*d-p-q)+S(c)*(2*d-m+p-q)+C(2*c)*(r+s-2*d)+S(2*c)*(2*d-n+r-s))/5);
+}
+function ring(k,a,b){
+  const pos=(x,r=62)=>[100+r*C(k*x),100-r*S(k*x)];
+  const [x,y]=pos(a+b), [u,v]=pos(a);
+  const ticks=nums.map(i=>{
+    const [j,l]=pos(i),[m,n]=pos(i,81);
+    return '<circle cx="'+j+'" cy="'+l+'" r="3.4"/><text x="'+m+'" y="'+(n+4)+'" text-anchor="middle">'+i+'</text>';
+  }).join('');
+  const arc=Array.from({length:101},(_,i)=>pos(a+b*i/100,48+9*i/100).join(',')).join(' ');
+  return '<svg viewBox="0 0 200 200" role="img" aria-label="Frequency '+k+' points to residue '+((a+b)%5)+'" fill="currentColor"><g stroke="var(--line)" fill="none"><circle cx="100" cy="100" r="62"/><path d="M32 100H168 M100 32V168"/></g>'+ticks+
+  '<g fill="none" stroke="currentColor"><path stroke-dasharray="3 4" d="M100 100 L'+u+' '+v+'"/><polyline points="'+arc+'" stroke-width="2" opacity=".65"/><path stroke-width="2.7" d="M100 100 L'+x+' '+y+'"/></g><path transform="translate('+x+' '+y+') rotate('+(-72*k*(a+b))+')" d="M4 0 L-8 -5 L-8 5 Z"/><circle cx="100" cy="100" r="3"/></svg>';
+}
+function amplitude(table,j,k){
+  const dot=f=>2/5*nums.reduce((s,x)=>s+table(x)[j]*f(x*k),0);
+  return Math.hypot(dot(C),dot(S));
+}
+const fmt=x=>(Math.abs(x)<.0005?0:x).toFixed(3);
+function render(){
+  const {a,b}=selected, target=(a+b)%5, ans=evaluate(a,b,on);
+  for(const id of ['a','b']) $(id).querySelectorAll('button').forEach((btn,i)=>btn.setAttribute('aria-pressed',i===selected[id]));
+  $('sum').textContent=a+' + '+b+' ≡ '+target;
+  $('signValue').textContent=(left(a)[0]<0?'(−1)²':'(+1)²')+' = 1'+(on[0]?'':' · off');
+  for(const k of [1,2]) $('ring'+k).innerHTML=ring(k,a,b);
+  $('units').querySelectorAll('label').forEach((row,j)=>{
+    row.classList.toggle('off',!on[j]); row.querySelector('input').checked=on[j];
+    row.querySelector('output').textContent=fmt(ans.h[j]);
+  });
+  $('output').innerHTML=ans.out.map((v,i)=>'<div class="cell '+(i===target?'goal':'')+'"><strong>'+i+(i===target?' ✓':'')+'</strong>'+fmt(v)+'</div>').join('');
+  let count=0;
+  for(const a of nums) for(const b of nums) if(evaluate(a,b,on).error<1e-9) count++;
+  $('score').textContent=count+' / 25 input pairs match'; $('score').className=count===25?'ok':'bad';
+  $('detail').textContent=ans.error<1e-9?'Selected pair matches its one-hot target. The check mark identifies the target coordinate.':
+    'Largest error on this pair is '+fmt(ans.error)+'. The check mark identifies the target coordinate.';
+}
+for(const id of ['a','b']) for(const i of nums){
+  const button=document.createElement('button'); button.textContent=i;
+  button.onclick=()=>{selected[id]=i;render()}; $(id).append(button);
+}
+function bars(table,j,side){
+  const amps=[1,2].map(k=>amplitude(table,j,k));
+  const text=side+' amplitudes '+amps.map(fmt).join(' and ');
+  const plot=amps.map((a,i)=>'<i><b class="'+(i===0?'one':'two')+'" style="width:'+100*Math.min(1,a/Math.sqrt(8))+'%"></b></i>').join('');
+  return '<span class="amps" role="img" aria-label="'+text+'" title="'+text+'">'+plot+'</span>';
+}
+function drawUnits(){
+  const names=pure?['Constant','Pair 1 A','Pair 1 B','Pair 1 C','Pair 1 D','Pair 2 A','Pair 2 B','Pair 2 C','Pair 2 D']:
+    [flip?'Sign ±1':'Constant','Sine 1','Cosine 1','Cosine 2','Sine 2','Mixed A','Mixed B','Mixed C'];
+  $('signTest').hidden=pure;
+  $('flip').setAttribute('aria-pressed',flip);
+  $('pure').setAttribute('aria-pressed',pure);
+  $('mixed').setAttribute('aria-pressed',!pure);
+  $('modeDetail').textContent=pure?'Each frequency uses four squares. The two groups share a constant neuron.':
+    'Three neurons mix both inputs here. Lean verifies this is the minimum at width eight. Try switching one off.';
+  $('units').replaceChildren();
+  names.forEach((name,j)=>{
+    const row=document.createElement('label');
+    row.className='unit';
+    row.innerHTML='<span><input type="checkbox" checked>'+name+'</span>'+bars(left,j,'Left')+bars(right,j,'Right')+'<output class="num"></output>';
+    row.querySelector('input').onchange=e=>{on[j]=e.target.checked;render()};
+    $('units').append(row);
+  });
+  render();
+}
+function choose(usePure){
+  pure=usePure;
+  flip=false;
+  on=Array(pure?9:8).fill(true);
+  drawUnits();
+}
+$('flip').onclick=()=>{flip=!flip;drawUnits()};
+$('mixed').onclick=()=>choose(false);
+$('pure').onclick=()=>choose(true);
+$('reset').onclick=()=>{on.fill(true);render()};
+choose(false);
+</script>
+</html>

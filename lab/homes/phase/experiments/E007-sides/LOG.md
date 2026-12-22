@@ -1,0 +1,26 @@
+# E007 log
+
+Append-only. One line per event, written by `lab.py log`.
+
+- 2026-12-18 21:48Z · Hunch · Hunch: Can a direct two-block kernel count certify input mixing on each side with completely unrestricted opposite tables in Lean? [by director-phase]
+- 2026-12-18 21:49Z · Registered · H1 registered with priors 0.79. Kill: An exact one-sided pure width-eight solution refutes the statement. Any assumed rank or Fourier hypothesis at the endpoint, unhandled units or failure to compile leaves verification incomplete. [by runner-E007]
+- 2026-12-18 21:49Z · Launch · step 0 started: Derive the prediction [by runner-E007]
+- 2026-12-18 21:49Z · Fact · E007:predicted = 0 · source PREREG.json [by runner-E007]
+- 2026-12-18 21:49Z · Step · step 0 pass: Require separate left and right existential witnesses at width eight and a common per-neuron frequency for the width-nine control. No claim that the two witnesses coincide or differ. [by runner-E007]
+- 2026-12-18 21:49Z · Launch · step 1 started: Do Lean and independent replay certify both endpoints under the intended quantifiers? [by runner-E007]
+- 2026-12-18 21:50Z · Note · Subsessions are proving the endpoint-to-coefficients step and the local direction lemmas. The runner is handling kernel dimensions, assembly and the width-nine control. [by runner-E007]
+- 2026-12-18 21:56Z · Fact · E007:observed = 0 · source BothSides.lean [by runner-E007]
+- 2026-12-18 21:56Z · Fact · E007:restricted_minimum = 9 · source BothSides.lean [by runner-E007]
+- 2026-12-18 21:56Z · Fact · E007:upper = 9 · source Nine.lean [by runner-E007]
+- 2026-12-18 21:56Z · Fact · E007:kernel_dimension = 3 · source SideRank.lean [by runner-E007]
+- 2026-12-18 21:56Z · Fact · E007:block_product_rank = 2 · source SideRank.lean [by runner-E007]
+- 2026-12-18 21:56Z · Note · validity assumptions_stated pass: Sides.both_sides quantifies unrestricted real weights. Sides.Pure uses algebraic sine and cosine tables and constants. Each position has its own active witness. The upper control uses a shared frequency per neuron. [by runner-E007]
+- 2026-12-18 21:56Z · Note · validity extra:controls pass: The clean source replay accepted the unrestricted width-eight solution, the paid constant ablation, the impossibility of width seven and the common-frequency construction at nine. [by runner-E007]
+- 2026-12-18 21:56Z · Note · validity extra:axioms pass: The replay rebuilt the fourteen local modules from source. Standard axioms only and no warnings. [by runner-E007]
+- 2026-12-18 21:56Z · Step · step 1 pass: The full Lean implication and the width-nine boundary theorem both compile. The left-side bound permits unrestricted right weights. An independent scope audit follows. [by runner-E007]
+- 2026-12-18 21:56Z · Result · A clean replay verifies Sides.equations, square_rank, profile_rank, no_blocks, nine, both_sides and pure_minimum. No extra Fourier or rank assumptions reach the final statements. [by runner-E007]
+- 2026-12-18 21:56Z · Note · After the registered endpoints compiled, requested a supplementary equivalence between Pure and affine combinations of a complex character's two real components. This scope check is additional to H1. [by runner-E007]
+- 2026-12-18 22:00Z · Note · validity extra:characters pass: The supplementary Sides.pure_iff_character compiled in the fifteen-module clean replay with standard axioms. This additional check followed the registered endpoints. [by runner-E007]
+- 2026-12-18 22:00Z · Result · H1 holds (Each side mixes at eight. Nine suffices.) · Separate witnesses. Deterministic Lean proof without seeds. ▸ N01.C3 [by runner-E007]
+- 2026-12-18 22:00Z · Result · Finding: Every exact eight-neuron solution at five must mix frequencies on each input side. Keeping even one side pure raises the minimum to nine. [by runner-E007]
+- 2026-12-18 22:00Z · Done · GO: Lean verifies the two separate witnesses and the nine-unit boundary. V015 passed. Retain the default seed label. [by runner-E007]

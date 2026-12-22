@@ -1,0 +1,5 @@
+p=11 a=3 b=1 mode=only2b LMIN=1e-06 trials=30
+  res=2.300e-12 |V|max=6.667e-01 smin(T)=2.930e-01 supp a/b/ov=3/4/0
+  res=3.825e-06 |V|max=7.093e-01 smin(T)=5.609e-01 supp a/b/ov=3/7/3
+  res=3.825e-06 |V|max=7.093e-01 smin(T)=5.609e-01 supp a/b/ov=3/7/3
+  res=3.825e-06 |V|max=7.093e-01 smin(T)=5.609e-01 supp a/b/ov=3/7/3

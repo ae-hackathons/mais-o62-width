@@ -1,0 +1,37 @@
+{
+ "registered_at": "2026-12-18T21:07:17Z",
+ "by": "runner-E003",
+ "question": "Must exact quadratic addition modulo five use at least eight units?",
+ "kill": "A verified seven-unit exact fit refutes the bound. Any unhandled mixed-frequency or one-sided unit leaves it open.",
+ "design": "Assume an exact seven-unit fit. Analyze all minimal decompositions after double centering, then test the omitted single-input harmonics against the full target. Require a contradiction for every case, with the known modulus-three solution as a negative control.",
+ "design_fields": {
+  "model": "Sum of vector-weighted squares of two real lookup tables, targeting one-hot addition modulo five.",
+  "assumptions": "Real unrestricted tables and outputs. Exact equality on the entire grid. No free output bias. No single-frequency assumption.",
+  "prediction": "Zero feasible seven-unit decompositions. The doubled-frequency obstruction must disappear at modulus three.",
+  "data_for_check": "All Fourier coefficients of the exact target. Check algebraically on the full domain, without sampling or tolerance."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "A testable harmonic obstruction for every candidate"
+  },
+  {
+   "step": 1,
+   "question": "Does the obstruction contradict every case while allowing modulus three?",
+   "go": "Zero feasible cases by exhaustive algebra and no spurious rejection of three"
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Exactly zero real width-seven fits exist at modulus five, including mixed frequencies and degenerate units.",
+   "claim": "N01.C2",
+   "prior": 0.87,
+   "sense": "supports",
+   "registered_at": "2026-12-18T21:07:17Z"
+  }
+ ],
+ "amendments": []
+}

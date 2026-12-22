@@ -1,0 +1,8 @@
+p=17 a=1 b=5 mode=only2b q=[10, 7] trials=30 seed=2
+  res=1.168e-15 smin(T)=2.435e-02 |V|max=7.100e+00 supp a/b/ov=3/4/0
+  res=1.625e-15 smin(T)=6.279e-01 |V|max=3.316e+00 supp a/b/ov=3/4/0
+  res=1.656e-15 smin(T)=8.660e-01 |V|max=8.018e+00 supp a/b/ov=3/4/0
+  res=2.112e-15 smin(T)=3.918e-01 |V|max=2.578e+00 supp a/b/ov=3/4/0
+  res=2.471e-15 smin(T)=5.089e-01 |V|max=6.696e-01 supp a/b/ov=3/4/0
+  res=2.926e-15 smin(T)=2.458e-01 |V|max=6.667e-01 supp a/b/ov=3/4/0
+  #res<1e-9: 26  #genuine(res<1e-9,|V|<1e3,smin>1e-4): 26  min res 1.168e-15

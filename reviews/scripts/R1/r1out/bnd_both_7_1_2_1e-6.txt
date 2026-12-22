@@ -1,0 +1,5 @@
+p=7 a=1 b=2 mode=both LMIN=1e-06 trials=30
+  res=1.104e-02 |V|max=5.706e+00 smin(T)=8.951e-02 supp a/b/ov=7/7/7
+  res=1.104e-02 |V|max=5.706e+00 smin(T)=8.951e-02 supp a/b/ov=7/7/7
+  res=1.108e-02 |V|max=8.464e+00 smin(T)=1.076e-01 supp a/b/ov=7/7/7
+  res=1.173e-02 |V|max=6.344e+00 smin(T)=9.145e-02 supp a/b/ov=7/7/7

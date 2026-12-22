@@ -1,0 +1,26 @@
+# E012 log
+
+Append-only. One line per event, written by `lab.py log`.
+
+- 2026-12-18 22:20Z · Hunch · Hunch: Can the positive-overlap rank proof in E011 be checked with the exact real network equation in Lean? [by director-phase]
+- 2026-12-18 22:22Z · Note · Initial registration stopped before data because a narrative experiment needs at least one hypothesis mapped to its claims. Added H2 to formalize the already planned E002 attainment control, retaining H1 as exploratory. Requested another design review. [by runner-E012]
+- 2026-12-18 22:22Z · Registered · H1, H2 registered with priors 0.71, 0.96. Kill: A fit with exactly one or two common units refutes the implication. Unchecked assumptions, axioms, warnings or incomplete proofs leave verification inconclusive. [by runner-E012]
+- 2026-12-18 22:22Z · Launch · step 0 started: Derive the prediction [by runner-E012]
+- 2026-12-18 22:22Z · Fact · E012:predicted = 0 · source PREREG.json [by runner-E012]
+- 2026-12-18 22:22Z · Fact · E012:predicted_count = 3 · source PREREG.json [by runner-E012]
+- 2026-12-18 22:22Z · Step · step 0 pass: Require one active common index to imply at least three distinct active common indices. No purity assumption on either side. Verify the exact index set on E002. [by runner-E012]
+- 2026-12-18 22:22Z · Launch · step 1 started: Does the exact implication compile with all Fourier and rank steps proved? [by runner-E012]
+- 2026-12-18 22:26Z · Fact · E012:observed_count = 3 · source CountWitness.lean [by runner-E012]
+- 2026-12-18 22:26Z · Note · validity extra:witness pass: Overlap.witness_three proves the concrete E002 fit and exactly indices 5, 6 and 7 active with both tables mixed. Its axiom list is standard. [by runner-E012]
+- 2026-12-18 22:26Z · Note · FullFourier.lean derives both unrestricted expansions, the mixed product and local marginal equations, and the equivalence between overlap and the two nonzero desired products. Sampling.lean introduces the coordinate restriction lemmas. [by runner-E012]
+- 2026-12-18 22:29Z · Fact · E012:observed = 0 · source Overlap.lean [by runner-E012]
+- 2026-12-18 22:29Z · Fact · E012:span_rank = 7 · source JointRank.lean [by runner-E012]
+- 2026-12-18 22:29Z · Fact · E012:conditional_min = 3 · source Overlap.lean [by runner-E012]
+- 2026-12-18 22:29Z · Note · validity assumptions_stated pass: Overlap.positive_three is quantified over arbitrary real weights satisfying exact one-hot equality. Its second premise requires one active index mixing both tables. [by runner-E012]
+- 2026-12-18 22:29Z · Note · All local endpoints compile in the development cache. A clean replay and independent type audit are next. The conditional statement alone leaves zero open. [by runner-E012]
+- 2026-12-18 22:30Z · Note · validity extra:replay pass: Clean verification rebuilt twenty-five modules including the width-eight and width-nine controls. No warnings or nonstandard axioms. Nine has only pure pairs by Sides.nine, so zero common mixed indices. [by runner-E012]
+- 2026-12-18 22:30Z · Step · step 1 pass: All named endpoints compiled from source. A nonempty common set has at least three members. The concrete E002 fit has exactly three. A separate scope audit follows. [by runner-E012]
+- 2026-12-18 22:31Z · Result · H1 holds (Counts one and two excluded) · Conditional on positive overlap, Lean [by runner-E012]
+- 2026-12-18 22:31Z · Result · H2 holds (E002 achieves three common indices) · Exact Lean witness, upper bound only ▸ N01.C5 [by runner-E012]
+- 2026-12-18 22:31Z · Result · Finding: Lean excludes one or two common mixed neurons at width eight. It certifies the exact example with three, indexed 5, 6 and 7. [by runner-E012]
+- 2026-12-18 22:31Z · Done · GO: V027 verified the positive-count theorem and concrete construction. The independent nine-unit control has no common mixed neurons. [by runner-E012]

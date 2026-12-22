@@ -1,0 +1,9 @@
+mode=left p=5 a=1 b=2 q=[2, 3, 4, 1] sides=L trials=8 seed=4 time=13s  genuine=8  min res=1.36e-15
+  res=1.4e-15 |V|=8.3e-01 smin=3.9e-01 supp a/b/ov=7/7/7 min|y|=9.7e-03 min|v|=3.5e-03 #y0=0 #v0=0 sameZ=True
+  res=1.4e-15 |V|=8.4e-01 smin=6.4e-01 supp a/b/ov=4/4/1 min|y|=2.1e-23 min|v|=4.9e-23 #y0=3 #v0=4 sameZ=False
+  res=1.5e-15 |V|=8.3e-01 smin=3.9e-01 supp a/b/ov=7/7/7 min|y|=6.9e-03 min|v|=4.8e-02 #y0=0 #v0=0 sameZ=True
+  res=1.5e-15 |V|=8.4e-01 smin=5.3e-01 supp a/b/ov=4/4/1 min|y|=6.3e-23 min|v|=7.1e-23 #y0=3 #v0=4 sameZ=False
+  res=1.7e-15 |V|=1.2e+00 smin=5.0e-01 supp a/b/ov=7/7/7 min|y|=1.3e-01 min|v|=6.9e-02 #y0=0 #v0=0 sameZ=True
+  res=1.9e-15 |V|=8.3e-01 smin=3.9e-01 supp a/b/ov=7/7/7 min|y|=9.7e-03 min|v|=3.5e-03 #y0=0 #v0=0 sameZ=True
+  res=2.5e-15 |V|=8.3e-01 smin=3.9e-01 supp a/b/ov=7/7/7 min|y|=6.9e-03 min|v|=4.8e-02 #y0=0 #v0=0 sameZ=True
+  res=3.3e-15 |V|=1.1e+00 smin=5.4e-01 supp a/b/ov=7/7/7 min|y|=5.3e-04 min|v|=2.9e-03 #y0=0 #v0=0 sameZ=True

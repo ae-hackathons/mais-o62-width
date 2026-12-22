@@ -1,0 +1,37 @@
+{
+ "registered_at": "2026-12-18T22:57:36Z",
+ "by": "runner-E018",
+ "question": "After eliminating any nonzero-sum output column from an exact twelve-unit adder at seven, can a smallest deficient pair of subspaces activate exactly one frequency pair?",
+ "kill": "A valid projected counterexample refutes the exclusion. Any unresolved rank, repeated-node, or support case makes the exclusion inconclusive.",
+ "design": "Audit the preexisting exploratory draft on paper. Derive the pure triple and the rank-six or rank-seven alternatives for the remainder. Check separated supports, mixed supports, repeated nodes, and the dense interpolation argument, retaining every marginal and both input sides.",
+ "design_fields": {
+  "model": "MAIS-O62 real one-hot quadratic adder at seven. Project away any nonzero-sum column at width twelve as in E016 and choose a deficient subspace pair of minimum positive dimension sum.",
+  "assumptions": "Real arbitrary lookup tables with both offsets included. No output bias. Retain either nonzero restriction. Only one active conjugate pair. Cite E003 rigidity, E006 purity and E016 lower bound. No genericity or simple-node assumption.",
+  "prediction": "Zero such projected configurations. No incomplete case counts as verification. Earlier sketches and the full pre-registration draft in .proof-cache/seven-original.md make this exploratory.",
+  "data_for_check": "Paper audit against signed Fourier interaction and marginal identities, including rank six, separated strips, one or both pure classes, and dense rows. Recheck polynomial degrees and every repeated-node exception. Independent critic review. No seed or family exceptions requested."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "What are the exact rank and support alternatives for the eight remaining rows?",
+   "go": "Derive the triple, the required correction on both sides and the rank-six or rank-seven split."
+  },
+  {
+   "step": 1,
+   "question": "Does every remainder alternative contradict the full Fourier equations?",
+   "go": "Complete an auditable paper proof covering all supports and repeated nodes, or supply a valid counterexample."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Zero projected width-eleven configurations from exact twelve-unit real adders at seven have a minimum-dimension deficient pair with exactly one active frequency pair.",
+   "claim": "N03.C5",
+   "prior": 0.78,
+   "sense": "supports",
+   "registered_at": "2026-12-18T22:57:36Z"
+  }
+ ],
+ "amendments": []
+}

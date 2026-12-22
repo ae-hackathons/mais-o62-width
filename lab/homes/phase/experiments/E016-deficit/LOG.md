@@ -1,0 +1,28 @@
+# E016 log
+
+Append-only. One line per event, written by `lab.py log`.
+
+- 2026-12-18 22:47Z · Hunch · Hunch: After projecting away one output, a smallest deficient pair of subspaces should force either uncancelled harmonics or purity on one side. [by director-phase]
+- 2026-12-18 22:47Z · Note · validity extra:boundaries pending: The proof must allow eight at five and thirteen at seven. [by runner-E016]
+- 2026-12-18 22:48Z · Registered · H1, H2 registered with priors 0.91, 0.79. Kill: An exact fit at eleven refutes the exclusion. Missing cases, unjustified rank transfer or failed controls require an inconclusive verdict. [by runner-E016]
+- 2026-12-18 22:48Z · Launch · step 0 started: Derive the prediction [by runner-E016]
+- 2026-12-18 22:48Z · Fact · E016:predicted = 0 · source PREREG.json [by runner-E016]
+- 2026-12-18 22:48Z · Fact · E016:predicted_increment = 1 · source PREREG.json [by runner-E016]
+- 2026-12-18 22:48Z · Step · step 0 pass: Exclude eleven by contradiction and padding. The extension predicts one more neuron than E003. Check five, seven and twenty-five separately. [by runner-E016]
+- 2026-12-18 22:48Z · Launch · step 1 started: Do projection, rank transfer, all possible remainders and both controls survive a full proof check? [by runner-E016]
+- 2026-12-18 22:49Z · Fact · E016:observed = 0 · source PROOF.md [by runner-E016]
+- 2026-12-18 22:49Z · Fact · E016:increment = 1 · source PROOF.md [by runner-E016]
+- 2026-12-18 22:49Z · Fact · E016:lower = 12 · source PROOF.md [by runner-E016]
+- 2026-12-18 22:49Z · Fact · E016:upper = 13 · source PROOF.md [by runner-E016]
+- 2026-12-18 22:49Z · Fact · E016:projected = 10 · source PROOF.md [by runner-E016]
+- 2026-12-18 22:49Z · Fact · E016:connected = 11 · source PROOF.md [by runner-E016]
+- 2026-12-18 22:49Z · Fact · E016:at_five = 8 · source PROOF.md [by runner-E016]
+- 2026-12-18 22:49Z · Fact · E016:twenty_five_lower = 39 · source PROOF.md [by runner-E016]
+- 2026-12-18 22:49Z · Fact · E016:twenty_five_upper = 48 · source PROOF.md [by runner-E016]
+- 2026-12-18 22:49Z · Note · validity assumptions_stated pass: Arbitrary real tables, exact outputs and no free bias. Projection retains both marginals, including possible contributions from dependent products. [by runner-E016]
+- 2026-12-18 22:49Z · Note · validity extra:boundaries pass: At five one connected component fits the projected budget. The thirteen-unit construction works at seven. Twenty-five has both a two-cycle and a longer cycle. [by runner-E016]
+- 2026-12-18 22:49Z · Step · step 1 pass: Both paper predictions follow by counting support components, pending independent scrutiny of the rank transfer and inactive remainders. [by runner-E016]
+- 2026-12-18 22:51Z · Result · H1 holds (Eleven fails, twelve remains open) · Paper proof with unrestricted tables ▸ N03.C1 [by runner-E016]
+- 2026-12-18 22:51Z · Result · H2 holds (One neuron stronger than E003) · Odd, at least seven, coprime to three [by runner-E016]
+- 2026-12-18 22:51Z · Result · Finding: Exact addition modulo seven needs twelve or thirteen neurons. The same counting argument improves the lower bound by one at every odd modulus from seven onward that is coprime to three. [by runner-E016]
+- 2026-12-18 22:51Z · Done · GO: Both paper exclusions passed V036. The unrestricted lower bound at seven rises from eleven to twelve. [by runner-E016]

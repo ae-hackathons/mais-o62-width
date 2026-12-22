@@ -1,0 +1,98 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 343,
+    "source": "PREREG.json",
+    "time": "2026-12-21T12:31:12Z",
+    "by": "runner-E027",
+    "unit": "one-hot scalar identities",
+    "sha256": "bb2e008091e0bb085a0b4c2e557e5fc7a10fb80014ffd5dd7644f26e2535eb62"
+   }
+  ]
+ },
+ "predicted_width": {
+  "versions": [
+   {
+    "value": 12,
+    "source": "PREREG.json",
+    "time": "2026-12-21T12:31:12Z",
+    "by": "runner-E027",
+    "unit": "squared units",
+    "sha256": "bb2e008091e0bb085a0b4c2e557e5fc7a10fb80014ffd5dd7644f26e2535eb62"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 343,
+    "source": "verify.py",
+    "time": "2026-12-21T12:32:56Z",
+    "by": "runner-E027",
+    "unit": "exact one-hot scalar identities",
+    "sha256": "e803f414be678e2a88bd7f52fc384f8cb0e6caef5ffb1f5ef75b74aaf26fc12d"
+   }
+  ]
+ },
+ "width": {
+  "versions": [
+   {
+    "value": 12,
+    "source": "verify.py",
+    "time": "2026-12-21T12:32:56Z",
+    "by": "runner-E027",
+    "unit": "real squared units",
+    "sha256": "e803f414be678e2a88bd7f52fc384f8cb0e6caef5ffb1f5ef75b74aaf26fc12d"
+   }
+  ]
+ },
+ "explicit": {
+  "versions": [
+   {
+    "value": 7,
+    "source": "verify.py",
+    "time": "2026-12-21T12:32:56Z",
+    "by": "runner-E027",
+    "unit": "explicit units including a constant square",
+    "sha256": "e803f414be678e2a88bd7f52fc384f8cb0e6caef5ffb1f5ef75b74aaf26fc12d"
+   }
+  ]
+ },
+ "roots": {
+  "versions": [
+   {
+    "value": 5,
+    "source": "verify.py",
+    "time": "2026-12-21T12:32:56Z",
+    "by": "runner-E027",
+    "unit": "distinct real quintic roots",
+    "sha256": "e803f414be678e2a88bd7f52fc384f8cb0e6caef5ffb1f5ef75b74aaf26fc12d"
+   }
+  ]
+ },
+ "base": {
+  "versions": [
+   {
+    "value": 2,
+    "source": "verify.py",
+    "time": "2026-12-21T12:32:56Z",
+    "by": "runner-E027",
+    "unit": "base polynomial sign changes",
+    "sha256": "e803f414be678e2a88bd7f52fc384f8cb0e6caef5ffb1f5ef75b74aaf26fc12d"
+   }
+  ]
+ },
+ "residual": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "verify.py",
+    "time": "2026-12-21T12:32:56Z",
+    "by": "runner-E027",
+    "unit": "residual for false zero target at (0,0,0)",
+    "sha256": "e803f414be678e2a88bd7f52fc384f8cb0e6caef5ffb1f5ef75b74aaf26fc12d"
+   }
+  ]
+ }
+}

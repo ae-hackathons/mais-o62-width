@@ -1,0 +1,61 @@
+{
+ "registered_at": "2026-12-18T23:22:48Z",
+ "by": "runner-E024",
+ "question": "Must optimal vector adders modulo five split after projection into seven rows per line, with at least three simultaneous mixers there? Is that count attained?",
+ "kill": "A counterexample at smaller width or a minimum solution violating a proposed restriction refutes that prediction. Any unproved reduction leaves the corresponding claim inconclusive.",
+ "design": "Audit the exploratory extension of the E021 component count to vector inputs. Analyze equality with dependent rows, interaction-zero corrections and every projection. Recover a local adder on each line and test the inherited sharp count with an explicit matching construction.",
+ "design_fields": {
+  "model": "For positive integer r use G=(Z/5)^r with componentwise addition, q=(5^r−1)/4 dual lines. Each neuron squares a sum of two arbitrary real lookup tables on G and contributes a real output vector.",
+  "assumptions": "No output bias. Exact one-hot targets on G for all pairs. An active neuron has nonzero original readout. A table mixes when it uses at least two nonconstant conjugate character pairs. Offsets permitted.",
+  "prediction": "Minimum width 1+7q, sharp simultaneous-mixing count 3q there. Any nonzero-sum column projection of an optimum splits into q seven-row groups by line. One-sided purity costs 1+8q.",
+  "data_for_check": "A complete paper proof with independent review. Compare dimensions one, two and three, distinguish the cyclic group of order twenty-five, and test failure after deleting the common constant."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "Record all four predictions, the input convention and the comparison controls."
+  },
+  {
+   "step": 1,
+   "question": "Does equality force an actual separation of the projected neurons, and do all counts and controls follow?",
+   "go": "Confirm each statement only with a full proof, matching controls and independent review. Judge the lower bound separately from the structural conclusions."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "For every r≥1 the exact two-input one-hot adder on (Z/5)^r has minimum real quadratic width 1+7q with q=(5^r−1)/4.",
+   "claim": "N01.C6",
+   "prior": 0.94,
+   "sense": "supports",
+   "registered_at": "2026-12-18T23:22:48Z"
+  },
+  {
+   "id": "H2",
+   "statement": "At that minimum the least number of active neurons whose two input tables both mix is 3q.",
+   "claim": "N01.C7",
+   "prior": 0.86,
+   "sense": "supports",
+   "registered_at": "2026-12-18T23:22:48Z"
+  },
+  {
+   "id": "H3",
+   "statement": "After every nonzero-sum column elimination, the remaining neurons of an optimum split into q groups of seven with centered inputs and projected outputs supported within the same character line per group.",
+   "claim": "",
+   "prior": 0.84,
+   "sense": "supports",
+   "registered_at": "2026-12-18T23:22:48Z"
+  },
+  {
+   "id": "H4",
+   "statement": "Requiring pure active tables on either one fixed input side raises the minimum to 1+8q.",
+   "claim": "",
+   "prior": 0.89,
+   "sense": "supports",
+   "registered_at": "2026-12-18T23:22:48Z"
+  }
+ ],
+ "amendments": []
+}

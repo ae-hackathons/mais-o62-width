@@ -1,0 +1,141 @@
+{
+ "schema": 2,
+ "id": "N02",
+ "home": "phase",
+ "slug": "extraction",
+ "title": "Can longer doubling cycles share shifted squares?",
+ "thesis": "A cyclic list of squared variables with linear corrections can save at most one affine square. A three-cycle cannot save even one, obstructing a particular transfer to addition modulo seven.",
+ "one_line": "Test whether the width saving at five survives a longer doubling cycle.",
+ "why": "The width-eight construction at five corrects doubled frequencies with shifted squares. A rigorous obstruction can direct future searches away from a restricted family.",
+ "kill": "A five-square realization of the three-cycle or a twelve-unit fit with the specified helpers refutes the corresponding obstruction. Keep only proved bounds.",
+ "scope": "Real affine-square extraction with a shared constant. At seven, six fixed pure helpers, mixed squares of three specified projections and one paid constant.",
+ "state": "active",
+ "created": "2026-12-18T21:57:43Z",
+ "objective_version": 1,
+ "budget": {
+  "gpu_hours": 0,
+  "agent_hours": 0,
+  "until": "",
+  "max_experiments": 0
+ },
+ "claims": [
+  {
+   "id": "C1",
+   "statement": "For a cycle of d at least two variables and nonzero real corrections, the extraction rank is between 2d−1 and 2d.",
+   "role": "core",
+   "scope": "Linear readout of affine squares modulo constants for the cyclic polynomial family.",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T21:57:59Z"
+  },
+  {
+   "id": "C2",
+   "statement": "Three cyclically corrected squares require six real affine squares modulo constants.",
+   "role": "core",
+   "scope": "Three variables, each correction a nonzero multiple of the next variable.",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T21:57:59Z"
+  },
+  {
+   "id": "C3",
+   "statement": "At seven, the fixed six pure helpers plus a paid constant and five shifted mixed projections cannot compute exact addition.",
+   "role": "supporting",
+   "scope": "The six signed helpers and the span of the three Z projections only. Unrestricted networks excluded from this claim.",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T21:57:59Z"
+  },
+  {
+   "id": "C4",
+   "statement": "For every cycle length at least three and all nonzero real weights, the minimum is exactly twice the cycle length.",
+   "role": "supporting",
+   "scope": "",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "Audit the row exchange and diagonal symmetry arguments independently.",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T22:03:57Z"
+  },
+  {
+   "id": "C5",
+   "statement": "With one optional linear correction per square, the exact saving equals the number of source vertices plus isolated cycles of length one or two.",
+   "role": "supporting",
+   "scope": "",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "Verify minimal deficient subspaces, tight supports and all graph boundary cases.",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T22:30:19Z"
+  },
+  {
+   "id": "C6",
+   "statement": "For odd cyclic addition the signed helper dictionary costs exactly 2p minus one, saving one unit for each of three and five dividing p.",
+   "role": "supporting",
+   "scope": "",
+   "general": false,
+   "strength_bar": {},
+   "still_needed": "Check that all grid identities separate from the helpers for every odd p. Distinguish a dictionary minimum from a general upper bound.",
+   "figure": "",
+   "cut": false,
+   "cut_reason": "",
+   "override": null,
+   "created": "2026-12-18T22:37:17Z"
+  }
+ ],
+ "arc": [
+  "C1",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C6"
+ ],
+ "history": [
+  {
+   "time": "2026-12-18T21:57:43Z",
+   "version": 1,
+   "thesis": "A cyclic list of squared variables with linear corrections can save at most one affine square. A three-cycle cannot save even one, obstructing a particular transfer to addition modulo seven.",
+   "reason": "seeded"
+  }
+ ],
+ "state_history": [
+  {
+   "time": "2026-12-18T21:57:43Z",
+   "state": "seed",
+   "reason": "seeded",
+   "by": "director-phase"
+  },
+  {
+   "time": "2026-12-18T22:02:22Z",
+   "state": "active",
+   "reason": "its first experiment was registered",
+   "by": "runner-E008"
+  }
+ ],
+ "parent": "",
+ "merged_into": "",
+ "pinned": false,
+ "rescored_version": 1
+}

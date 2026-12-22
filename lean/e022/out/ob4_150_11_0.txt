@@ -1,0 +1,9 @@
+OB4 search: starts=150 seed=11 O-ind imposed=False  exact=0
+  res=1.99e-05 max|d|=2.00e+05 min|d|/max=2.8e-01 min|z|=0.050 sum|r|^2=0.200 smin(T)=8.04e-06
+  res=2.17e-05 max|d|=1.69e+05 min|d|/max=2.8e-01 min|z|=0.050 sum|r|^2=0.200 smin(T)=9.59e-06
+  res=2.24e-05 max|d|=1.58e+05 min|d|/max=2.8e-01 min|z|=0.050 sum|r|^2=0.200 smin(T)=1.02e-05
+  res=2.31e-05 max|d|=1.49e+05 min|d|/max=2.9e-01 min|z|=0.050 sum|r|^2=0.200 smin(T)=1.07e-05
+  res=2.35e-05 max|d|=1.44e+05 min|d|/max=2.8e-01 min|z|=0.050 sum|r|^2=0.200 smin(T)=1.11e-05
+  res=2.37e-05 max|d|=1.41e+05 min|d|/max=3.0e-01 min|z|=0.050 sum|r|^2=0.201 smin(T)=1.11e-05
+  residual quantiles (min, 10%, 50%): 2.0e-05 2.6e-05 2.9e-05
+  starts with residual < 1e-6: 0, their max|d| range: 0.0e+00 .. 0.0e+00

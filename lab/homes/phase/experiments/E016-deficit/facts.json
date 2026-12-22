@@ -1,0 +1,134 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PREREG.json",
+    "time": "2026-12-18T22:48:29Z",
+    "by": "runner-E016",
+    "unit": "width-eleven fits",
+    "sha256": "8c449e15f5655b21b4094abaec497129d576f86efae8a948a8a919532f84a82b"
+   }
+  ]
+ },
+ "predicted_increment": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PREREG.json",
+    "time": "2026-12-18T22:48:29Z",
+    "by": "runner-E016",
+    "unit": "neurons above E003",
+    "sha256": "8c449e15f5655b21b4094abaec497129d576f86efae8a948a8a919532f84a82b"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:49:44Z",
+    "by": "runner-E016",
+    "unit": "width-eleven fits",
+    "sha256": "93a5b635a787ca9ee4b426903b6a08e7c60f0d3dbb9f86c4a2bd7f50fa75a32e"
+   }
+  ]
+ },
+ "increment": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:49:44Z",
+    "by": "runner-E016",
+    "unit": "neurons above E003",
+    "sha256": "93a5b635a787ca9ee4b426903b6a08e7c60f0d3dbb9f86c4a2bd7f50fa75a32e"
+   }
+  ]
+ },
+ "lower": {
+  "versions": [
+   {
+    "value": 12,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:49:44Z",
+    "by": "runner-E016",
+    "unit": "neurons",
+    "sha256": "93a5b635a787ca9ee4b426903b6a08e7c60f0d3dbb9f86c4a2bd7f50fa75a32e"
+   }
+  ]
+ },
+ "upper": {
+  "versions": [
+   {
+    "value": 13,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:49:44Z",
+    "by": "runner-E016",
+    "unit": "neurons",
+    "sha256": "93a5b635a787ca9ee4b426903b6a08e7c60f0d3dbb9f86c4a2bd7f50fa75a32e"
+   }
+  ]
+ },
+ "projected": {
+  "versions": [
+   {
+    "value": 10,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:49:44Z",
+    "by": "runner-E016",
+    "unit": "projected rows",
+    "sha256": "93a5b635a787ca9ee4b426903b6a08e7c60f0d3dbb9f86c4a2bd7f50fa75a32e"
+   }
+  ]
+ },
+ "connected": {
+  "versions": [
+   {
+    "value": 11,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:49:44Z",
+    "by": "runner-E016",
+    "unit": "projected rows",
+    "sha256": "93a5b635a787ca9ee4b426903b6a08e7c60f0d3dbb9f86c4a2bd7f50fa75a32e"
+   }
+  ]
+ },
+ "at_five": {
+  "versions": [
+   {
+    "value": 8,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:49:44Z",
+    "by": "runner-E016",
+    "unit": "neurons",
+    "sha256": "93a5b635a787ca9ee4b426903b6a08e7c60f0d3dbb9f86c4a2bd7f50fa75a32e"
+   }
+  ]
+ },
+ "twenty_five_lower": {
+  "versions": [
+   {
+    "value": 39,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:49:45Z",
+    "by": "runner-E016",
+    "unit": "neurons",
+    "sha256": "93a5b635a787ca9ee4b426903b6a08e7c60f0d3dbb9f86c4a2bd7f50fa75a32e"
+   }
+  ]
+ },
+ "twenty_five_upper": {
+  "versions": [
+   {
+    "value": 48,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:49:45Z",
+    "by": "runner-E016",
+    "unit": "neurons",
+    "sha256": "93a5b635a787ca9ee4b426903b6a08e7c60f0d3dbb9f86c4a2bd7f50fa75a32e"
+   }
+  ]
+ }
+}

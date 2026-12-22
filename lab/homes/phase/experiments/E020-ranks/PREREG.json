@@ -1,0 +1,37 @@
+{
+ "registered_at": "2026-12-18T23:03:19Z",
+ "by": "runner-E020",
+ "question": "In a connected three-pair projection at seven, can any readout support have slope rank two on even one input side?",
+ "kill": "A width-twelve fit with three connected active pairs and rank two on a support refutes the claim. A missing implication or control gives an inconclusive audit.",
+ "design": "Audit a prior exploratory rank argument for each supported pair. If one side has rank two, use the opposite slope span, both marginal identities and the minimum number of remaining products. Check against the four-row pure circuit at seven and the observed support ranks at five.",
+ "design_fields": {
+  "model": "Arbitrary exact real width-twelve quadratic addition at seven without free output bias. Apply any E016 projection and any minimizing pair leaving all three outputs active in one connected component.",
+  "assumptions": "Support uses only readout columns nonzero at that projected pair. Use real rank of centered input tables on those rows. No symmetry, genericity or existence assumption.",
+  "prediction": "Zero instances with a support rank below three on either side. Tightness would imply at least five rows per output pair.",
+  "data_for_check": "Full paper audit with independent review. Verify the positive controls from E002 and E006, the rank transition, the marginal phase equation and all zero patterns."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "Fix the conditional quantifiers, rank threshold and comparison circuits."
+  },
+  {
+   "step": 1,
+   "question": "Does a rank-two side contradict the marginal and interaction equations, including cases where the other coefficients vanish?",
+   "go": "Confirm only with complete coverage of rank two on either side, matching positive controls and independent review."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Zero connected three-pair projections of exact width-twelve adders at seven have centered slope rank below three on either side of any output support.",
+   "claim": "N03.C7",
+   "prior": 0.88,
+   "sense": "supports",
+   "registered_at": "2026-12-18T23:03:19Z"
+  }
+ ],
+ "amendments": []
+}

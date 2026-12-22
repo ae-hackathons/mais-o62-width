@@ -1,0 +1,158 @@
+{
+ "schema": 2,
+ "id": "E006",
+ "home": "phase",
+ "slug": "cycles",
+ "title": "What width buys single-frequency lookup tables on just one input?",
+ "template": "theory",
+ "narrative": "N01",
+ "secondary": [],
+ "serves": [
+  "N01.C3"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "For addition modulo five, must each input side contain a mixed table, even with unrestricted weights on the opposite side? Does the sharp one-sided pure width follow the doubling cycles at every odd modulus?",
+ "hunch_id": "I003",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "Both restricted bounds agree for odd moduli. Independent review accepted the cycle rank and exceptional fixed point.",
+ "next": "Use E007 for machine checking at five. Investigate sharpness without any purity restriction separately.",
+ "question": "What is the least width if only the left input tables must be single-frequency?",
+ "why": "A sharp threshold would tell us which input side must mix frequencies and whether three-torsion changes the cost.",
+ "design": "Audit an exploratory proof by tracking each doubled frequency through the global readout kernel. Prove the matching construction, allowing arbitrary offsets, opposite tables and inactive neurons. Check fixed points, cycles of length two and longer cycles, and the known mixed circuit.",
+ "kill": "A smaller admissible exact fit or impossibility at the claimed threshold refutes it. A failed construction alone or any proof gap leaves that case open.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E006",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "Real quadratic one-hot addition at an odd modulus p of at least three with no free output bias.",
+  "assumptions": "Each active left table is a constant plus one sine-cosine pair. Partners on the right may have all frequencies. Allow composite p.",
+  "prediction": "Minimum nine at five. In general 2p minus one, with one further saving exactly when three divides p.",
+  "data_for_check": "Exact symbolic proof, upper-bound synthesis, cycle rank, p equal to 3,5,7,9, and E002 after dropping the restriction."
+ },
+ "answers": {
+  "track": "Harmonic analysis and mechanistic interpretability",
+  "novel": "Stronger than E004. Preliminary arguments predate registration. This is a verification exercise without a priority claim.",
+  "demo": "Draw the doubling cycles at five and nine. The order-three pair can repair its own extra harmonic."
+ },
+ "plain": {
+  "one_line": "Audit the cost of requiring one pure input side while allowing arbitrary tables on the other.",
+  "findings": [
+   "Each side needs a mixed table at width eight modulo five. For arbitrary odd moduli the pure-side threshold is twice the modulus minus one, with one further saving exactly when three divides it."
+  ],
+  "running": [],
+  "limits": [
+   "Paper theorem. No unrestricted minimum at seven or assertion that the mixed witnesses coincide."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "At modulus five, nine neurons are necessary and sufficient if only the left input tables are single-frequency. At width eight each side must therefore have a mixed table.",
+   "claim": "N01.C3",
+   "prior": 0.94,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Left-pure minimum nine",
+   "qualifier": "Paper proof, prior exploratory derivation",
+   "evidence": [
+    "predicted",
+    "observed"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T21:52:50Z",
+   "registered_at": "2026-12-18T21:48:10Z",
+   "post_hoc": false
+  },
+  {
+   "id": "H2",
+   "statement": "For every odd p at least three the left-pure minimum equals 2p minus one minus the indicator that three divides p.",
+   "claim": "",
+   "prior": 0.82,
+   "sense": "supports",
+   "status": "holds",
+   "result": "One saving exactly at three-divisible moduli",
+   "qualifier": "Exploratory paper theorem",
+   "evidence": [
+    "at_three",
+    "observed",
+    "at_seven",
+    "at_nine",
+    "fixed_saving"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T21:52:50Z",
+   "registered_at": "2026-12-18T21:48:10Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "A formula covering the fixed point and every nontrivial doubling cycle.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Count a kernel direction per block and one further dimension for every nonfixed edge. A fixed point occurs precisely at order three.",
+   "at": "2026-12-18T21:48:11Z",
+   "started": "2026-12-18T21:48:11Z"
+  },
+  {
+   "step": 1,
+   "question": "Does the rank count survive cancellation and agree with an exact construction?",
+   "cost": "varies",
+   "go": "Proof covers all cases, critical review passes and controls give widths 4, 9, 13, 16 at moduli 3, 5, 7, 9.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Kernel dimensions and the shared constant construction agree. V014 checked both cycle orientations, the exceptional common line, order-three signs and the four boundary examples.",
+   "at": "2026-12-18T21:52:50Z",
+   "started": "2026-12-18T21:48:11Z"
+  }
+ ],
+ "validity": {
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "The right input is arbitrary. All dimensions are real. Relation tuples use an external direct sum, with a full cycle dependence checked explicitly.",
+   "at": "2026-12-18T21:51:27Z"
+  },
+  "extra:control": {
+   "result": "pass",
+   "note": "Order three permits the offset repair. At modulus five the existing mixed eight-unit Lean witness remains feasible when the restriction is removed.",
+   "at": "2026-12-18T21:51:27Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T21:47:15Z",
+ "registered": "2026-12-18T21:48:10Z",
+ "done_at": "2026-12-18T21:52:50Z",
+ "sessions": [],
+ "reached": "done"
+}

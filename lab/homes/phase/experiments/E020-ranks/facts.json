@@ -1,0 +1,110 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:03:19Z",
+    "by": "runner-E020",
+    "unit": "support rank violations",
+    "sha256": "e6d283a02aed0d4b84b92333388d3616ef6cff7f5b70bc2a1971e5af301ad2e3"
+   }
+  ]
+ },
+ "predicted_rank": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:03:20Z",
+    "by": "runner-E020",
+    "unit": "directions per side at least",
+    "sha256": "e6d283a02aed0d4b84b92333388d3616ef6cff7f5b70bc2a1971e5af301ad2e3"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:04:17Z",
+    "by": "runner-E020",
+    "unit": "rank violations",
+    "sha256": "a970b5533aed88754d083216a8befccf895af95e29d947e5ab0f08a092934869"
+   }
+  ]
+ },
+ "rank_bound": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:04:17Z",
+    "by": "runner-E020",
+    "unit": "directions per side at least",
+    "sha256": "a970b5533aed88754d083216a8befccf895af95e29d947e5ab0f08a092934869"
+   }
+  ]
+ },
+ "support_bound": {
+  "versions": [
+   {
+    "value": 5,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:04:17Z",
+    "by": "runner-E020",
+    "unit": "rows per pair at least",
+    "sha256": "a970b5533aed88754d083216a8befccf895af95e29d947e5ab0f08a092934869"
+   }
+  ]
+ },
+ "pure_rows": {
+  "versions": [
+   {
+    "value": 4,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:04:17Z",
+    "by": "runner-E020",
+    "unit": "rows per pair at thirteen",
+    "sha256": "a970b5533aed88754d083216a8befccf895af95e29d947e5ab0f08a092934869"
+   }
+  ]
+ },
+ "pure_rank": {
+  "versions": [
+   {
+    "value": 2,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:04:17Z",
+    "by": "runner-E020",
+    "unit": "directions per side at thirteen",
+    "sha256": "a970b5533aed88754d083216a8befccf895af95e29d947e5ab0f08a092934869"
+   }
+  ]
+ },
+ "mixed_rows": {
+  "versions": [
+   {
+    "value": 5,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:04:18Z",
+    "by": "runner-E020",
+    "unit": "rows per pair at modulus five",
+    "sha256": "a970b5533aed88754d083216a8befccf895af95e29d947e5ab0f08a092934869"
+   }
+  ]
+ },
+ "mixed_rank": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:04:18Z",
+    "by": "runner-E020",
+    "unit": "directions per side at modulus five",
+    "sha256": "a970b5533aed88754d083216a8befccf895af95e29d947e5ab0f08a092934869"
+   }
+  ]
+ }
+}

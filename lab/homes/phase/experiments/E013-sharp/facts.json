@@ -1,0 +1,74 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PREREG.json",
+    "time": "2026-12-18T22:31:54Z",
+    "by": "runner-E013",
+    "unit": "fits",
+    "sha256": "62e08626f9725a8294165ee7e3c11ead0240b97dfba90562fb98d7a8e52454f4"
+   }
+  ]
+ },
+ "predicted_count": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PREREG.json",
+    "time": "2026-12-18T22:31:54Z",
+    "by": "runner-E013",
+    "unit": "neurons",
+    "sha256": "62e08626f9725a8294165ee7e3c11ead0240b97dfba90562fb98d7a8e52454f4"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "Sharp.lean",
+    "time": "2026-12-18T22:36:39Z",
+    "by": "runner-E013",
+    "unit": "fits",
+    "sha256": "56c015fd51dfdf97432a9fb0dd8e5070a574e5d280567cc5fa974b16b4c49e6d"
+   }
+  ]
+ },
+ "minimum": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "Sharp.lean",
+    "time": "2026-12-18T22:36:39Z",
+    "by": "runner-E013",
+    "unit": "neurons",
+    "sha256": "56c015fd51dfdf97432a9fb0dd8e5070a574e5d280567cc5fa974b16b4c49e6d"
+   }
+  ]
+ },
+ "attained": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "Sharp.lean",
+    "time": "2026-12-18T22:36:39Z",
+    "by": "runner-E013",
+    "unit": "neurons",
+    "sha256": "56c015fd51dfdf97432a9fb0dd8e5070a574e5d280567cc5fa974b16b4c49e6d"
+   }
+  ]
+ },
+ "profile_bound": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "Restricted.lean",
+    "time": "2026-12-18T22:36:39Z",
+    "by": "runner-E013",
+    "unit": "dimensions",
+    "sha256": "2b9f831c648a3597e6dff43f74d0a25cdb63ef3f062395ddea5b73dcd1e72069"
+   }
+  ]
+ }
+}

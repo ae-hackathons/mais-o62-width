@@ -1,0 +1,182 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:58:33Z",
+    "by": "runner-E018",
+    "note": "Sections 1–3. Exact projected configurations with one active pair. Exploratory pre-registration draft disclosed.",
+    "sha256": "a18a956e10b1b38a474194257c222b2eaf5328f438effb3198ceb78b27f3399b"
+   },
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:06:00Z",
+    "by": "runner-E018",
+    "note": "Unchanged exploratory prediction from Sections 1–3. Original step-zero version preserved. Full proof after V042.P1.",
+    "sha256": "556b2d9224eacce164daaeda591c0af4eb2be216b6c1f2ae0483acc2408eee21"
+   }
+  ]
+ },
+ "retained": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:58:33Z",
+    "by": "runner-E018",
+    "note": "Section 2, conditional on one active pair.",
+    "sha256": "a18a956e10b1b38a474194257c222b2eaf5328f438effb3198ceb78b27f3399b"
+   },
+   {
+    "value": 3,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:06:00Z",
+    "by": "runner-E018",
+    "note": "Unchanged conditional survivor count in Section 2. Original step-zero version preserved. Full proof after V042.P1.",
+    "sha256": "556b2d9224eacce164daaeda591c0af4eb2be216b6c1f2ae0483acc2408eee21"
+   }
+  ]
+ },
+ "remainder": {
+  "versions": [
+   {
+    "value": 8,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:58:33Z",
+    "by": "runner-E018",
+    "note": "Sections 2–3, conditional on one active pair.",
+    "sha256": "a18a956e10b1b38a474194257c222b2eaf5328f438effb3198ceb78b27f3399b"
+   },
+   {
+    "value": 8,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:06:00Z",
+    "by": "runner-E018",
+    "note": "Unchanged conditional remainder count in Sections 2–3. Original step-zero version preserved. Full proof after V042.P1.",
+    "sha256": "556b2d9224eacce164daaeda591c0af4eb2be216b6c1f2ae0483acc2408eee21"
+   }
+  ]
+ },
+ "rank_floor": {
+  "versions": [
+   {
+    "value": 6,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:58:33Z",
+    "by": "runner-E018",
+    "note": "Section 3, interaction rank.",
+    "sha256": "a18a956e10b1b38a474194257c222b2eaf5328f438effb3198ceb78b27f3399b"
+   },
+   {
+    "value": 6,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:06:00Z",
+    "by": "runner-E018",
+    "note": "Unchanged interaction rank bound from Section 3. Original step-zero version preserved. Full proof after V042.P1.",
+    "sha256": "556b2d9224eacce164daaeda591c0af4eb2be216b6c1f2ae0483acc2408eee21"
+   }
+  ]
+ },
+ "rank_ceiling": {
+  "versions": [
+   {
+    "value": 7,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:58:33Z",
+    "by": "runner-E018",
+    "note": "Sections 2–3, both single-input corrections require a dependence.",
+    "sha256": "a18a956e10b1b38a474194257c222b2eaf5328f438effb3198ceb78b27f3399b"
+   },
+   {
+    "value": 7,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:06:00Z",
+    "by": "runner-E018",
+    "note": "Unchanged rank bound using both corrections in Sections 2–3. Original step-zero version preserved. Full proof after V042.P1.",
+    "sha256": "556b2d9224eacce164daaeda591c0af4eb2be216b6c1f2ae0483acc2408eee21"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:02:14Z",
+    "by": "runner-E018",
+    "note": "Paper audit, Sections 4–10. Zero projected configurations with exactly one active pair. Pending independent review.",
+    "sha256": "73aa35b04547c8a17c79414362c943139a4276aa68d01cac91f2325bf8cb3f88"
+   },
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:06:00Z",
+    "by": "runner-E018",
+    "note": "Independent paper review V042 passed the exclusion. Section 10 now makes the control dimension inequalities explicit. Count unchanged.",
+    "sha256": "556b2d9224eacce164daaeda591c0af4eb2be216b6c1f2ae0483acc2408eee21"
+   }
+  ]
+ },
+ "control_width": {
+  "versions": [
+   {
+    "value": 13,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:02:14Z",
+    "by": "runner-E018",
+    "note": "Section 10. Standard Fourier construction uses one paid constant and four rows per pair.",
+    "sha256": "73aa35b04547c8a17c79414362c943139a4276aa68d01cac91f2325bf8cb3f88"
+   },
+   {
+    "value": 13,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:06:00Z",
+    "by": "runner-E018",
+    "note": "Section 10 after V042.P1. Fourier construction still uses a constant plus four rows per pair.",
+    "sha256": "556b2d9224eacce164daaeda591c0af4eb2be216b6c1f2ae0483acc2408eee21"
+   }
+  ]
+ },
+ "control_projected": {
+  "versions": [
+   {
+    "value": 12,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:02:15Z",
+    "by": "runner-E018",
+    "note": "Section 10. Removing the sole nonzero-sum column leaves a list with no deficient pair.",
+    "sha256": "73aa35b04547c8a17c79414362c943139a4276aa68d01cac91f2325bf8cb3f88"
+   },
+   {
+    "value": 12,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:06:00Z",
+    "by": "runner-E018",
+    "note": "Section 10 after V042.P1. Removing the sole nonzero-sum column still leaves twelve rows.",
+    "sha256": "556b2d9224eacce164daaeda591c0af4eb2be216b6c1f2ae0483acc2408eee21"
+   }
+  ]
+ },
+ "control_deficient_pairs": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:02:15Z",
+    "by": "runner-E018",
+    "note": "Section 10. The union count dominates the sum of the projection dimensions.",
+    "sha256": "73aa35b04547c8a17c79414362c943139a4276aa68d01cac91f2325bf8cb3f88"
+   },
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:06:00Z",
+    "by": "runner-E018",
+    "note": "Section 10 after V042.P1. Joint projection is injective, so the sum of the projected dimensions is at least the dimension of each original subspace. Count unchanged.",
+    "sha256": "556b2d9224eacce164daaeda591c0af4eb2be216b6c1f2ae0483acc2408eee21"
+   }
+  ]
+ }
+}

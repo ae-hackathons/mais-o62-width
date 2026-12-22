@@ -1,0 +1,26 @@
+# E008 log
+
+Append-only. One line per event, written by `lab.py log`.
+
+- 2026-12-18 21:57Z · Note · Created: Can five shifted squares implement the three cyclic corrections? [by director-phase]
+- 2026-12-18 22:02Z · Registered · H1, H2, H3 registered with priors 0.97, 0.82, 0.76. Kill: Any counterexample falsifies the relevant bound. An unproved conic case or possible grid relation leaves the corresponding exclusion inconclusive. [by runner-E008]
+- 2026-12-18 22:02Z · Launch · step 0 started: Derive the prediction [by runner-E008]
+- 2026-12-18 22:02Z · Fact · E008:predicted = 6 · source PREREG.json [by runner-E008]
+- 2026-12-18 22:02Z · Fact · E008:predicted_fits = 0 · source PREREG.json [by runner-E008]
+- 2026-12-18 22:02Z · Step · step 0 pass: Predict 2d−1 through 2d, six at d=3 and zero twelve-unit fits for the fixed helpers. E002 needs only three squares for its two-cycle. [by runner-E008]
+- 2026-12-18 22:02Z · Launch · step 1 started: Do all polynomial cases and the seven-residue reduction survive an independent proof audit? [by runner-E008]
+- 2026-12-18 22:02Z · Note · Before registration a separate exploratory subsession also suggested a general proof by row exchanges. Audit H2 using the original conic proof, and keep any stronger extension separate. [by runner-E008]
+- 2026-12-18 22:03Z · Fact · E008:observed = 6 · source PROOF.md [by runner-E008]
+- 2026-12-18 22:03Z · Fact · E008:max_saving = 1 · source PROOF.md [by runner-E008]
+- 2026-12-18 22:03Z · Fact · E008:two_cycle = 3 · source PROOF.md [by runner-E008]
+- 2026-12-18 22:03Z · Fact · E008:fixed_fits = 0 · source PROOF.md [by runner-E008]
+- 2026-12-18 22:03Z · Fact · E008:fixed_width = 13 · source PROOF.md [by runner-E008]
+- 2026-12-18 22:03Z · Note · validity assumptions_stated pass: All slopes and readouts real. Cyclic weights nonzero. Constants free in the polynomial problem, paid in the network. Only the prescribed dictionary at seven. [by runner-E008]
+- 2026-12-18 22:03Z · Note · validity extra:controls pass: The three-square expansion at d=2 and six-square construction at d=3 both work. Width thirteen recovers all one-hot coordinates at seven. [by runner-E008]
+- 2026-12-18 22:03Z · Note · validity extra:grid pass: Double centering isolates every coefficient via cosine-sine products. Comparing remaining coefficients eliminates helper and linear terms. [by runner-E008]
+- 2026-12-18 22:03Z · Step · step 1 pass: The paper proof excludes five squares, checks the full list of rank cases and gives the grid argument. Independent result review follows. [by runner-E008]
+- 2026-12-18 22:04Z · Result · H1 holds (At most one square saved) · Real polynomials with a shared constant ▸ N02.C1 [by runner-E008]
+- 2026-12-18 22:04Z · Result · H2 holds (Three corrections need six squares) · Paper proof for nonzero real weights ▸ N02.C2 [by runner-E008]
+- 2026-12-18 22:04Z · Result · H3 holds (Thirteen required with these helpers) · Fixed projections and one paid constant ▸ N02.C3 [by runner-E008]
+- 2026-12-18 22:04Z · Result · Finding: Three cyclic corrections require six shifted squares. With the specified projections, six fixed helpers and a paid constant, the minimum at seven is thirteen neurons. [by runner-E008]
+- 2026-12-18 22:04Z · Done · GO: V017 checked the polynomial bounds and both directions of the fixed-dictionary result. Keep the unrestricted seven-residue question open. [by runner-E008]

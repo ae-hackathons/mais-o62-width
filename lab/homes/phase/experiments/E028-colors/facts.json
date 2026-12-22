@@ -1,0 +1,170 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PREREG.json",
+    "time": "2026-12-21T12:35:07Z",
+    "by": "runner-E028",
+    "unit": "maximum colors for acyclic classes",
+    "sha256": "afd6613a194ca1eec8fcc007cbf0c2391ab54370fbc10afcbc78853c52c305e6"
+   }
+  ]
+ },
+ "predicted_rank_divisor": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PREREG.json",
+    "time": "2026-12-21T12:35:07Z",
+    "by": "runner-E028",
+    "unit": "denominator in the guaranteed rank fraction",
+    "sha256": "afd6613a194ca1eec8fcc007cbf0c2391ab54370fbc10afcbc78853c52c305e6"
+   }
+  ]
+ },
+ "predicted_plane": {
+  "versions": [
+   {
+    "value": 89,
+    "source": "PREREG.json",
+    "time": "2026-12-21T12:35:07Z",
+    "by": "runner-E028",
+    "unit": "neurons at dimension two over seven",
+    "sha256": "afd6613a194ca1eec8fcc007cbf0c2391ab54370fbc10afcbc78853c52c305e6"
+   }
+  ]
+ },
+ "predicted_three": {
+  "versions": [
+   {
+    "value": 628,
+    "source": "PREREG.json",
+    "time": "2026-12-21T12:35:07Z",
+    "by": "runner-E028",
+    "unit": "neurons at dimension three over seven",
+    "sha256": "afd6613a194ca1eec8fcc007cbf0c2391ab54370fbc10afcbc78853c52c305e6"
+   }
+  ]
+ },
+ "predicted_cyclic": {
+  "versions": [
+   {
+    "value": 42,
+    "source": "PREREG.json",
+    "time": "2026-12-21T12:35:07Z",
+    "by": "runner-E028",
+    "unit": "lower bound at order 23",
+    "sha256": "afd6613a194ca1eec8fcc007cbf0c2391ab54370fbc10afcbc78853c52c305e6"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PROOF.md",
+    "time": "2026-12-21T12:37:24Z",
+    "by": "runner-E028",
+    "unit": "acyclic colors suffice",
+    "sha256": "5a9d05e4ac7924008f9e6c85c9ab5ceb321fc7ca98b814019883ebde1692a820"
+   }
+  ]
+ },
+ "rank_divisor": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PROOF.md",
+    "time": "2026-12-21T12:37:24Z",
+    "by": "runner-E028",
+    "unit": "denominator in the guaranteed rank fraction",
+    "sha256": "5a9d05e4ac7924008f9e6c85c9ab5ceb321fc7ca98b814019883ebde1692a820"
+   }
+  ]
+ },
+ "slope": {
+  "versions": [
+   {
+    "value": 11,
+    "source": "PROOF.md",
+    "time": "2026-12-21T12:37:24Z",
+    "by": "runner-E028",
+    "unit": "additional rows per order-seven line",
+    "sha256": "5a9d05e4ac7924008f9e6c85c9ab5ceb321fc7ca98b814019883ebde1692a820"
+   }
+  ]
+ },
+ "plane": {
+  "versions": [
+   {
+    "value": 89,
+    "source": "PROOF.md",
+    "time": "2026-12-21T12:37:24Z",
+    "by": "runner-E028",
+    "unit": "neurons in dimension two over seven",
+    "sha256": "5a9d05e4ac7924008f9e6c85c9ab5ceb321fc7ca98b814019883ebde1692a820"
+   }
+  ]
+ },
+ "dim_three": {
+  "versions": [
+   {
+    "value": 628,
+    "source": "PROOF.md",
+    "time": "2026-12-21T12:37:24Z",
+    "by": "runner-E028",
+    "unit": "neurons in dimension three over seven",
+    "sha256": "5a9d05e4ac7924008f9e6c85c9ab5ceb321fc7ca98b814019883ebde1692a820"
+   }
+  ]
+ },
+ "cyclic": {
+  "versions": [
+   {
+    "value": 42,
+    "source": "PROOF.md",
+    "time": "2026-12-21T12:37:24Z",
+    "by": "runner-E028",
+    "unit": "lower bound at order 23",
+    "sha256": "5a9d05e4ac7924008f9e6c85c9ab5ceb321fc7ca98b814019883ebde1692a820"
+   }
+  ]
+ },
+ "upper49": {
+  "versions": [
+   {
+    "value": 96,
+    "source": "PROOF.md",
+    "time": "2026-12-21T12:37:24Z",
+    "by": "runner-E028",
+    "unit": "cyclic upper bound at order 49",
+    "sha256": "5a9d05e4ac7924008f9e6c85c9ab5ceb321fc7ca98b814019883ebde1692a820"
+   }
+  ]
+ },
+ "old23": {
+  "versions": [
+   {
+    "value": 41,
+    "source": "PROOF.md",
+    "time": "2026-12-21T12:37:24Z",
+    "by": "runner-E028",
+    "unit": "E023 lower bound at order 23",
+    "sha256": "5a9d05e4ac7924008f9e6c85c9ab5ceb321fc7ca98b814019883ebde1692a820"
+   }
+  ]
+ },
+ "clique_rank": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PROOF.md",
+    "time": "2026-12-21T12:37:24Z",
+    "by": "runner-E028",
+    "unit": "rank of all-ones matrix of order four",
+    "sha256": "5a9d05e4ac7924008f9e6c85c9ab5ceb321fc7ca98b814019883ebde1692a820"
+   }
+  ]
+ }
+}

@@ -1,0 +1,392 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PREDICTIONS.md",
+    "time": "2026-12-18T22:35:19Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Prediction. Residual 2d−r−p−s₀ over all allowed graphs.",
+    "sha256": "c0de34a1bd864915fd5f1e5681d78d32f7ee12a373e8b9e8b15f08ba537f2511"
+   }
+  ]
+ },
+ "predicted_cycle_saving": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PREDICTIONS.md",
+    "time": "2026-12-18T22:35:19Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Prediction. Saving 2d−r on a single cycle of any length at least three.",
+    "sha256": "c0de34a1bd864915fd5f1e5681d78d32f7ee12a373e8b9e8b15f08ba537f2511"
+   }
+  ]
+ },
+ "predicted_isolated_vertex": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PREDICTIONS.md",
+    "time": "2026-12-18T22:35:19Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Prediction. Minimum for one isolated vertex.",
+    "sha256": "c0de34a1bd864915fd5f1e5681d78d32f7ee12a373e8b9e8b15f08ba537f2511"
+   }
+  ]
+ },
+ "predicted_loop": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PREDICTIONS.md",
+    "time": "2026-12-18T22:35:19Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Prediction. Minimum for one loop.",
+    "sha256": "c0de34a1bd864915fd5f1e5681d78d32f7ee12a373e8b9e8b15f08ba537f2511"
+   }
+  ]
+ },
+ "predicted_two_cycle": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PREDICTIONS.md",
+    "time": "2026-12-18T22:35:19Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Prediction. Minimum for an isolated two-cycle of arbitrary nonzero signed weights.",
+    "sha256": "c0de34a1bd864915fd5f1e5681d78d32f7ee12a373e8b9e8b15f08ba537f2511"
+   }
+  ]
+ },
+ "predicted_path_saving": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PREDICTIONS.md",
+    "time": "2026-12-18T22:35:19Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Prediction. Saving 2d−r on a path with d ≥ 2, including a single deleted edge in a cycle.",
+    "sha256": "c0de34a1bd864915fd5f1e5681d78d32f7ee12a373e8b9e8b15f08ba537f2511"
+   }
+  ]
+ },
+ "predicted_branch": {
+  "versions": [
+   {
+    "value": 4,
+    "source": "PREDICTIONS.md",
+    "time": "2026-12-18T22:35:19Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Prediction. Minimum for 1→3 and 2→3.",
+    "sha256": "c0de34a1bd864915fd5f1e5681d78d32f7ee12a373e8b9e8b15f08ba537f2511"
+   }
+  ]
+ },
+ "predicted_attached_loop": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PREDICTIONS.md",
+    "time": "2026-12-18T22:35:19Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Prediction. Minimum for 1→1 and 2→1.",
+    "sha256": "c0de34a1bd864915fd5f1e5681d78d32f7ee12a373e8b9e8b15f08ba537f2511"
+   }
+  ]
+ },
+ "predicted_attached_pair": {
+  "versions": [
+   {
+    "value": 5,
+    "source": "PREDICTIONS.md",
+    "time": "2026-12-18T22:35:19Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Prediction. Minimum for 1↔2 and 3→1.",
+    "sha256": "c0de34a1bd864915fd5f1e5681d78d32f7ee12a373e8b9e8b15f08ba537f2511"
+   }
+  ]
+ },
+ "predicted_mixed": {
+  "versions": [
+   {
+    "value": 8,
+    "source": "PREDICTIONS.md",
+    "time": "2026-12-18T22:35:19Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Prediction. Minimum for two disjoint pairs, a loop and an isolated vertex.",
+    "sha256": "c0de34a1bd864915fd5f1e5681d78d32f7ee12a373e8b9e8b15f08ba537f2511"
+   }
+  ]
+ },
+ "predicted_triangle": {
+  "versions": [
+   {
+    "value": 6,
+    "source": "PREDICTIONS.md",
+    "time": "2026-12-18T22:35:19Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Prediction. Minimum for one directed triangle.",
+    "sha256": "c0de34a1bd864915fd5f1e5681d78d32f7ee12a373e8b9e8b15f08ba537f2511"
+   }
+  ]
+ },
+ "predicted_two_triangles": {
+  "versions": [
+   {
+    "value": 12,
+    "source": "PREDICTIONS.md",
+    "time": "2026-12-18T22:35:19Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Prediction. Minimum for two disjoint directed triangles with arbitrary mixed slopes.",
+    "sha256": "c0de34a1bd864915fd5f1e5681d78d32f7ee12a373e8b9e8b15f08ba537f2511"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:37:49Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Residual 2d−r−p−s₀ over all allowed graphs.",
+    "sha256": "3031f27335332b7d94188fcd1bc1fc2f68023357c7aeb2c58bf379c037af8a73"
+   }
+  ]
+ },
+ "cycle_saving": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:37:49Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Saving 2d−r on a single cycle of any length at least three.",
+    "sha256": "3031f27335332b7d94188fcd1bc1fc2f68023357c7aeb2c58bf379c037af8a73"
+   }
+  ]
+ },
+ "isolated_vertex": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:37:49Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Minimum for one isolated vertex.",
+    "sha256": "3031f27335332b7d94188fcd1bc1fc2f68023357c7aeb2c58bf379c037af8a73"
+   }
+  ]
+ },
+ "loop": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:37:49Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Minimum for one loop.",
+    "sha256": "3031f27335332b7d94188fcd1bc1fc2f68023357c7aeb2c58bf379c037af8a73"
+   }
+  ]
+ },
+ "two_cycle": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:37:49Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Minimum for an isolated two-cycle of arbitrary nonzero signed weights.",
+    "sha256": "3031f27335332b7d94188fcd1bc1fc2f68023357c7aeb2c58bf379c037af8a73"
+   }
+  ]
+ },
+ "path_saving": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:37:49Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Saving 2d−r on a path with d ≥ 2, including a single deleted edge in a cycle.",
+    "sha256": "3031f27335332b7d94188fcd1bc1fc2f68023357c7aeb2c58bf379c037af8a73"
+   }
+  ]
+ },
+ "branch": {
+  "versions": [
+   {
+    "value": 4,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:37:49Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Minimum for 1→3 and 2→3.",
+    "sha256": "3031f27335332b7d94188fcd1bc1fc2f68023357c7aeb2c58bf379c037af8a73"
+   }
+  ]
+ },
+ "attached_loop": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:37:49Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Minimum for 1→1 and 2→1.",
+    "sha256": "3031f27335332b7d94188fcd1bc1fc2f68023357c7aeb2c58bf379c037af8a73"
+   }
+  ]
+ },
+ "attached_pair": {
+  "versions": [
+   {
+    "value": 5,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:37:49Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Minimum for 1↔2 and 3→1.",
+    "sha256": "3031f27335332b7d94188fcd1bc1fc2f68023357c7aeb2c58bf379c037af8a73"
+   }
+  ]
+ },
+ "mixed": {
+  "versions": [
+   {
+    "value": 8,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:37:49Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Minimum for two disjoint pairs, a loop and an isolated vertex.",
+    "sha256": "3031f27335332b7d94188fcd1bc1fc2f68023357c7aeb2c58bf379c037af8a73"
+   }
+  ]
+ },
+ "triangle": {
+  "versions": [
+   {
+    "value": 6,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:37:49Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Minimum for one directed triangle.",
+    "sha256": "3031f27335332b7d94188fcd1bc1fc2f68023357c7aeb2c58bf379c037af8a73"
+   }
+  ]
+ },
+ "two_triangles": {
+  "versions": [
+   {
+    "value": 12,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:37:49Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Minimum for two disjoint directed triangles with arbitrary mixed slopes.",
+    "sha256": "3031f27335332b7d94188fcd1bc1fc2f68023357c7aeb2c58bf379c037af8a73"
+   }
+  ]
+ },
+ "triangle_offdiag_rank": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:38:01Z",
+    "by": "runner-E014",
+    "unit": "rank",
+    "note": "Rank of M on one directed triangle.",
+    "sha256": "3031f27335332b7d94188fcd1bc1fc2f68023357c7aeb2c58bf379c037af8a73"
+   }
+  ]
+ },
+ "triangle_min_jacobian": {
+  "versions": [
+   {
+    "value": 2,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:38:01Z",
+    "by": "runner-E014",
+    "unit": "rank",
+    "note": "Least rank of diag(y)+M on a triangle.",
+    "sha256": "3031f27335332b7d94188fcd1bc1fc2f68023357c7aeb2c58bf379c037af8a73"
+   }
+  ]
+ },
+ "triangle_jacobian_bound": {
+  "versions": [
+   {
+    "value": 5,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:38:01Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Lower bound from uniform Jacobian rank on one triangle.",
+    "sha256": "3031f27335332b7d94188fcd1bc1fc2f68023357c7aeb2c58bf379c037af8a73"
+   }
+  ]
+ },
+ "two_triangles_offdiag_rank": {
+  "versions": [
+   {
+    "value": 6,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:38:01Z",
+    "by": "runner-E014",
+    "unit": "rank",
+    "note": "Rank of M on two disjoint directed triangles.",
+    "sha256": "3031f27335332b7d94188fcd1bc1fc2f68023357c7aeb2c58bf379c037af8a73"
+   }
+  ]
+ },
+ "two_triangles_min_jacobian": {
+  "versions": [
+   {
+    "value": 4,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:38:01Z",
+    "by": "runner-E014",
+    "unit": "rank",
+    "note": "Least rank of diag(y)+M on two disjoint triangles.",
+    "sha256": "3031f27335332b7d94188fcd1bc1fc2f68023357c7aeb2c58bf379c037af8a73"
+   }
+  ]
+ },
+ "two_triangles_jacobian_bound": {
+  "versions": [
+   {
+    "value": 10,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:38:01Z",
+    "by": "runner-E014",
+    "unit": "squares",
+    "note": "Lower bound from uniform Jacobian rank on two disjoint triangles.",
+    "sha256": "3031f27335332b7d94188fcd1bc1fc2f68023357c7aeb2c58bf379c037af8a73"
+   }
+  ]
+ }
+}

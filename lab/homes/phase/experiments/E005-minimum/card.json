@@ -1,0 +1,139 @@
+{
+ "schema": 2,
+ "id": "E005",
+ "home": "phase",
+ "slug": "minimum",
+ "title": "Can Lean exclude arbitrary seven-unit fits modulo five?",
+ "template": "theory",
+ "narrative": "N01",
+ "secondary": [],
+ "serves": [
+  "N01.C2"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "Formalize the seven-unit impossibility at five. For two planes, can a common kernel of three input forms replace the general basis argument?",
+ "hunch_id": "I002",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "Lean verifies the exact minimum of eight at modulus five. Independent review checked the theorem types, controls, padding and fresh source replay.",
+ "next": "Carry the certificate into N01. Keep E004 and the extension to other moduli separate.",
+ "question": "Can Lean rule out every real width-seven network computing exact addition modulo five?",
+ "why": "The existing obstruction checks only the last step. Unchecked reductions could hide an assumption about the input tables.",
+ "design": "Start from unrestricted tables and eliminate one output column. Prove that the remaining products split between the two frequency planes and force an impossible second harmonic. Replay the original positive witness and its constant-unit ablation with the new lower bound.",
+ "kill": "An exact seven-unit fit refutes the claim. Any unproved reduction, additional assumption or unexpected axiom leaves the verification incomplete.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E005",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "One-hot addition at modulus five with seven weighted squares of sums, using the E002 signature.",
+  "assumptions": "Arbitrary real lookup tables and output vectors, no free bias, equality at every input and output coordinate.",
+  "prediction": "Zero exact width-seven fits. Lean must verify this without nonstandard axioms.",
+  "data_for_check": "Lean theorem types, axiom reports, positive width-eight witness and ablation at coordinate zero."
+ },
+ "answers": {
+  "track": "Proof verification for mechanistic interpretability",
+  "novel": "A formal audit of E003. No new priority claim.",
+  "demo": "Compare the unrestricted lower bound with the explicit eight-neuron circuit, then remove its constant."
+ },
+ "plain": {
+  "one_line": "Check the full seven-unit impossibility in Lean against the same architecture as the eight-unit witness.",
+  "findings": [
+   "Seven neurons cannot work, regardless of the real lookup tables or readout. Lean combines this result with an explicit construction to certify that the exact minimum width at five is eight."
+  ],
+  "running": [],
+  "limits": [
+   "The general odd-modulus bound and the single-frequency restriction still rely on paper arguments."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "There are zero exact width-seven fits under the E002 architecture, certified end to end by Lean with only standard axioms.",
+   "claim": "N01.C2",
+   "prior": 0.83,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Zero width-seven fits",
+   "qualifier": "Lean proof, modulus five",
+   "evidence": [
+    "observed",
+    "minimum"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T21:38:23Z",
+   "registered_at": "2026-12-18T21:32:32Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "An exact impossibility statement matching E002 at width seven.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Negate E002.width_eight with both hidden index types replaced by Fin 7. Three common zeros force a singular multiplier. Two planes should then give two triples.",
+   "at": "2026-12-18T21:32:32Z",
+   "started": "2026-12-18T21:32:32Z"
+  },
+  {
+   "step": 1,
+   "question": "Does Lean check the entire lower bound and both controls?",
+   "cost": "varies",
+   "go": "Zero fits proved from the given architecture with standard axioms only and successful controls.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "The unrestricted seven-unit negation and both controls passed a clean source replay. The combined theorem also covers all smaller and larger widths.",
+   "at": "2026-12-18T21:37:02Z",
+   "started": "2026-12-18T21:32:32Z"
+  }
+ ],
+ "validity": {
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "Lower.no_seven quantifies over both arbitrary real tables and the real readout at every pair and coordinate. Lower.minimum states the complete threshold with no premises.",
+   "at": "2026-12-18T21:37:02Z"
+  },
+  "extra:controls": {
+   "result": "pass",
+   "note": "The source replay verifies WidthFive.width_eight and WidthFive.remove_constant, with the known error of one fifth at coordinate zero for every pair.",
+   "at": "2026-12-18T21:37:02Z"
+  },
+  "extra:axioms": {
+   "result": "pass",
+   "note": "Fresh compilation with Lean 4.24.0, no warnings. All checked theorems depend only on propext, Classical.choice and Quot.sound.",
+   "at": "2026-12-18T21:37:02Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T21:31:42Z",
+ "registered": "2026-12-18T21:32:32Z",
+ "done_at": "2026-12-18T21:38:24Z",
+ "sessions": [],
+ "reached": "done"
+}

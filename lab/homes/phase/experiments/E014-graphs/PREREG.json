@@ -1,0 +1,45 @@
+{
+ "registered_at": "2026-12-18T22:34:52Z",
+ "by": "runner-E014",
+ "question": "Can any mixing of slopes save more squares than counting sources and isolated cycles of length one or two predicts?",
+ "kill": "An exact counterexample to either minimum refutes that prediction. An unresolved proof gap or failed validity check leaves the audit inconclusive.",
+ "design": "Audit the earlier sketch in .proof-cache/perm.md on paper. Check how minimal subspaces constrain readout supports, force activity onto isolated cycles and exclude long cycles. Expand matching constructions and cross-check boundary cases by a separate Jacobian rank argument.",
+ "design_fields": {
+  "model": "For d ≥ 1 minimize the number r of shared real affine squares spanning every u_i² plus its optional single weighted linear correction, with the constant 1 freely available. Draw i→j when output i uses linear u_j.",
+  "assumptions": "Identity on all real inputs. Each present edge has any nonzero real weight. Outdegree ≤ 1, unlimited indegree, loops allowed. Slopes, offsets, readout coefficients and output constants are arbitrary. Additional diagonal terms are handled by translation.",
+  "prediction": "For all graphs the residual 2d−r−p−s₀ is zero. Here p counts indegree-zero vertices, including isolated vertices, and s₀ counts isolated one- and two-cycles once each. For a single cycle with d ≥ 3, the saving 2d−r is zero.",
+  "data_for_check": "Check the pre-existing sketch by exact paper derivation, including mixed slopes, padded rows, tight sets, cycle obstruction and signed constructions. Recheck controls using Jacobian minors and E010. Require matching universal bounds and every stated control, with zero tolerance."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "What does the proposed graph count predict for long cycles, paths, branches and isolated or attached short cycles?",
+   "go": "Specify both residuals and the boundary predictions, and identify which implications would rule out further savings."
+  },
+  {
+   "step": 1,
+   "question": "Do the support argument, constructions and independent checks establish both exact counts for arbitrary real parameters?",
+   "go": "Prove both universal equalities, with matching constructions, exact control counts and invariance under diagonal shifts."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "For every single cycle of length d ≥ 3 with nonzero real weights, the minimum number of real affine squares spanning the corrected squares modulo constants is exactly 2d.",
+   "claim": "N02.C4",
+   "prior": 0.98,
+   "sense": "supports",
+   "registered_at": "2026-12-18T22:34:52Z"
+  },
+  {
+   "id": "H2",
+   "statement": "With at most one nonzero real correction edge per output, the exact affine-square saving from 2d modulo constants equals the number of indegree-zero vertices plus the number of isolated cycles of length one or two.",
+   "claim": "N02.C5",
+   "prior": 0.93,
+   "sense": "supports",
+   "registered_at": "2026-12-18T22:34:52Z"
+  }
+ ],
+ "amendments": []
+}

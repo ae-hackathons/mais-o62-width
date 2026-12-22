@@ -1,0 +1,2 @@
+{"id": "V043", "target": "E020", "kind": "design", "time": "2026-12-18T23:02:39Z", "by": "runner-E020"}
+{"close": {"verdict": "pass", "by": "critic-E020", "why": "H1 matches C7 for every allowed projection and minimizing pair. The plan tests complementary coefficients, both marginal identities and zero patterns. Controls at widths thirteen and eight probe distinct failures. Retrospective paper audit only, conditional on a fit."}, "time": "2026-12-18T23:03:08Z"}

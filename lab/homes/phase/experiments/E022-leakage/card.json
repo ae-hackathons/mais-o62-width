@@ -1,0 +1,164 @@
+{
+ "schema": 2,
+ "id": "E022",
+ "home": "phase",
+ "slug": "leakage",
+ "title": "How many local frequency errors can share a correction?",
+ "template": "theory",
+ "narrative": "N03",
+ "secondary": [],
+ "serves": [
+  "N03.C8"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "Each seven-row group on two nonfixed pairs that is not closed under doubling must leave a marginal error at a doubled frequency. Each such group touches only six frequency pairs.",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "V049 passed the localization, projected rank and ten boundary checks. The new inequality includes E021’s extra case.",
+ "next": "Select a triangular minor on marked frequencies to exploit how rarely an offset can occupy another marker.",
+ "question": "Can one sparse marginal error direction repair every saving two-pair group, or must the correction rank grow with the number of groups?",
+ "why": "E021 counted the error from isolated triples and excluded a special equality case. Larger networks may have many two-pair groups, so their errors could change the leading coefficient.",
+ "design": "Audit the earlier support argument for a saving two-pair group without assuming the compressed readout cancels its marginals. Mark one doubled error per eligible group, project away all singleton frequencies and their doubles, and bound the remaining rank by support counting. Test short cycles and composite moduli.",
+ "kill": "A component contradicting the local lemma kills that mechanism. A verified fit below the new inequality refutes it. An unresolved support or rounding step gives an inconclusive check.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E022",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "E021 independent interaction expansion at odd p=2m+1≥3. Put f=1 for multiples of three, g=1 for multiples of five, each zero otherwise. Use arbitrary real input and output tables.",
+  "assumptions": "Exact one-hot outputs, no free bias. Saving groups use 4h−1 independent products on h pairs. Exclude fixed pairs and complete swaps from the local two-pair test only.",
+  "prediction": "An eligible saving pair group must leak on at least one doubled pair. A row covers at most five marked frequencies. Unrestricted width is at least 1+4m−floor((2m+3f+g)/5).",
+  "data_for_check": "Full paper audit with independent review. Include the cases 3,5,7,9,11,13,15,17,25 and 31, rounding and domination of the earlier C8 inequality."
+ },
+ "answers": {
+  "track": "Exact neural representations at odd moduli, MAIS-O62.",
+  "novel": "Tests whether a sparsity count improves the leading coefficient of E021. No priority claim.",
+  "demo": "Give each two-pair group one marker at a doubled frequency where it errs. Show how many markers one row can touch."
+ },
+ "plain": {
+  "one_line": "Test a stronger lower bound by counting where single-input errors can occur.",
+  "findings": [
+   "One correction cannot cover arbitrarily many distinct frequency errors. The unrestricted lower bound grows at a leading rate of nine neurons per five residues. At fifteen only twenty-six and twenty-seven remain."
+  ],
+  "running": [],
+  "limits": [
+   "Paper proof only. Markers belong to the recombined readout. The new lower endpoints may be unattainable."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Every saving two-pair component without fixed pairs or a complete swap has a nonzero marginal at one of its doubled pairs. Each output row there touches at most five marked pairs.",
+   "claim": "",
+   "prior": 0.91,
+   "sense": "supports",
+   "status": "holds",
+   "result": "One marker per group, five per row maximum",
+   "qualifier": "Eligible groups in the recombined readout",
+   "evidence": [
+    "observed",
+    "minimum_marks"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T23:16:57Z",
+   "registered_at": "2026-12-18T23:14:02Z",
+   "post_hoc": false
+  },
+  {
+   "id": "H2",
+   "statement": "At every odd p=2m+1 from three, unrestricted width is at least 1+4m−floor((2m+3f+g)/5) where f and g indicate divisibility by three and five.",
+   "claim": "N03.C8",
+   "prior": 0.88,
+   "sense": "supports",
+   "status": "holds",
+   "result": "At least nine per five residues asymptotically",
+   "qualifier": "Odd cyclic orders, paper proof",
+   "evidence": [
+    "rate",
+    "lower_3",
+    "lower_5",
+    "lower_7",
+    "lower_9",
+    "lower_11",
+    "lower_13",
+    "lower_15",
+    "lower_17",
+    "lower_25",
+    "lower_31"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T23:16:57Z",
+   "registered_at": "2026-12-18T23:14:02Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "Record the local test, covering threshold, width formula and boundary moduli before auditing.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Test at least one doubled error per eligible group, at most five markers per row, and the global floor inequality with ten comparisons.",
+   "at": "2026-12-18T23:14:02Z",
+   "started": "2026-12-18T23:14:02Z"
+  },
+  {
+   "step": 1,
+   "question": "Does the local argument require only the doubled marginal equations, and do marker counting and cycle costs imply the formula?",
+   "cost": "varies",
+   "go": "Check both predictions separately by explicit proof, matched controls and independent review.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "A projection away from singleton errors leaves at least one marker per eligible component less possible losses at path starts. The bound follows by joint rank.",
+   "at": "2026-12-18T23:15:15Z",
+   "started": "2026-12-18T23:14:02Z"
+  }
+ ],
+ "validity": {
+  "extra:boundaries": {
+   "result": "pass",
+   "note": "The new bound implies both E021 estimates, matches the minima at three and five and respects all ten construction costs.",
+   "at": "2026-12-18T23:15:15Z"
+  },
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "Only the recombined readout carries markers. The two-pair proof uses only the doubled marginals and permits signed collisions.",
+   "at": "2026-12-18T23:15:15Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T23:11:56Z",
+ "registered": "2026-12-18T23:14:02Z",
+ "done_at": "2026-12-18T23:16:57Z",
+ "sessions": [],
+ "reached": "done"
+}

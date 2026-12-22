@@ -1,0 +1,37 @@
+{
+ "registered_at": "2026-12-18T22:16:59Z",
+ "by": "runner-E011",
+ "question": "Can fewer than three neurons simultaneously mix both tables in an exact width-eight adder modulo five?",
+ "kill": "An exact fit with zero, one or two common mixed rows refutes the proposed minimum. Any omitted rank or support case leaves the audit incomplete.",
+ "design": "Audit the pre-existing rank sketch on paper. Split rows by which frequency products they carry, count the dimensions on each set and compare to the construction.",
+ "design_fields": {
+  "model": "Exact width-eight real squared sums and arbitrary linear readout at five. No free bias. Count active neurons with both nonconstant frequency pairs in each input table.",
+  "assumptions": "Allow offsets, repeated and zero coefficients, mismatched pure rows and one-sided tables. E005 minimality can exclude inactive terms.",
+  "prediction": "Every width-eight fit has at least three common mixed neurons. Three is attained.",
+  "data_for_check": "Exact dimension bounds, including exclusive blocks of ranks one and two and rows without a match. E002 and E007 controls at eight and nine."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "State the exact count and identify the independent target columns and kernel dimensions."
+  },
+  {
+   "step": 1,
+   "question": "Can seven independent columns fit on the four row classes with fewer than three common rows?",
+   "go": "Exclude each smaller count without genericity assumptions and verify both examples."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "The minimum number of active neurons with both tables mixed in an exact real width-eight fit at five is three.",
+   "claim": "N01.C5",
+   "prior": 0.84,
+   "sense": "supports",
+   "registered_at": "2026-12-18T22:16:59Z"
+  }
+ ],
+ "amendments": []
+}

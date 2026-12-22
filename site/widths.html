@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How wide is exact addition? · Modular addition</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#f8f7f1,#141c1d);--ink:light-dark(#162828,#edf5ef);--soft:light-dark(#536561,#acbbb5);--line:light-dark(#cdd4cb,#3d504f);--one:light-dark(#09685f,#57d7bd);--two:light-dark(#994522,#f7a77b);--mono:ui-monospace,menlo,monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.46 system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:clamp(18px,4vw,44px)}
+header,footer,.row,.controls,.picker,.presets{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+header,footer,.label{font:12px/1.5 var(--mono);color:var(--soft)}
+header,.label{text-transform:uppercase;letter-spacing:.1em}
+header{border-bottom:1px solid var(--line);padding-bottom:12px}
+h1{font:normal clamp(34px,5vw,60px)/1.03 Georgia,serif;letter-spacing:-.045em;margin:26px 0 12px}
+p{margin:0 0 20px;max-width:77ch;color:var(--soft)}
+a{color:var(--one);text-underline-offset:3px}
+button,select{font:inherit;background:var(--paper);color:inherit;border:1px solid var(--line);border-radius:6px;min-height:38px;padding:5px 12px;cursor:pointer}
+button:hover,select:hover{border-color:currentColor}
+button:disabled{cursor:default;opacity:.42}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--one);outline-offset:3px}
+.controls{gap:14px;margin-bottom:24px}
+.picker label{margin-right:4px}
+.picker i{font:italic 22px Georgia,serif}
+.picker button,.presets button{min-width:40px}
+.picker select{min-width:80px}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,52px)}
+section{min-width:0;border-top:2px solid var(--ink);padding-top:14px}
+h2{font-size:17px;font-weight:560;margin:0}
+small,.note{font-size:14px;color:var(--soft)}
+small{display:block}
+.one{color:var(--one)}.two{color:var(--two)}
+#range{margin:22px 0;font:normal clamp(28px,3.7vw,40px)/1.2 Georgia,serif;letter-spacing:-.025em}
+#range sub{font-size:.5em;letter-spacing:0}
+dl{margin:0}
+dl>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:15px;padding:11px 0;border-top:1px solid var(--line)}
+dt{font-weight:560}
+dt small{margin-top:3px;font-weight:400}
+dd{margin:0;font:28px var(--mono)}
+#meaning{margin:6px 0 0;border-left:2px solid var(--one);padding:4px 0 4px 14px;font-size:15px;color:var(--ink)}
+#orbits p{margin:12px 0 0}
+svg{display:block;margin:auto;width:100%;max-width:320px;font:14px var(--mono);text-anchor:middle}
+svg [data-pair]{cursor:pointer}
+svg [data-pair]:hover circle{stroke:var(--two);stroke-width:3}
+.stepper{gap:6px}
+.stepper select{padding:5px 6px}
+#congruence{font:15px var(--mono);color:var(--two)}
+#cycles{margin:14px 0 0;padding:0;list-style:none;font:13px/1.7 var(--mono)}
+#cycles li{display:grid;grid-template-columns:1fr auto;gap:8px;border-top:1px solid var(--line);padding:6px 0;color:var(--soft)}
+#cycles li.active{color:var(--one)}
+#cycles span span{display:inline-block}
+details{margin-top:24px;border-top:2px solid var(--ink);padding-top:12px}
+summary{font-weight:560;cursor:pointer}
+details p{margin:12px 0 0}
+.formulas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+code{font:14px/1.7 var(--mono);display:block}
+#scope{margin:16px 0 0;max-width:95ch}
+footer{border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+@media(max-width:740px){
+  .grid,.formulas{grid-template-columns:1fr}
+  header{font-size:10px}
+  .controls,.picker,.presets{width:100%}
+  .controls{gap:10px;margin-bottom:20px}
+  .picker label{margin-right:auto}
+  .presets{gap:5px}
+  button,select{min-height:44px}
+  .presets button{min-width:0;flex:1;padding:5px 3px}
+  #range{font-size:clamp(27px,7.7vw,36px);margin:18px 0}
+  .stepper button{padding:5px 8px}
+  #congruence{font-size:13px}
+}
+@media(max-width:375px){
+  .picker{gap:4px}
+  .picker select{min-width:68px;padding:5px 6px}
+  #congruence{font-size:12px}
+  .stepper button,.stepper select{padding:5px 4px}
+}
+</style>
+<main>
+<header><span>Complex phases &nbsp; / &nbsp; Research lab</span><a href="demo.html">← Compare circuits at five</a></header>
+<h1>How wide is exact addition?</h1>
+<p>Width counts neurons. Each squares the sum of two real table entries, one per input. For every input pair, a linear readout with no free bias must put a 1 at the sum modulo <i>p</i> and zeros everywhere else. <a href="vectors.html">Compare two ways to add 25 symbols →</a></p>
+<div class="controls">
+  <div class="picker">
+    <label for="modulus">Odd modulus <i>p</i></label>
+    <button id="prev" aria-label="Previous odd modulus">−</button>
+    <select id="modulus"></select>
+    <button id="next" aria-label="Next odd modulus">+</button>
+  </div>
+  <div class="presets" id="presets" role="group" aria-label="Example moduli"></div>
+</div>
+<div class="grid">
+  <section aria-labelledby="widthTitle">
+    <div class="row"><h2 id="widthTitle">Unrestricted width</h2><span class="label" id="status"></span></div>
+    <div id="range" aria-live="polite" aria-atomic="true"></div>
+    <dl>
+      <div><dt>Lower bound<small id="reason"></small></dt><dd id="lower" class="two"></dd></div>
+      <div><dt>Constructed width<small id="construction"></small></dt><dd id="upper" class="one"></dd></div>
+      <div><dt>Minimum with one pure side<small>On one input side, each active table uses at most one frequency pair plus a constant. The other side is unrestricted.</small></dt><dd id="pure"></dd></div>
+    </dl>
+    <p id="meaning"></p>
+  </section>
+  <section id="orbits" aria-labelledby="orbitTitle">
+    <div class="row"><h2 id="orbitTitle">Doubling orbits</h2><small id="count"></small></div>
+    <p class="note">Squaring a sinusoid introduces twice its frequency. Each point groups <i>k</i> and −<i>k</i> as one pair. Pick a point and follow the orange arrow.</p>
+    <svg id="diagram" viewBox="0 0 320 260" role="img" aria-label="Doubling on frequency pairs"></svg>
+    <div class="row stepper">
+      <select id="pair" aria-label="Starting frequency pair"></select>
+      <output id="congruence" aria-live="polite"></output>
+      <button id="step">Step →</button>
+    </div>
+    <ul id="cycles" aria-label="Orbits and neurons saved by the construction"></ul>
+    <small>Each fixed pair, two-cycle and orbit of characters of order seven saves one neuron. Only a fixed pair saves one with a pure side. Other three-cycles can have order nine.</small>
+  </section>
+</div>
+<details>
+  <summary>How the three width formulas work</summary>
+  <p>For odd <i>p</i> ≥ 3 there are <i>m</i> = (<i>p</i> − 1)/2 nonzero frequency pairs. Let <i>f</i> be 1 if 3 divides <i>p</i> and 0 otherwise. Likewise, <i>g</i> is 1 if 5 divides <i>p</i> and 0 otherwise. These count fixed pairs and two-cycles respectively.</p>
+  <p>Removing fixed pairs and both pairs of each two-cycle leaves <i>d</i> = <i>m</i> − <i>f</i> − 2<i>g</i> pairs in longer orbits. The signed construction uses <i>U</i> = 1 + 4<i>m</i> − <i>f</i> − <i>g</i> neurons. Set <i>h</i> to 1 if seven divides the modulus and 0 otherwise.</p>
+  <p id="parameters" class="one"></p>
+  <div class="formulas">
+    <div>Lower bound<code>U − ⌊d/3⌋</code><small id="lowerCalc"></small></div>
+    <div>Constructed width<code>U − h</code><small id="upperCalc"></small></div>
+    <div>One pure side<code>2p − 1 − f</code><small id="pureCalc"></small></div>
+  </div>
+  <p>The proof starts by <a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/homes/phase/experiments/E021-growth/PROOF.md">grouping independent products</a> by the output frequencies that use them. Sharing products can save neurons, but each circuit must cancel unwanted terms that depend on just one input. A triangular submatrix gives a lower bound on the number of independent corrections.</p>
+  <p>The <a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/homes/phase/experiments/E028-colors/PROOF.md">coloring argument</a> splits the marked errors into three groups. Each group gives a triangular submatrix, so at least a third of the marked errors are independent. The <a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/homes/phase/experiments/E023-minor/PROOF.md">earlier lower bound</a> <span id="comparison"></span></p>
+  <p>When seven divides the modulus, <a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/homes/phase/experiments/E027-certificate/PROOF.md">Owen’s twelve-unit adder</a> supplies the three order-seven pairs with eleven neurons and a shared constant square. The <a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/homes/phase/experiments/E015-signed/PROOF.md">signed construction</a> needs twelve plus the constant for those pairs.</p>
+</details>
+<p class="note" id="scope">Paper proofs establish the general formulas for odd moduli, including composites. Lean verifies the two minima and the sharp mixing count specifically at five.</p>
+<footer>
+  <span>MAIS-O62 &nbsp; · &nbsp; Proofs</span>
+  <a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/homes/phase/experiments/E028-colors/PROOF.md">General bounds</a>
+  <a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/homes/phase/experiments/E027-certificate/PROOF.md">Certificate at seven</a>
+  <a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/homes/phase/experiments/E006-cycles/PROOF.md">Pure side</a>
+  <a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/homes/phase/narratives/N03-seven/NARRATIVE.md">Why twelve works</a>
+  <a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/proofs/Scope.lean">Lean at five</a>
+</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const plural = (n,word) => n+' '+word+(n===1?'':'s');
+
+// E028 and E006 apply to every odd modulus p >= 3.
+function widths(p){
+  const m=(p-1)/2, f=Number(p%3===0), g=Number(p%5===0), h=Number(p%7===0);
+  const d=m-f-2*g;
+  const signed=1+4*m-f-g, pure=2*p-1-f;
+  const lower=signed-Math.floor(d/3), upper=signed-h;
+  return {p,m,f,g,h,d,signed,lower,upper,pure};
+}
+
+function earlierLower({d,signed}){
+  return signed-Math.max(0,Math.floor((3*d-1)/8));
+}
+
+// Choose a positive representative for each pair while retaining the sign of 2k.
+function doublePair(k,p){
+  const residue=2*k%p;
+  const signed=residue>p/2?residue-p:residue;
+  return {next:Math.abs(signed),signed};
+}
+
+function doublingOrbits(p){
+  const orbits=[], seen=new Set();
+  for(let start=1;start<p/2;start++){
+    if(seen.has(start)) continue;
+    let k=start;
+    const orbit=[];
+    do {
+      orbit.push(k);
+      seen.add(k);
+      k=doublePair(k,p).next;
+    } while(k!==start);
+    orbits.push(orbit);
+  }
+  return orbits;
+}
+
+function interpretation({p,lower,upper,pure}){
+  if(p===3) return 'There is only one frequency pair, so every real input table is pure. Four neurons suffice and fewer are impossible.';
+  if(p===5) return 'At width eight, at least three neurons must each mix frequencies on both inputs. The eight-neuron circuit achieves exactly three.';
+  if(p===7) return 'Owen’s circuit fits all 343 output coordinates with twelve neurons. The lower bound proves this is optimal. Requiring even one pure side costs a thirteenth neuron.';
+  if(upper<pure) return 'The construction saves '+plural(pure-upper,'neuron')+' over the pure minimum. Every optimal network must mix frequencies on each side, possibly in different neurons. These bounds leave the exact minimum unresolved.';
+  return 'A pure circuit achieves '+upper+'. These bounds leave open whether mixed tables can reduce that width.';
+}
+
+function showWidths(data){
+  const {p,m,f,g,h,d,signed,lower,upper,pure}=data;
+  const earlier=earlierLower(data);
+  $('status').textContent=lower===upper?(p===5?'Exact · Lean':'Exact · paper'):'Open · paper';
+  const name='<i>H</i><sub>min</sub>('+p+')';
+  $('range').innerHTML=lower===upper?name+' = <span class="one">'+upper+'</span>':
+    '<span class="two">'+lower+'</span> ≤ '+name+' ≤ <span class="one">'+upper+'</span>';
+  $('lower').textContent=lower;
+  $('upper').textContent=upper;
+  $('pure').textContent=pure;
+  $('reason').textContent=d===0?
+    'Each pair is fixed or belongs to a two-cycle. The lower bound matches the signed construction.':
+    d+' pairs lie in orbits of length three or more. A circuit can save at most '+plural(signed-lower,'neuron')+' over the signed construction.';
+  const orders=[f&&3,g&&5,h&&7].filter(Boolean);
+  $('construction').textContent='One constant plus four neurons per pair.'+
+    (orders.length?' Save one for each subgroup of order '+orders.join(', ')+'.':'');
+  $('meaning').textContent=interpretation(data);
+  $('parameters').textContent='p = '+p+'  ·  m = '+m+'  ·  f = '+f+'  ·  g = '+g+'  ·  h = '+h+'  ·  d = '+d+'  ·  U = '+signed;
+  $('lowerCalc').textContent=signed+' − ⌊'+d+'/3⌋ = '+lower;
+  $('upperCalc').textContent=signed+' − '+h+' = '+upper;
+  $('pureCalc').textContent=2*p+' − 1 − '+f+' = '+pure;
+  $('comparison').textContent=earlier===lower?'gives the same value of '+lower+' at this modulus.':
+    'gave '+earlier+' at this modulus. Coloring raises it to '+lower+'.';
+}
+
+function drawDiagram(p,orbits,k){
+  const m=(p-1)/2, r=97, turn=2*Math.PI, active=orbits.find(o=>o.includes(k));
+  const target=doublePair(k,p).next;
+  const size=m<=13?18:m<=19?14:Math.min(7,190/m);
+  const point=(i,radius=r,angle=0)=>{
+    const a=turn*(i-1)/m-Math.PI/2+angle;
+    return [160+radius*Math.cos(a),130+radius*Math.sin(a)];
+  };
+  function edge(i,next,d){
+    if(d===1){
+      if(m===1) return 'M'+point(i,r,.21)+' A97,97 0 1 1 '+point(i,r,-.25);
+      const angle=Math.min(.36,turn/m*.4);
+      return 'M'+point(i,r-size)+' C'+point(i,42,angle*2)+' '+point(i,42,-angle*2)+' '+point(i,r-size-4,-.04);
+    }
+    if(m===2) return 'M'+point(i,r,.21)+' A97,97 0 0 1 '+point(next,r,-.25);
+    const [x,y]=point(i), [u,v]=point(next);
+    // Curve short chords inward to leave room for an arrow between adjacent nodes.
+    const dist=Math.hypot(u-x,v-y);
+    const inset=dist<2*size+17 ? .55 : 0;
+    const bend=d===2 ? .32 : 0;
+    const cx=(x+u)/2*(1-inset)+160*inset-bend*(v-y);
+    const cy=(y+v)/2*(1-inset)+130*inset+bend*(u-x);
+    const trim=(size+3)/Math.hypot(cx-u,cy-v);
+    return 'M'+[x,y]+' Q'+[cx,cy]+' '+[u+trim*(cx-u),v+trim*(cy-v)];
+  }
+  const arrows=['one','two'].map(color=>
+    '<marker id="arrow-'+color+'" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="var(--'+color+')"/></marker>'
+  ).join('');
+  const paths=[], nodes=[];
+  for(const orbit of orbits) for(const i of orbit){
+    const {next}=doublePair(i,p), [x,y]=point(i);
+    const chosen=i===k, color=chosen?'two':orbit===active?'one':'line';
+    const arrow=color==='line'||(m>19&&!chosen)?'':' marker-end="url(#arrow-'+color+')"';
+    const path='<path d="'+edge(i,next,orbit.length)+'" stroke="var(--'+color+')" stroke-width="'+(chosen?2.8:1.5)+'"'+arrow+'/>';
+    if(chosen) paths.push(path);
+    else paths.unshift(path);
+    const [tx,ty]=point(i,m>19?117:r);
+    const label=m<=19||chosen?'<text x="'+tx+'" y="'+(ty+4.5)+'" font-size="'+(m>13?12:14)+'" fill="'+(chosen&&m<=19?'var(--paper)':'var(--ink)')+'">±'+i+'</text>':'';
+    const fill=chosen?'var(--two)':m>19&&i===target?'var(--one)':'var(--paper)';
+    nodes.push('<g data-pair="'+i+'"><title>±'+i+' doubles to ±'+next+'</title><circle cx="'+x+'" cy="'+y+'" r="'+size+'" stroke="var(--'+color+')" stroke-width="1.7" fill="'+fill+'"/>'+label+'</g>');
+  }
+  $('diagram').innerHTML='<defs>'+arrows+'</defs><g fill="none"><circle cx="160" cy="130" r="'+r+'" stroke="var(--line)" stroke-dasharray="3 5"/>'+paths.join('')+'</g>'+nodes.join('');
+  $('diagram').setAttribute('aria-label','Doubling ±'+k+' gives ±'+target+' in an orbit of length '+active.length);
+}
+
+let p, orbits;
+function selectPair(k){
+  const {next,signed}=doublePair(k,p);
+  $('pair').value=k;
+  $('step').disabled=k===next;
+  $('congruence').textContent='2×'+k+' ≡ '+String(signed).replace('-','−')+' (mod '+p+')';
+  drawDiagram(p,orbits,k);
+  $('cycles').innerHTML=orbits.map(orbit=>{
+    const path=orbit.map((i,j)=>'<span>±'+i+(j===orbit.length-1?' ↺':' →')+'</span>').join(' ');
+    const saving=orbit.length<=2 || (7*orbit[0])%p===0 ? '1 saved' : '0 saved';
+    return '<li class="'+(orbit.includes(k)?'active':'')+'"><span>'+path+'</span><span>'+saving+'</span></li>';
+  }).join('');
+}
+
+function selectModulus(value){
+  p=value;
+  const data=widths(p);
+  orbits=doublingOrbits(p);
+  $('modulus').value=p;
+  $('prev').disabled=$('modulus').selectedIndex===0;
+  $('next').disabled=$('modulus').selectedIndex===$('modulus').length-1;
+  for(const btn of $('presets').children) btn.setAttribute('aria-pressed',Number(btn.textContent)===p);
+  showWidths(data);
+  $('count').textContent=plural(data.m,'pair')+' · '+plural(orbits.length,'orbit');
+  $('pair').replaceChildren();
+  for(let i=1;i<=data.m;i++) $('pair').add(new Option('±'+i,i));
+  selectPair(1);
+}
+
+for(let i=3;i<=101;i+=2) $('modulus').add(new Option(i,i));
+for(const example of [3,5,7,9,11,15,23,25,49]){
+  const btn=document.createElement('button');
+  btn.textContent=example;
+  btn.onclick=()=>selectModulus(example);
+  $('presets').append(btn);
+}
+$('modulus').onchange=event=>selectModulus(Number(event.target.value));
+$('prev').onclick=()=>selectModulus(p-2);
+$('next').onclick=()=>selectModulus(p+2);
+$('pair').onchange=event=>selectPair(Number(event.target.value));
+$('step').onclick=()=>selectPair(doublePair(Number($('pair').value),p).next);
+$('diagram').onclick=event=>{
+  const node=event.target.closest('[data-pair]');
+  if(node) selectPair(Number(node.dataset.pair));
+};
+const initial=Number(new URLSearchParams(location.search).get('p'));
+selectModulus(initial>=3 && initial<=101 && initial%2===1 ? initial : 7);
+</script>
+</html>

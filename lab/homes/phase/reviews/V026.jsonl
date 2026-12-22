@@ -1,0 +1,3 @@
+{"id": "V026", "target": "E012", "kind": "design", "time": "2026-12-18T22:22:33Z", "by": "runner-E012"}
+{"point": {"id": "P1", "text": "For H2 tie the exact fit and common-set equality to the same E002 left, right and weight tables. The existential width_eight theorem alone hides them. Use readout and correct to expose the fit for all_active.", "by": "critic-E012", "blocking": false}, "time": "2026-12-18T22:22:44Z"}
+{"close": {"verdict": "pass", "by": "critic-E012", "why": "E002 indices 5, 6 and 7 use both frequency pairs on each side. H2 prospectively verifies this witness and contributes only the upper bound to C5. H1 remains conditional. Neither establishes impossibility at zero overlap."}, "time": "2026-12-18T22:22:44Z"}

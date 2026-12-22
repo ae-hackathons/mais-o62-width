@@ -1,0 +1,98 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 2,
+    "source": "PREREG.json",
+    "time": "2026-12-18T22:54:05Z",
+    "by": "runner-E017",
+    "unit": "shared dimensions at most",
+    "sha256": "35024c54ee68b146cf25cfb86fb18fca612e260e178e92e55bbc9b3af12df50a"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 2,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:55:11Z",
+    "by": "runner-E017",
+    "unit": "shared dimensions at most",
+    "sha256": "18a797d3ececd0bec4be77a6d07013b24644c8817bd1d05ff00aba719c00ffc1"
+   }
+  ]
+ },
+ "minimum_possible": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:55:11Z",
+    "by": "runner-E017",
+    "unit": "shared dimension from rank alone",
+    "sha256": "18a797d3ececd0bec4be77a6d07013b24644c8817bd1d05ff00aba719c00ffc1"
+   }
+  ]
+ },
+ "rows": {
+  "versions": [
+   {
+    "value": 11,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:55:11Z",
+    "by": "runner-E017",
+    "unit": "rows after eliminating one column at seven",
+    "sha256": "18a797d3ececd0bec4be77a6d07013b24644c8817bd1d05ff00aba719c00ffc1"
+   }
+  ]
+ },
+ "side_rank": {
+  "versions": [
+   {
+    "value": 6,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:55:11Z",
+    "by": "runner-E017",
+    "unit": "dimensions on each side at seven",
+    "sha256": "18a797d3ececd0bec4be77a6d07013b24644c8817bd1d05ff00aba719c00ffc1"
+   }
+  ]
+ },
+ "interaction_only": {
+  "versions": [
+   {
+    "value": 6,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:55:12Z",
+    "by": "runner-E017",
+    "unit": "shared dimensions at seven without marginals",
+    "sha256": "18a797d3ececd0bec4be77a6d07013b24644c8817bd1d05ff00aba719c00ffc1"
+   }
+  ]
+ },
+ "at_three": {
+  "versions": [
+   {
+    "value": 2,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:55:12Z",
+    "by": "runner-E017",
+    "unit": "shared dimensions",
+    "sha256": "18a797d3ececd0bec4be77a6d07013b24644c8817bd1d05ff00aba719c00ffc1"
+   }
+  ]
+ },
+ "at_five": {
+  "versions": [
+   {
+    "value": 4,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:55:12Z",
+    "by": "runner-E017",
+    "unit": "sparse columns at least",
+    "sha256": "18a797d3ececd0bec4be77a6d07013b24644c8817bd1d05ff00aba719c00ffc1"
+   }
+  ]
+ }
+}

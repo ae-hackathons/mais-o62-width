@@ -1,0 +1,147 @@
+{
+ "schema": 2,
+ "id": "E007",
+ "home": "phase",
+ "slug": "sides",
+ "title": "Can Lean verify both sides need mixing at width eight?",
+ "template": "theory",
+ "narrative": "N01",
+ "secondary": [],
+ "serves": [
+  "N01.C3"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "Can a direct two-block kernel count certify input mixing on each side with completely unrestricted opposite tables in Lean?",
+ "hunch_id": "I004",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "Lean verifies the two separate witnesses and the nine-unit boundary. V015 passed. Retain the default seed label.",
+ "next": "Test whether some active neuron must mix on both sides at once.",
+ "question": "Must an exact width-eight network mix frequencies on each input side at modulus five?",
+ "why": "The opposite table can hide multiple frequencies. A proof about each side separately would make a sharper mechanistic prediction.",
+ "design": "Check arbitrary real weights and single-frequency tables on the left, allowing the right side to vary freely. Derive the Fourier equations, kernel projections and contradiction in Lean, then exchange the inputs. Replay an unrestricted eight-unit fit and a pure nine-unit fit to test the boundary.",
+ "kill": "An exact one-sided pure width-eight solution refutes the statement. Any assumed rank or Fourier hypothesis at the endpoint, unhandled units or failure to compile leaves verification incomplete.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E007",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "Real vector-weighted sums of eight squared lookup sums on Fin 5 with one-hot targets. No free output bias.",
+  "assumptions": "A pure table is in the real span of a constant and either algebraic Fourier pair from E002. Include offsets, zero weights and one-sided units. Opposite side unrestricted.",
+  "prediction": "Zero exact width-eight fits with one side entirely pure. Width nine admits a fit with every neuron pure.",
+  "data_for_check": "Lean theorem types and axiom reports. E002 at eight and a pure nine-unit construction. A critic verifies that no coefficient hypotheses remain."
+ },
+ "answers": {
+  "track": "Formal mechanistic interpretability",
+  "novel": "A stronger verified implication than E004 if successful. The proof idea predates this check.",
+  "demo": "Read the two independent mixed-table witnesses. Compare the eight-unit circuit with the pure nine-unit alternative."
+ },
+ "plain": {
+  "one_line": "Verify a stronger consequence of E004 at five with independent quantifiers on the two input sides.",
+  "findings": [
+   "Every exact eight-neuron solution at five must mix frequencies on each input side. Keeping even one side pure raises the minimum to nine."
+  ],
+  "running": [],
+  "limits": [
+   "The two mixed tables may belong to different neurons. This says nothing about approximate fits."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Lean certifies zero width-eight exact fits at five with all tables pure on either side, and certifies a fully single-frequency width-nine fit.",
+   "claim": "N01.C3",
+   "prior": 0.79,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Each side mixes at eight. Nine suffices.",
+   "qualifier": "Separate witnesses. Deterministic Lean proof without seeds.",
+   "evidence": [
+    "observed",
+    "restricted_minimum",
+    "upper",
+    "kernel_dimension",
+    "block_product_rank"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T22:00:42Z",
+   "registered_at": "2026-12-18T21:49:22Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "A pair of exact endpoint statements, including the unrestricted opposite side.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Require separate left and right existential witnesses at width eight and a common per-neuron frequency for the width-nine control. No claim that the two witnesses coincide or differ.",
+   "at": "2026-12-18T21:49:22Z",
+   "started": "2026-12-18T21:49:22Z"
+  },
+  {
+   "step": 1,
+   "question": "Do Lean and independent replay certify both endpoints under the intended quantifiers?",
+   "cost": "varies",
+   "go": "Both boundary fits and the unrestricted implication checked using only standard axioms, without warnings.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "The full Lean implication and the width-nine boundary theorem both compile. The left-side bound permits unrestricted right weights. An independent scope audit follows.",
+   "at": "2026-12-18T21:56:23Z",
+   "started": "2026-12-18T21:49:22Z"
+  }
+ ],
+ "validity": {
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "Sides.both_sides quantifies unrestricted real weights. Sides.Pure uses algebraic sine and cosine tables and constants. Each position has its own active witness. The upper control uses a shared frequency per neuron.",
+   "at": "2026-12-18T21:56:23Z"
+  },
+  "extra:controls": {
+   "result": "pass",
+   "note": "The clean source replay accepted the unrestricted width-eight solution, the paid constant ablation, the impossibility of width seven and the common-frequency construction at nine.",
+   "at": "2026-12-18T21:56:23Z"
+  },
+  "extra:axioms": {
+   "result": "pass",
+   "note": "The replay rebuilt the fourteen local modules from source. Standard axioms only and no warnings.",
+   "at": "2026-12-18T21:56:23Z"
+  },
+  "extra:characters": {
+   "result": "pass",
+   "note": "The supplementary Sides.pure_iff_character compiled in the fifteen-module clean replay with standard axioms. This additional check followed the registered endpoints.",
+   "at": "2026-12-18T22:00:42Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T21:48:28Z",
+ "registered": "2026-12-18T21:49:22Z",
+ "done_at": "2026-12-18T22:00:42Z",
+ "sessions": [],
+ "reached": "done"
+}

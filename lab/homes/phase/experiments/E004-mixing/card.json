@@ -1,0 +1,126 @@
+{
+ "schema": 2,
+ "id": "E004",
+ "home": "phase",
+ "slug": "mixing",
+ "title": "Must a minimum-width adder mix frequencies inside a neuron?",
+ "template": "theory",
+ "narrative": "N01",
+ "secondary": [],
+ "serves": [],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "The restricted minimum is nine. Every exact width-eight solution must mix frequencies within at least one input table.",
+ "next": "Formalize the rank argument and compare the necessary mixing with the exact witness in E002.",
+ "question": "Can every unit in a width-eight exact adder use one common frequency for its two input tables?",
+ "why": "This distinguishes per-neuron feature purity from a compact implementation of the same input-output rule.",
+ "design": "Audit an existing proof outline against the full one-hot table. Compare the dimensions of the mixed and marginal Fourier coefficients for each block, allowing cancellations across blocks. Test the boundary against the known nine-unit Fourier fit.",
+ "kill": "An all-single-frequency exact fit at width eight refutes the claim. Unhandled zero, one-sided, offset or rank cases invalidate the proof.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E004",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "Real quadratic two-table architecture of MAIS-O62 at modulus five, with the per-unit frequency definition of MAIS-O6.",
+  "assumptions": "One-hot equality on all inputs, no free output bias. Allow arbitrary real offsets, zero coefficients, constant and one-sided units.",
+  "prediction": "Zero all-single-frequency fits at width eight. A nine-unit construction must still work.",
+  "data_for_check": "Audit all mixed, linear and doubled Fourier contributions algebraically. Treat the outline as known before registration. The comparison circuit has one constant and four units per frequency."
+ },
+ "answers": {
+  "track": "Mathematical interpretability",
+  "novel": "A candidate separation between exact width and single-frequency width. This does not decide the learning-coefficient conjecture.",
+  "demo": "Draw both frequency planes, then show why a doubled harmonic cannot disappear at width eight."
+ },
+ "plain": {
+  "one_line": "Does eight-unit exactness force frequency mixing within a neuron?",
+  "findings": [
+   "Single-frequency width is nine. At width eight, even allowing different frequencies for the two tables of each unit fails. At least one individual table must mix frequencies."
+  ],
+  "running": [],
+  "limits": [
+   "Paper proof. The individual-table claim is an extension. No conclusion about learned models or the minimum learning coefficient."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Zero exact all-single-frequency fits exist at width eight for modulus five. This audits a previously developed proof outline.",
+   "claim": "N01.C3",
+   "prior": 0.94,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Zero single-frequency fits",
+   "qualifier": "Paper proof, outline predates registration",
+   "evidence": [
+    "observed"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T21:14:15Z",
+   "registered_at": "2026-12-18T21:12:33Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "Derive necessary dimensions for every frequency partition",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Both readout kernels must be lines. Each block has two independent doubled-frequency columns spanning its marginal nuisance space.",
+   "at": "2026-12-18T21:12:34Z",
+   "started": "2026-12-18T21:12:33Z"
+  },
+  {
+   "step": 1,
+   "question": "Can all one-input coefficients vanish at width eight, and does the nine-unit control survive?",
+   "cost": "varies",
+   "go": "No feasible eight-unit case and a direct nine-unit check",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Four nonzero directions force a zero linear harmonic. The other block cannot kill two independent columns. A nine-unit control works by explicit trigonometric synthesis.",
+   "at": "2026-12-18T21:13:46Z",
+   "started": "2026-12-18T21:12:34Z"
+  }
+ ],
+ "validity": {
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "Both offsets enter the real constant t. Kernel and image bounds allow arbitrary degeneracy. One-sided units are ruled out by the derived plane equality.",
+   "at": "2026-12-18T21:13:46Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T21:11:30Z",
+ "registered": "2026-12-18T21:12:33Z",
+ "done_at": "2026-12-18T21:14:16Z",
+ "sessions": [],
+ "reached": "done"
+}

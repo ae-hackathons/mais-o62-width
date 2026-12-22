@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Width of exact modular addition</title>
+<meta name="claude:search" content="An explainer for open problem MAIS-O62: how many squared neurons a network needs to add numbers modulo p exactly. A slider over p shows each published lower bound against the best known circuit, a diagram shows the doubling map that drives the argument, and a table says what is checked in Lean and what is a paper proof. Also called a bounds tracker or a width race.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--soft:light-dark(#4a5160,#a9b0bf);--line:light-dark(#d9dce3,#2c323d);--band:light-dark(#f3f5f8,#161b23);--blue:light-dark(#0b4f8a,#7ab4ea);--red:light-dark(#c1121f,#ff7a7a);--blueTint:light-dark(#dbe7f3,#1b3550);--grey:light-dark(#8a909c,#6f7685)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:auto}
+.alt{background:var(--band)}
+h1{font-weight:600;font-size:clamp(32px,4.6vw,50px);line-height:1.05;margin:0 0 14px;letter-spacing:-.01em;max-width:22ch}
+h2{font-weight:600;font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 14px;max-width:68ch}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:62ch}
+a{color:var(--blue);text-underline-offset:3px}
+.nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin-top:6px}
+.plate{margin-top:26px;border-top:2px solid var(--ink);padding-top:16px}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:10px}
+.ctrl label{font-weight:600}
+input[type=range]{width:min(420px,100%);height:44px;accent-color:var(--blue)}
+input[type=range]:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pv{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:15px;min-height:44px;min-width:44px;padding:4px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.readout{font-size:clamp(18px,2vw,22px);margin:10px 0 18px;max-width:none}
+.readout b{color:var(--blue)}
+.scale{position:relative;height:26px;margin-left:var(--lab);border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}
+.scale span{position:absolute;bottom:4px;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.rows{--lab:clamp(130px,30%,300px)}
+.row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;border-bottom:1px solid var(--line);min-height:56px}
+.who{font-size:14.5px;line-height:1.3;padding:6px 10px 6px 0}
+.who small{display:block;color:var(--soft);font-size:13px}
+.track{position:relative;height:56px}
+.rng{position:absolute;top:22px;height:12px;border-radius:6px;background:var(--blueTint)}
+.dot{position:absolute;top:28px;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2.5px solid var(--grey);background:var(--grey);box-shadow:0 0 0 2px var(--bg)}
+.dot.paper{background:var(--bg)}
+.dot.cond{background:var(--bg);border-style:dashed}
+.dot.mine{border-color:var(--blue)}.dot.mine:not(.paper):not(.cond){background:var(--blue)}
+.cap{position:absolute;top:16px;width:3px;height:24px;margin-left:-1.5px;background:var(--red);border-radius:2px}
+.num{position:absolute;top:2px;transform:translateX(-50%);font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num.top{color:var(--red)}
+.mine .num:not(.top){color:var(--blue);font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--soft);margin-top:12px}
+.key i{display:inline-block;width:13px;height:13px;border-radius:50%;border:2.5px solid var(--grey);vertical-align:-2px;margin-right:6px}
+.key i.f{background:var(--grey)}.key i.d{border-style:dashed}.key i.c{width:3px;border:0;border-radius:2px;background:var(--red);height:16px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.steps{display:grid;gap:14px;margin:18px 0 0;padding:0;list-style:none}
+.steps li{border-top:1px solid var(--line);padding-top:12px}
+.steps b{color:var(--blue)}
+svg{display:block;width:100%;max-width:520px;margin:auto;overflow:visible}
+svg text{font:13px Literata,Georgia,serif;fill:var(--ink)}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px;max-width:60ch}
+.status{display:grid;gap:0;margin-top:14px}
+.st{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 20px;border-top:1px solid var(--line);padding:14px 0}
+.chip{font-size:14px;font-weight:600;display:flex;gap:8px;align-items:flex-start}
+.chip svg{width:18px;height:18px;flex:none;margin:2px 0 0}
+.st p{margin:0 0 6px}
+.st ul{margin:0;padding-left:18px}
+@media(max-width:600px){.st{grid-template-columns:1fr}}
+.tbl{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;min-width:560px}
+th,td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;font-size:14px}
+td.mine{color:var(--blue);font-weight:600}
+tr.sel td{background:var(--blueTint)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.links a{display:block;border-top:2px solid var(--ink);padding-top:10px;text-decoration:none;color:var(--ink)}
+.links a b{display:block;color:var(--blue)}
+.links a span{font-size:14.5px;color:var(--soft)}
+footer{font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.rng,.dot,.cap,.num{transition:left .25s,width .25s}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<h1>Exact modular addition needs about 1.75p neurons</h1>
+<p class="lede">A network of squared neurons must output the exact one-hot vector of <i>a</i>+<i>b</i> mod <i>p</i>. Textbook Fourier circuits use 2<i>p</i>−1 neurons. Until this week the best lower bound was about 1.5<i>p</i>. Our lab raises it to about 1.75<i>p</i>, with a proof checked in Lean, and to about 1.83<i>p</i> with a complete paper proof that is not yet in Lean.</p>
+<div class="nav"><a href="#bounds">The bounds</a><a href="#idea">Why the bound grows</a><a href="#status">What is checked</a><a href="#table">Table</a><a href="#more">Paper, code and demos</a></div>
+
+<div class="plate" id="bounds">
+<div class="ctrl">
+<label for="p">Modulus <i>p</i></label>
+<input id="p" type="range" min="7" max="101" step="2" value="23" aria-describedby="readout">
+<span class="pv" id="pv">23</span>
+<div class="presets" id="presets"></div>
+</div>
+<p class="readout" id="readout" aria-live="polite"></p>
+<div class="rows" id="rows"></div>
+<div class="key"><span><i class="f"></i>checked in Lean</span><span><i></i>paper proof</span><span><i class="c"></i>best known circuit</span></div>
+</div>
+</div>
+</header>
+
+<section class="band alt" id="idea">
+<div class="wrap two">
+<div>
+<h2>Saving a neuron makes a leak at twice the frequency</h2>
+<p>Fourier analysis splits addition mod <i>p</i> into <i>m</i> = (<i>p</i>−1)/2 independent complex multiplications, one per frequency pair ±<i>k</i>. The textbook circuit spends four squared neurons on each pair and one shared constant neuron: 4<i>m</i>+1 = 2<i>p</i>−1.</p>
+<ol class="steps">
+<li><b>Gauss's trick saves one.</b> Three real products can do a complex multiplication, so in principle each pair needs only three neurons. Without the squares that would mean about 1.5<i>p</i> neurons, the old lower bound.</li>
+<li><b>Squares leak.</b> A neuron computes (<i>u</i>(<i>a</i>)+<i>v</i>(<i>b</i>))², and the terms <i>u</i>(<i>a</i>)² and <i>v</i>(<i>b</i>)² depend on one input only. For a neuron tuned to frequency <i>k</i> they land at frequency 2<i>k</i>. With only three neurons on a pair, the readout cannot remove that leak by itself (Owen and Claude Opus used this at <i>p</i> = 7).</li>
+<li><b>A group saves at most one neuron.</b> Any connected group of <i>h</i> frequency pairs in the readout needs at least 4<i>h</i>−1 independent products (E021; it is also a special case of Lovitz and Petrov’s splitting theorem for product tensors). Sharing neurons between pairs does not save more.</li>
+<li><b>Leaks must be paid for.</b> Every leak needs room in the readout. Following the arrows <i>k</i> → 2<i>k</i>, the leaks of single-pair savers form a triangular system, so they are independent. Net, at most about half of the <i>m</i> pairs can keep their saving: 4<i>m</i> − <i>m</i>/2 ≈ 1.75<i>p</i> (E021). Two-pair groups leak as well (lemma E022), so a three-colouring argument cuts that to about a third: 4<i>m</i> − <i>m</i>/3 ≈ 1.83<i>p</i> (E028).</li>
+</ol>
+</div>
+<figure>
+<svg id="orbit" viewBox="0 0 360 360" role="img" aria-labelledby="orbitCap"></svg>
+<figcaption id="orbitCap"></figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band" id="status">
+<div class="wrap">
+<h2>What is checked, and how</h2>
+<p>MAIS has so far recorded results on this problem when they come with Lean proofs or a maintainer's review. Our first general bound is checked in Lean. The second is still a paper proof. Every claim below says which kind it is.</p>
+<div class="status" id="statusList"></div>
+</div>
+</section>
+
+<section class="band alt" id="table">
+<div class="wrap">
+<h2>Bounds by modulus</h2>
+<p>Lower bounds on the least width <i>H</i>(<i>p</i>), against the best known circuit. The highlighted row follows the slider.</p>
+<div class="tbl"><table><thead><tr><th><i>p</i></th><th>Owen, Lean</th><th>Seinari, Lean</th><th>E021, Lean</th><th>E028, paper*</th><th>Best circuit</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<p style="font-size:14px;color:var(--soft);margin-top:10px">* A complete paper proof, found sound by an independent review, not yet checked in Lean. Owen's bound is (3<i>p</i>+1)/2, Seinari's is (3<i>p</i>+3)/2 for <i>p</i> ≥ 7. At <i>p</i> = 3, 5 and 7 the exact values 4, 8 and 12 are known.</p>
+</div>
+</section>
+
+<section class="band" id="more">
+<div class="wrap">
+<h2>Paper, code and demos</h2>
+<div class="links">
+<a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/PAPER.md"><b>The paper</b><span>Theorems, proof overview, verification status and credits.</span></a>
+<a href="https://github.com/ae-hackathons/mais-o62-width"><b>Repository</b><span>Every proof, the Lean files with replay script, the numerical test and the review reports.</span></a>
+<a href="https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O62.md"><b>Problem MAIS-O62</b><span>The open problem as posed in Math for AI Safety.</span></a>
+<a href="demo.html"><b>The eight-neuron circuit at <i>p</i> = 5</b><span>Switch neurons off and watch the exact output break.</span></a>
+<a href="widths.html"><b>Width explorer</b><span>Intervals and doubling orbits for every odd modulus up to 101.</span></a>
+<a href="vectors.html"><b>Adding vectors</b><span>Vectors over five elements against numbers mod 25.</span></a>
+</div>
+</div>
+</section>
+
+<footer class="band alt"><div class="wrap">
+<p>Research by a Codex lab (GPT-6.3 Astra) directed by Lorenzo Vella, with review, write-up and Lean formalization by Claude Opus 5.5. Built on prior results by Iris Shi and Opus, Mitchell Owen and Claude Opus, and Seinari. December 2026.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const bounds=p=>{
+  const m=(p-1)/2,f=+(p%3===0),g=+(p%5===0),h=+(p%7===0);
+  const U=1+4*m-f-g,d=m-f-2*g;
+  return {m,shi:(3*p-1)/2,owen:(3*p+1)/2,sein:(3*p+3)/2,e21:1+4*m-Math.floor((m+f)/2),e28:U-Math.floor(d/3),up:U-h};
+};
+const ROWS=[
+  {k:'shi',who:'Iris Shi and Opus',when:'August 2026, paper',cls:'paper'},
+  {k:'owen',who:'Mitchell Owen and Claude Opus',when:'October 2026, Lean',cls:''},
+  {k:'sein',who:'Seinari',when:'December 21, Lean',cls:''},
+  {k:'e21',who:'This work, E021',when:'December 2026, Lean',cls:'mine'},
+  {k:'e28',who:'This work, E028',when:'December 2026, paper',cls:'paper mine'}
+];
+const P=[7,11,13,23,31,49,101];
+$('presets').innerHTML=P.map(p=>`<button type="button" data-p="${p}">${p}</button>`).join('');
+function drawRows(p){
+  const b=bounds(p),lo=b.shi-1,hi=b.up+1,x=v=>((v-lo)/(hi-lo)*100).toFixed(2)+'%';
+  const ticks=[];const step=Math.max(1,Math.ceil((hi-lo)/8));
+  for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)ticks.push(v);
+  $('rows').innerHTML=`<div class="scale">${ticks.map(v=>`<span style="left:${x(v)}">${v}</span>`).join('')}</div>`+
+  ROWS.map(r=>{const v=b[r.k];return `<div class="row ${r.cls.includes('mine')?'mine':''}"><div class="who">${r.who}<small>${r.when}</small></div><div class="track">
+  <div class="rng" style="left:${x(v)};width:calc(${x(b.up)} - ${x(v)})"></div>
+  <span class="num" style="left:${x(v)}">${v}</span>
+  <div class="cap" style="left:${x(b.up)}"></div>
+  <div class="dot ${r.cls}" style="left:${x(v)}" title="${r.who}: H(${p}) ≥ ${v}"></div></div></div>`}).join('');
+  const open=k=>b.up-b[k]+1;
+  $('readout').innerHTML=p===7?`At <i>p</i> = 7 every bound from Seinari on meets the circuit: <b>H(7) = 12</b>, first proved by Owen and Claude Opus.`:
+  `At <i>p</i> = ${p} the best circuit uses <b>${b.up}</b> neurons. Seinari's Lean bound is ${b.sein}, leaving ${open('sein')} possible widths. Our Lean-checked bound raises it to <b>${b.e21}</b> (${open('e21')} left), and our paper proof raises it to <b>${b.e28}</b> (${open('e28')} left).`;
+  for(const btn of $('presets').children)btn.setAttribute('aria-pressed',+btn.dataset.p===p);
+}
+function drawOrbit(p){
+  const m=(p-1)/2,svg=$('orbit'),R=140,c=180;
+  const dbl=k=>{const r=(2*k)%p;return r>m?p-r:r};
+  const seen=new Set(),cycles=[];
+  for(let k=1;k<=m;k++){if(seen.has(k))continue;const cyc=[k];seen.add(k);let t=dbl(k);while(t!==k){cyc.push(t);seen.add(t);t=dbl(t)}cycles.push(cyc)}
+  // Doubling permutes the pairs: place each cycle on its own arc, in cycle order.
+  const slot={};let i=0;const gap=cycles.length>1?.6:0,total=m+gap*cycles.length;
+  for(const cyc of cycles){for(const k of cyc)slot[k]=i++;i+=gap;i=Math.round(i*10)/10}
+  const pos=k=>{const a=2*Math.PI*slot[k]/total-Math.PI/2;return[c+R*Math.cos(a),c+R*Math.sin(a)]};
+  const r=m<=15?13:m<=30?7:4;
+  let s=`<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--blue)"/></marker></defs>`;
+  for(let k=1;k<=m;k++){const j=dbl(k);const [x1,y1]=pos(k),[x2,y2]=pos(j);
+    if(j===k){s+=`<circle cx="${x1}" cy="${y1-r-8}" r="8" fill="none" stroke="var(--blue)" stroke-width="1.5"/>`;continue}
+    const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+    const mx=(x1+x2)/2-uy*L*.12,my=(y1+y2)/2+ux*L*.12;
+    s+=`<path d="M${x1+ux*r} ${y1+uy*r}Q${mx} ${my} ${x2-ux*(r+2)} ${y2-uy*(r+2)}" fill="none" stroke="var(--blue)" stroke-width="${m>30?1:1.5}" opacity=".75" marker-end="url(#ar)"/>`}
+  for(let k=1;k<=m;k++){const [x,y]=pos(k);s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>`;if(m<=15)s+=`<text x="${x}" y="${y+4.5}" text-anchor="middle">${k}</text>`}
+  svg.innerHTML=s;
+  const lens=cycles.map(c=>c.length).sort((a,b)=>a-b);
+  $('orbitCap').textContent=`Doubling map on the ${m} frequency pairs at p = ${p}: an arrow from k to ±2k. A neuron that saves on pair k leaks at the pair it points to. Cycle lengths: ${lens.join(', ')}.${m>15?' Labels hidden at this size.':''}`;
+}
+function drawTable(p){
+  const ps=[7,9,11,13,15,17,19,21,23,25,31,49,101];if(!ps.includes(p)){ps.push(p);ps.sort((a,b)=>a-b)}
+  $('tbody').innerHTML=ps.map(q=>{const b=bounds(q);return `<tr class="${q===p?'sel':''}"><td>${q}</td><td>${q===7?'12 (exact)':b.owen}</td><td>${b.sein}</td><td class="mine">${b.e21}</td><td class="mine">${b.e28}</td><td>${b.up}</td></tr>`}).join('');
+}
+const STATUS=[
+  {icon:'lean',label:'Checked in Lean 4',items:[
+   'H(5) = 8, H(7) = 12 and H(p) ≥ (3p+1)/2 for odd p ≥ 5: Mitchell Owen and Claude Opus, October 2026 (MAIS issue #2).',
+   'H(p) ≥ (3p+3)/2 for odd p ≥ 7, H(15) ≤ 27 and H(9) ∈ {15, 16}: Seinari, December 21 (MAIS issue #94).',
+   'E021, this lab: H(p) ≥ 1 + 4m − ⌊(m+f)/2⌋, about 1.75p, for every odd p ≥ 3, where p = 2m+1 and f = 1 if 3 divides p. Stated with Seinari’s definition of an exact fit (theorem O62Width.width_lower). It meets the known exact values at p = 3, 5 and 7.',
+   'At p = 5, this lab: keeping one input side single-frequency forces 9 neurons, and every 8-neuron circuit has at least 3 neurons that mix both frequency pairs on both inputs, with 3 attained.',
+   'E028’s upper bound for every odd p, this lab: H(p) ≤ 2p − 1 minus one for each of 3, 5 and 7 dividing p (theorem O62Width.width_upper). It combines Seinari’s Lean constructions for 3 and 5 with Owen and Claude Opus’s Lean width-12 fit at p = 7.',
+   'Every result in this group builds with only the standard axioms.']},
+  {icon:'paper',label:'Paper proof, not yet in Lean',items:[
+   'E028’s lower bound, this lab: H(p) ≥ U − ⌊d/3⌋, about 11p/6, for every odd p. Its key lemma E022 has a self-contained proof that an independent review found sound, and its coloring step was read independently.',
+   'The same argument gives the exact width 1 + 11(7^r − 1)/6 for vectors over seven elements, once E022 is restated for those groups.']},
+  {icon:'open',label:'Still open',items:[
+   'H(p) for every prime p ≥ 11. At p = 11 the answer is 19, 20 or 21 on the Lean bound (E021), and 20 or 21 by E028’s paper proof.',
+   'Nothing here says which circuit training finds. These are statements about exact fits.']}
+];
+const ICON={lean:'<svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="var(--ink)"/><path d="M5 9.5l2.6 2.5L13 6.5" stroke="var(--bg)" stroke-width="2" fill="none"/></svg>',
+ paper:'<svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="var(--blue)" stroke-width="2"/><path d="M5.5 9.5l2.3 2.3L12.5 7" stroke="var(--blue)" stroke-width="2" fill="none"/></svg>',
+ cond:'<svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="3 2.4"/><path d="M9 5v5M9 12.2v1.3" stroke="var(--blue)" stroke-width="2"/></svg>',
+ open:'<svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="var(--red)" stroke-width="2"/><path d="M6.5 7.2a2.6 2.6 0 115 .8c-.6 1-2.5 1.2-2.5 2.8M9 13v.6" stroke="var(--red)" stroke-width="1.8" fill="none"/></svg>'};
+$('statusList').innerHTML=STATUS.map(s=>`<div class="st"><div class="chip">${ICON[s.icon]}<span>${s.label}</span></div><div><ul>${s.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`).join('');
+function set(p){p=Math.max(7,Math.min(101,p|1));$('p').value=p;$('pv').textContent=p;drawRows(p);drawOrbit(p);drawTable(p)}
+$('p').addEventListener('input',e=>set(+e.target.value));
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.p)});
+set(23);
+}
+</script>
+</body>
+</html>

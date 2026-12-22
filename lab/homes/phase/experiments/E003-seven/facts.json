@@ -1,0 +1,26 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PREREG.json",
+    "time": "2026-12-18T21:07:24Z",
+    "by": "runner-E003",
+    "unit": "fits",
+    "sha256": "55d2c6abe49d58edafece8d84243a7136653cee9d3a303f1c6d273bed14f10e6"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T21:08:28Z",
+    "by": "runner-E003",
+    "unit": "fits",
+    "sha256": "73d03941436c56ff4ae8dc37fc9f0a90b3dca0be8d57eaeea711ff3c8319b17f"
+   }
+  ]
+ }
+}

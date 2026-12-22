@@ -1,0 +1,3 @@
+{"id": "V003", "target": "E003", "kind": "design", "time": "2026-12-18T21:06:51Z", "by": "runner-E003"}
+{"point": {"id": "P1", "text": "Cover the one-sided extra unit and possible coordinate leakage from changing readout. Explicitly handle a resonant block of order three for composite moduli.", "by": "critic-self", "blocking": false}, "time": "2026-12-18T21:07:12Z"}
+{"close": {"verdict": "pass", "by": "critic-self", "why": "Unrestricted proof with a resonance control addresses C2. Separate any extension beyond five."}, "time": "2026-12-18T21:07:12Z"}

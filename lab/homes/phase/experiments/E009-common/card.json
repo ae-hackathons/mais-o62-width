@@ -1,0 +1,142 @@
+{
+ "schema": 2,
+ "id": "E009",
+ "home": "phase",
+ "slug": "common",
+ "title": "Must one neuron mix both input tables at once?",
+ "template": "theory",
+ "narrative": "N01",
+ "secondary": [],
+ "serves": [
+  "N01.C4"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "Does a three-dimensional readout kernel exclude disjoint sets of mixed left and right neurons?",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "The common witness follows on paper. Independent review V020 checked the contradiction and exact controls. E007 verifies the weaker separate-witness theorem in Lean.",
+ "next": "Pursue the exact minimum number of shared mixed units. Verify the new support argument in Lean separately.",
+ "question": "Can an optimal five-residue adder keep its mixed left and right units disjoint?",
+ "why": "A common witness localizes cross-frequency computation inside one neuron, sharpening E007.",
+ "design": "Audit a pre-existing exploratory argument using Fourier coefficients, a kernel dimension count and a cubic obstruction. Include mismatched, one-sided, offset and inactive units.",
+ "kill": "A width-eight fit with disjoint sets of mixed input tables refutes the claim. A missing case or an unproved rank assertion makes the proof incomplete.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E009",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "Arbitrary real tables and readout. Width eight, one-hot addition modulo five, no free bias.",
+  "assumptions": "Mixed means both nontrivial Fourier pairs have nonzero coefficients in a single table. Only exact fits. E005 minimality and the E004 cubic lemma may be reused.",
+  "prediction": "Zero exact fits without an active neuron with both input tables mixed.",
+  "data_for_check": "Paper reduction to restricted kernels, cubic direction counts and proportional squares. E002 as positive control. E007 nine-unit pure construction as boundary control."
+ },
+ "answers": {
+  "track": "Exact interpretability consequences of a width bound.",
+  "novel": "Strengthens separate existential witnesses. Exploratory proof predates registration. No priority claim.",
+  "demo": "Highlight the two frequency pairs on each side of a mixed neuron and compare with the nine-unit solution."
+ },
+ "plain": {
+  "one_line": "Test whether a single active neuron must mix both input tables simultaneously.",
+  "findings": [
+   "Every exact eight-neuron adder at five has at least one active neuron whose two input tables each mix both frequencies. The displayed solution has three."
+  ],
+  "running": [],
+  "limits": [
+   "Paper proof. It leaves open how many such neurons are necessary beyond one."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Zero exact width-eight modular adders at five lack an active neuron whose left and right tables each have both nonconstant Fourier pairs.",
+   "claim": "N01.C4",
+   "prior": 0.81,
+   "sense": "supports",
+   "status": "holds",
+   "result": "One common witness is guaranteed",
+   "qualifier": "Paper theorem. Count may be higher.",
+   "evidence": [
+    "observed",
+    "guaranteed",
+    "example_eight",
+    "example_nine",
+    "restricted_rank"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T22:08:23Z",
+   "registered_at": "2026-12-18T22:05:12Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "Pin a single shared index, real weights, all table shapes and the two boundary controls.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "The negation requires each neuron to have at least one pure table, allowing that choice to change between neurons. Check E002 at eight and E007 at nine.",
+   "at": "2026-12-18T22:05:12Z",
+   "started": "2026-12-18T22:05:12Z"
+  },
+  {
+   "step": 1,
+   "question": "Does the disjointness assumption force a contradiction under every support pattern?",
+   "cost": "varies",
+   "go": "Derive all rank statements and cover active, inactive, mismatched, constant-side and repeated directions. Recheck both controls.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Two kernel bases force three rows in each matching block. The remaining two squares would be constant and mergeable. Readout rank and the cubic are used under explicit hypotheses.",
+   "at": "2026-12-18T22:06:19Z",
+   "started": "2026-12-18T22:05:12Z"
+  }
+ ],
+ "validity": {
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "Real Fourier expansion with arbitrary offsets and separate input tables. E005 excludes zero or proportional activations. The proof assumes no common index and derives a contradiction.",
+   "at": "2026-12-18T22:06:19Z"
+  },
+  "extra:controls": {
+   "result": "pass",
+   "note": "The three mixed units in E002 each combine both pairs on both sides. E007 nine uses a single pair per unit and a paid constant.",
+   "at": "2026-12-18T22:06:19Z"
+  },
+  "extra:support": {
+   "result": "pass",
+   "note": "Both off-diagonal orders and signs are included. Restricted kernel images and supported vectors are separated. Mismatched and constant-side rows are treated explicitly.",
+   "at": "2026-12-18T22:06:19Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T22:03:57Z",
+ "registered": "2026-12-18T22:05:12Z",
+ "done_at": "2026-12-18T22:08:23Z",
+ "sessions": [],
+ "reached": "done"
+}

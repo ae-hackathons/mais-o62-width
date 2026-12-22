@@ -1,0 +1,136 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PREREG.json",
+    "time": "2026-12-18T22:39:50Z",
+    "by": "runner-E015",
+    "unit": "neurons",
+    "note": "Difference of the verified dictionary minimum from the predicted formula.",
+    "sha256": "4c4bb265a8ca886df58094c7f20f5cb4756fdb8c9a77294aea57539880350396"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:41:09Z",
+    "by": "runner-E015",
+    "unit": "neurons",
+    "note": "Proved width minus formula (1), identically zero.",
+    "sha256": "f0fa3ba0eb178f220e10d56a15bdcaed2e1ecb7b7fd5fe66508f105995180a3c"
+   }
+  ]
+ },
+ "cyclic_three": {
+  "versions": [
+   {
+    "value": 4,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:41:09Z",
+    "by": "runner-E015",
+    "unit": "neurons",
+    "sha256": "f0fa3ba0eb178f220e10d56a15bdcaed2e1ecb7b7fd5fe66508f105995180a3c"
+   }
+  ]
+ },
+ "cyclic_five": {
+  "versions": [
+   {
+    "value": 8,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:41:09Z",
+    "by": "runner-E015",
+    "unit": "neurons",
+    "sha256": "f0fa3ba0eb178f220e10d56a15bdcaed2e1ecb7b7fd5fe66508f105995180a3c"
+   }
+  ]
+ },
+ "cyclic_seven": {
+  "versions": [
+   {
+    "value": 13,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:41:09Z",
+    "by": "runner-E015",
+    "unit": "neurons",
+    "sha256": "f0fa3ba0eb178f220e10d56a15bdcaed2e1ecb7b7fd5fe66508f105995180a3c"
+   }
+  ]
+ },
+ "cyclic_nine": {
+  "versions": [
+   {
+    "value": 16,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:41:09Z",
+    "by": "runner-E015",
+    "unit": "neurons",
+    "sha256": "f0fa3ba0eb178f220e10d56a15bdcaed2e1ecb7b7fd5fe66508f105995180a3c"
+   }
+  ]
+ },
+ "cyclic_fifteen": {
+  "versions": [
+   {
+    "value": 27,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:41:09Z",
+    "by": "runner-E015",
+    "unit": "neurons",
+    "sha256": "f0fa3ba0eb178f220e10d56a15bdcaed2e1ecb7b7fd5fe66508f105995180a3c"
+   }
+  ]
+ },
+ "cyclic_seventeen": {
+  "versions": [
+   {
+    "value": 33,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:41:09Z",
+    "by": "runner-E015",
+    "unit": "neurons",
+    "sha256": "f0fa3ba0eb178f220e10d56a15bdcaed2e1ecb7b7fd5fe66508f105995180a3c"
+   }
+  ]
+ },
+ "cyclic_twenty_five": {
+  "versions": [
+   {
+    "value": 48,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:41:09Z",
+    "by": "runner-E015",
+    "unit": "neurons",
+    "sha256": "f0fa3ba0eb178f220e10d56a15bdcaed2e1ecb7b7fd5fe66508f105995180a3c"
+   }
+  ]
+ },
+ "elementary_nine": {
+  "versions": [
+   {
+    "value": 13,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:41:09Z",
+    "by": "runner-E015",
+    "unit": "neurons",
+    "sha256": "f0fa3ba0eb178f220e10d56a15bdcaed2e1ecb7b7fd5fe66508f105995180a3c"
+   }
+  ]
+ },
+ "elementary_twenty_five": {
+  "versions": [
+   {
+    "value": 43,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:41:09Z",
+    "by": "runner-E015",
+    "unit": "neurons",
+    "sha256": "f0fa3ba0eb178f220e10d56a15bdcaed2e1ecb7b7fd5fe66508f105995180a3c"
+   }
+  ]
+ }
+}

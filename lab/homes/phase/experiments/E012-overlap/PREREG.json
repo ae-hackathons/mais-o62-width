@@ -1,0 +1,45 @@
+{
+ "registered_at": "2026-12-18T22:22:53Z",
+ "by": "runner-E012",
+ "question": "Can an exact eight-unit circuit at five have precisely one or two active neurons with both tables mixed?",
+ "kill": "A fit with exactly one or two common units refutes the implication. Unchecked assumptions, axioms, warnings or incomplete proofs leave verification inconclusive.",
+ "design": "Derive all required Fourier and rank conditions in Lean from the real network equation. Prove the common count cannot be one or two and replay the boundary controls.",
+ "design_fields": {
+  "model": "Width eight. Arbitrary real squared sums and output columns, exact one-hot addition over Fin 5, no free bias.",
+  "assumptions": "Use the E007 definitions of active and pure. A common unit is active with neither table pure. Only the premise of positive overlap may supplement the network equation.",
+  "prediction": "Zero fits with positive common count below three. A three-unit mixed set is possible in the eight-unit example.",
+  "data_for_check": "Exact Lean implication and the E002 common set {5,6,7} in Lean. Replay E007 nine as the zero control. Check types, axioms and clean build independently."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "Specify positive count as an explicit premise or exclude exactly one and two. Include arbitrary real weights."
+  },
+  {
+   "step": 1,
+   "question": "Does the exact implication compile with all Fourier and rank steps proved?",
+   "go": "A clean build with only propext, Classical.choice and Quot.sound, no warnings, both boundary control replays and an independent statement check."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Lean excludes all exact width-eight fits modulo five containing precisely one or two active neurons with both tables mixed.",
+   "claim": "",
+   "prior": 0.71,
+   "sense": "supports",
+   "registered_at": "2026-12-18T22:22:53Z"
+  },
+  {
+   "id": "H2",
+   "statement": "Lean verifies that the exact width-eight construction has precisely three active neurons with both tables mixed, giving the upper half of the count claim.",
+   "claim": "N01.C5",
+   "prior": 0.96,
+   "sense": "supports",
+   "registered_at": "2026-12-18T22:22:53Z"
+  }
+ ],
+ "amendments": []
+}

@@ -1,0 +1,76 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 9,
+    "source": "PREREG.json",
+    "time": "2026-12-18T21:48:11Z",
+    "by": "runner-E006",
+    "unit": "neurons",
+    "sha256": "c8ba3f5944f394ab57f667f1b7a2d1529f838210037b4c7b2a6ce8e662632a72"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 9,
+    "source": "PROOF.md",
+    "time": "2026-12-18T21:51:27Z",
+    "by": "runner-E006",
+    "unit": "neurons",
+    "note": "One pure input side suffices to force nine units at modulus five.",
+    "sha256": "fd0070206239fc831cf325ead62c3d4399ae50944def59606547ca4cb8698a44"
+   }
+  ]
+ },
+ "at_three": {
+  "versions": [
+   {
+    "value": 4,
+    "source": "PROOF.md",
+    "time": "2026-12-18T21:51:27Z",
+    "by": "runner-E006",
+    "unit": "neurons",
+    "sha256": "fd0070206239fc831cf325ead62c3d4399ae50944def59606547ca4cb8698a44"
+   }
+  ]
+ },
+ "at_seven": {
+  "versions": [
+   {
+    "value": 13,
+    "source": "PROOF.md",
+    "time": "2026-12-18T21:51:27Z",
+    "by": "runner-E006",
+    "unit": "neurons",
+    "sha256": "fd0070206239fc831cf325ead62c3d4399ae50944def59606547ca4cb8698a44"
+   }
+  ]
+ },
+ "at_nine": {
+  "versions": [
+   {
+    "value": 16,
+    "source": "PROOF.md",
+    "time": "2026-12-18T21:51:27Z",
+    "by": "runner-E006",
+    "unit": "neurons",
+    "sha256": "fd0070206239fc831cf325ead62c3d4399ae50944def59606547ca4cb8698a44"
+   }
+  ]
+ },
+ "fixed_saving": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PROOF.md",
+    "time": "2026-12-18T21:51:27Z",
+    "by": "runner-E006",
+    "unit": "neuron",
+    "note": "A fixed frequency pair saves one unit when three divides the modulus.",
+    "sha256": "fd0070206239fc831cf325ead62c3d4399ae50944def59606547ca4cb8698a44"
+   }
+  ]
+ }
+}

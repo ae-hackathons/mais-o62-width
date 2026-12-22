@@ -1,0 +1,305 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:06:58Z",
+    "by": "runner-E021",
+    "unit": "maximum saving per connected component",
+    "before_registration": true
+   },
+   {
+    "value": 1,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:07:57Z",
+    "by": "runner-E021",
+    "unit": "maximum saving per connected component",
+    "note": "Sourced after successful registration. Same prediction as before the narrative merge.",
+    "sha256": "f1bd38a6d5ca1931b9f230d20b209ea99c43656d5eef3931c48c4e8b2e9ead38"
+   }
+  ]
+ },
+ "predicted_slope": {
+  "versions": [
+   {
+    "value": 3.5,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:06:58Z",
+    "by": "runner-E021",
+    "unit": "neurons per pair in the leading lower bound",
+    "before_registration": true
+   },
+   {
+    "value": 3.5,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:07:57Z",
+    "by": "runner-E021",
+    "unit": "neurons per pair in the leading lower bound",
+    "note": "Sourced after successful registration. Same prediction as before the narrative merge.",
+    "sha256": "f1bd38a6d5ca1931b9f230d20b209ea99c43656d5eef3931c48c4e8b2e9ead38"
+   }
+  ]
+ },
+ "predicted_bonus": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:06:58Z",
+    "by": "runner-E021",
+    "unit": "extra neuron under the even-m hypothesis",
+    "before_registration": true
+   },
+   {
+    "value": 1,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:07:57Z",
+    "by": "runner-E021",
+    "unit": "extra neuron under the even-m hypothesis",
+    "note": "Sourced after successful registration. Same prediction as before the narrative merge.",
+    "sha256": "f1bd38a6d5ca1931b9f230d20b209ea99c43656d5eef3931c48c4e8b2e9ead38"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:57Z",
+    "by": "runner-E021",
+    "unit": "maximum saving per connected component",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ },
+ "slope": {
+  "versions": [
+   {
+    "value": 3.5,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:57Z",
+    "by": "runner-E021",
+    "unit": "neurons per pair in the leading lower bound",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ },
+ "bonus": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:57Z",
+    "by": "runner-E021",
+    "unit": "extra neuron under the even-m hypothesis",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ },
+ "lower_3": {
+  "versions": [
+   {
+    "value": 4,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:57Z",
+    "by": "runner-E021",
+    "unit": "neurons at least",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ },
+ "upper_3": {
+  "versions": [
+   {
+    "value": 4,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:57Z",
+    "by": "runner-E021",
+    "unit": "neurons at most",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ },
+ "lower_5": {
+  "versions": [
+   {
+    "value": 8,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:57Z",
+    "by": "runner-E021",
+    "unit": "neurons at least",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ },
+ "upper_5": {
+  "versions": [
+   {
+    "value": 8,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:58Z",
+    "by": "runner-E021",
+    "unit": "neurons at most",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ },
+ "lower_7": {
+  "versions": [
+   {
+    "value": 12,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:58Z",
+    "by": "runner-E021",
+    "unit": "neurons at least",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ },
+ "upper_7": {
+  "versions": [
+   {
+    "value": 13,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:58Z",
+    "by": "runner-E021",
+    "unit": "neurons at most",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ },
+ "lower_9": {
+  "versions": [
+   {
+    "value": 15,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:58Z",
+    "by": "runner-E021",
+    "unit": "neurons at least",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ },
+ "upper_9": {
+  "versions": [
+   {
+    "value": 16,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:58Z",
+    "by": "runner-E021",
+    "unit": "neurons at most",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ },
+ "lower_11": {
+  "versions": [
+   {
+    "value": 19,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:58Z",
+    "by": "runner-E021",
+    "unit": "neurons at least",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ },
+ "upper_11": {
+  "versions": [
+   {
+    "value": 21,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:58Z",
+    "by": "runner-E021",
+    "unit": "neurons at most",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ },
+ "lower_13": {
+  "versions": [
+   {
+    "value": 23,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:58Z",
+    "by": "runner-E021",
+    "unit": "neurons at least",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ },
+ "upper_13": {
+  "versions": [
+   {
+    "value": 25,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:58Z",
+    "by": "runner-E021",
+    "unit": "neurons at most",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ },
+ "lower_15": {
+  "versions": [
+   {
+    "value": 25,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:58Z",
+    "by": "runner-E021",
+    "unit": "neurons at least",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ },
+ "upper_15": {
+  "versions": [
+   {
+    "value": 27,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:58Z",
+    "by": "runner-E021",
+    "unit": "neurons at most",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ },
+ "lower_25": {
+  "versions": [
+   {
+    "value": 43,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:58Z",
+    "by": "runner-E021",
+    "unit": "neurons at least",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ },
+ "upper_25": {
+  "versions": [
+   {
+    "value": 48,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:58Z",
+    "by": "runner-E021",
+    "unit": "neurons at most",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ },
+ "base_13": {
+  "versions": [
+   {
+    "value": 22,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:09:58Z",
+    "by": "runner-E021",
+    "unit": "neurons before extra case",
+    "sha256": "d75db71bc3b409c1cb97bcd309ad1eaa54b0588342318e7c8cfd0cbc0c53e077"
+   }
+  ]
+ }
+}

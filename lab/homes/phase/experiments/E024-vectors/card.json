@@ -1,0 +1,196 @@
+{
+ "schema": 2,
+ "id": "E024",
+ "home": "phase",
+ "slug": "vectors",
+ "title": "Do optimal adders over vectors modulo five split by character line?",
+ "template": "theory",
+ "narrative": "N01",
+ "secondary": [],
+ "serves": [
+  "N01.C6",
+  "N01.C7"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "The component count may be tight when all doubling orbits are swaps. An equality analysis might force one seven-row circuit per order-five character line, with three simultaneous mixers apiece.",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "All four predictions passed paper review. Groups of order 25 separate at 43 versus at least 45.",
+ "next": "E025 checks the construction in Lean across dimensions. The vector lower bound still needs separate formal verification.",
+ "question": "Must optimal vector adders modulo five split after projection into seven rows per line, with at least three simultaneous mixers there? Is that count attained?",
+ "why": "There is an exact local solution at five. A global lower bound must allow the network to combine characters from different coordinates or lines.",
+ "design": "Audit the exploratory extension of the E021 component count to vector inputs. Analyze equality with dependent rows, interaction-zero corrections and every projection. Recover a local adder on each line and test the inherited sharp count with an explicit matching construction.",
+ "kill": "A counterexample at smaller width or a minimum solution violating a proposed restriction refutes that prediction. Any unproved reduction leaves the corresponding claim inconclusive.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E024",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "For positive integer r use G=(Z/5)^r with componentwise addition, q=(5^r−1)/4 dual lines. Each neuron squares a sum of two arbitrary real lookup tables on G and contributes a real output vector.",
+  "assumptions": "No output bias. Exact one-hot targets on G for all pairs. An active neuron has nonzero original readout. A table mixes when it uses at least two nonconstant conjugate character pairs. Offsets permitted.",
+  "prediction": "Minimum width 1+7q, sharp simultaneous-mixing count 3q there. Any nonzero-sum column projection of an optimum splits into q seven-row groups by line. One-sided purity costs 1+8q.",
+  "data_for_check": "A complete paper proof with independent review. Compare dimensions one, two and three, distinguish the cyclic group of order twenty-five, and test failure after deleting the common constant."
+ },
+ "answers": {
+  "track": "Interpretability and exact quadratic representation, a vector-group follow-up to MAIS-O62.",
+  "novel": "Earlier local work gave an upper bound inside a family. This asks for a global minimum and a necessary mixing count. Priority unassessed.",
+  "demo": "Compare twenty-five input symbols under two addition laws. In the vector group, group the characters by lines and count the mixers in each."
+ },
+ "plain": {
+  "one_line": "Test exact width and the sharp number of neurons mixing both inputs for vectors over the five-element field.",
+  "findings": [
+   "Vector addition modulo five needs seven neurons per character line plus one. At least three per line mix both inputs. The example attains the count. A pure side costs one extra neuron per line."
+  ],
+  "running": [],
+  "limits": [
+   "Paper proof for vectors. Scalar Lean checks. The exact cyclic width at size twenty-five remains open."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "For every r≥1 the exact two-input one-hot adder on (Z/5)^r has minimum real quadratic width 1+7q with q=(5^r−1)/4.",
+   "claim": "N01.C6",
+   "prior": 0.94,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Minimum equals 1+7q",
+   "qualifier": "Paper proof for every positive dimension",
+   "evidence": [
+    "observed",
+    "vector_width"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T23:28:25Z",
+   "registered_at": "2026-12-18T23:22:48Z",
+   "post_hoc": false
+  },
+  {
+   "id": "H2",
+   "statement": "At that minimum the least number of active neurons whose two input tables both mix is 3q.",
+   "claim": "N01.C7",
+   "prior": 0.86,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Minimum simultaneous mixer count equals 3q",
+   "qualifier": "At optimum, paper proof using scalar Lean",
+   "evidence": [
+    "observed_mix",
+    "vector_mix"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T23:28:25Z",
+   "registered_at": "2026-12-18T23:22:48Z",
+   "post_hoc": false
+  },
+  {
+   "id": "H3",
+   "statement": "After every nonzero-sum column elimination, the remaining neurons of an optimum split into q groups of seven with centered inputs and projected outputs supported within the same character line per group.",
+   "claim": "",
+   "prior": 0.84,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Seven independent rows per dual line",
+   "qualifier": "Every qualifying elimination, paper proof",
+   "evidence": [
+    "independent"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T23:28:25Z",
+   "registered_at": "2026-12-18T23:22:48Z",
+   "post_hoc": false
+  },
+  {
+   "id": "H4",
+   "statement": "Requiring pure active tables on either one fixed input side raises the minimum to 1+8q.",
+   "claim": "",
+   "prior": 0.89,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Either pure side costs 1+8q",
+   "qualifier": "Paper transfer of swap cancellation proof",
+   "evidence": [
+    "observed_pure"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T23:28:25Z",
+   "registered_at": "2026-12-18T23:22:48Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "Record all four predictions, the input convention and the comparison controls.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Test exact width, attainable minimum mixing count, separation after every qualifying elimination and one-sided purity. Three dimensions and cyclic comparison fixed.",
+   "at": "2026-12-18T23:22:48Z",
+   "started": "2026-12-18T23:22:48Z"
+  },
+  {
+   "step": 1,
+   "question": "Does equality force an actual separation of the projected neurons, and do all counts and controls follow?",
+   "cost": "varies",
+   "go": "Confirm each statement only with a full proof, matching controls and independent review. Judge the lower bound separately from the structural conclusions.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "V053 verified the width count, actual projection argument, pure-side cost, sharp count, three dimensions and separate cyclic and ablation controls.",
+   "at": "2026-12-18T23:28:25Z",
+   "started": "2026-12-18T23:22:48Z"
+  }
+ ],
+ "validity": {
+  "extra:controls": {
+   "result": "pass",
+   "note": "At dimensions 1, 2 and 3 recover 8, 43 and 218. Deleting the displayed shared constant shifts output zero by −1/N for every pair. Cyclic order 25 needs at least 45.",
+   "at": "2026-12-18T23:26:42Z"
+  },
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "Arbitrary full-vector tables, activity, offsets, exact output, positive dimension and paid bias specified.",
+   "at": "2026-12-18T23:26:42Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T23:20:57Z",
+ "registered": "2026-12-18T23:22:48Z",
+ "done_at": "2026-12-18T23:28:25Z",
+ "sessions": [],
+ "reached": "done"
+}

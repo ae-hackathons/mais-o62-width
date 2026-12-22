@@ -1,0 +1,34 @@
+{
+ "n_sources": {
+  "versions": [
+   {
+    "value": 4,
+    "source": "README.md",
+    "time": "2026-12-18T21:08:40Z",
+    "by": "scout-E001",
+    "unit": "records",
+    "sha256": "64d8120e2e745d026174329e9ba0a88a7d8dab00fcc6119148e604db9433dea4"
+   },
+   {
+    "value": 4,
+    "source": "README.md",
+    "time": "2026-12-18T21:40:44Z",
+    "by": "runner-E001",
+    "unit": "records",
+    "note": "The current README points to the four records in SCOUT.md. Rechecked the count and updated the source digest after prose changes. This is the same retrospective audit.",
+    "sha256": "f3d246682d79fc79ca8a5bd47deb4d2bb4a64c0acb60d34e7cf5f002fe0ef530"
+   }
+  ]
+ },
+ "candidates": {
+  "versions": [
+   {
+    "value": 12,
+    "source": "https://github.com/Math-for-AI-Safety/MAIS/tree/f5f8b929714a117397be5d38b2777107733b8e3f/open-problems/O62/code/solutions",
+    "time": "2026-12-18T21:08:40Z",
+    "by": "scout-E001",
+    "unit": "candidates"
+   }
+  ]
+ }
+}

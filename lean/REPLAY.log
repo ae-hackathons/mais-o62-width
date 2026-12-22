@@ -1,0 +1,168 @@
+Replay of the O62Width Lean results
+date: 2026-12-22T14:37Z
+toolchain: leanprover/lean4:v4.33.0   Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+dependencies (lake-manifest.json):
+   mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+   MAIS a06426c21b532baa8c0fbd8978fb888a3a1ac759
+   plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+   LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+   importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+   proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+   aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+   Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+   batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+   Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+dependency sources modified: 0 files
+
+line counts:
+       752 O62Width/Component.lean
+       783 O62Width/Core.lean
+       168 O62Width/Cycles.lean
+        29 O62Width/Defs.lean
+        69 O62Width/ErrorRank.lean
+       166 O62Width/Leak.lean
+        29 O62Width/Main.lean
+        29 O62Width/Minor.lean
+       165 O62Width/Reduce.lean
+       146 O62Width/Upper.lean
+      2336 total
+  Owen (vendored, see Owen/README.md): 2420 lines
+
+lines using sorry/admit/axiom/native_decide in .lean files (docstrings saying "no native_decide" excluded): 0
+
+$ rm -rf .lake/build && lake build O62Width
+⚠ [8710/8738] Replayed MAIS.O62.O62Upper
+warning: MAIS/O62/O62Upper.lean:163:10: This simp argument is unused:
+  ZMod.natCast_zmod_val
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MAIS/O62/O62Upper.lean:256:15: This simp argument is unused:
+  map_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [a]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MAIS/O62/O62Upper.lean:401:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: MAIS/O62/O62Upper.lean:415:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: MAIS/O62/O62Upper.lean:508:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: MAIS/O62/O62Upper.lean:540:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: MAIS/O62/O62Upper.lean:541:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: MAIS/O62/O62Upper.lean:642:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: MAIS/O62/O62Upper.lean:643:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: MAIS/O62/O62Upper.lean:644:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: MAIS/O62/O62Upper.lean:830:39: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: MAIS/O62/O62Upper.lean:830:39: Unused tactic linter: `norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [8711/8738] Built O62Width.Defs (29s)
+✔ [8712/8738] Built Philos.MAIS.O62Width12Intervals (29s)
+✔ [8713/8738] Built O62Width.Minor (29s)
+✔ [8714/8738] Built O62Width.Cycles (30s)
+✔ [8715/8738] Built O62Width.ErrorRank (30s)
+✔ [8716/8738] Built Philos.MAIS.O62.EulerJacobi (30s)
+✔ [8717/8738] Built O62Width.Leak (30s)
+✔ [8718/8738] Built O62Width.Reduce (4.1s)
+✔ [8719/8738] Built Philos.MAIS.O62.PackedPoly (33s)
+✔ [8720/8738] Built O62Width.Component (4.8s)
+⚠ [8721/8738] Built O62Width.Core (3.0s)
+warning: O62Width/Core.lean:768:57: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8722/8738] Built Philos.MAIS.O62Width12Data (7.0s)
+✔ [8723/8738] Built O62Width.Main (3.0s)
+✔ [8724/8738] Built Philos.MAIS.O62Width12Formula (2.0s)
+✔ [8725/8738] Built Philos.MAIS.O62Width12CheckE (8.7s)
+✔ [8726/8738] Built Philos.MAIS.O62Width12Check1 (27s)
+✔ [8727/8738] Built Philos.MAIS.O62Width12Check6 (27s)
+✔ [8728/8738] Built Philos.MAIS.O62Width12Check0 (27s)
+✔ [8729/8738] Built Philos.MAIS.O62Width12Check2 (27s)
+✔ [8730/8738] Built Philos.MAIS.O62Width12Check3 (27s)
+✔ [8731/8738] Built Philos.MAIS.O62Width12Check4 (27s)
+✔ [8732/8738] Built Philos.MAIS.O62Width12Check5 (27s)
+✔ [8733/8738] Built Philos.MAIS.O62Width12Sound (4.5s)
+✔ [8734/8738] Built Philos.MAIS.O62Width12Roots (5.2s)
+✔ [8735/8738] Built Philos.MAIS.O62Width12 (4.5s)
+✔ [8736/8738] Built O62Width.Upper (4.5s)
+✔ [8737/8738] Built O62Width (3.8s)
+Build completed successfully (8738 jobs).
+build seconds: 102
+
+$ lake env lean AxiomsCheck.lean
+O62Width.width_lower : ∀ (p : ℕ),
+  3 ≤ p →
+    Odd p →
+      ∀ (H : ℕ) (x y : Fin H → ZMod p → ℝ) (V : ZMod p → Fin H → ℝ),
+        MAIS.O62.LowerBound.IsExactFitP p H x y V →
+          1 + 4 * ((p - 1) / 2) ≤ H + ((p - 1) / 2 + if 3 ∣ p then 1 else 0) / 2
+O62Width.width_upper : ∀ (p : ℕ),
+  3 ≤ p → Odd p → ∃ x y V, MAIS.O62.LowerBound.IsExactFitP p (2 * p - 1 - O62Width.savings p) x y V
+def MAIS.O62.LowerBound.IsExactFitP : (p H : ℕ) →
+  (Fin H → ZMod p → ℝ) → (Fin H → ZMod p → ℝ) → (ZMod p → Fin H → ℝ) → Prop :=
+fun p H x y V => ∀ (a b c : ZMod p), ∑ j, V c j * (x j a + y j b) ^ 2 = if a + b = c then 1 else 0
+'O62Width.width_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O62Width.width_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

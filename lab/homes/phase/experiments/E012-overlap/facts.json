@@ -1,0 +1,76 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PREREG.json",
+    "time": "2026-12-18T22:22:54Z",
+    "by": "runner-E012",
+    "unit": "fits",
+    "sha256": "3f569beca5b5ee7d0e5868aa44c1b5300cb1d1364fa3a1ea683f1cd626370642"
+   }
+  ]
+ },
+ "predicted_count": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PREREG.json",
+    "time": "2026-12-18T22:22:54Z",
+    "by": "runner-E012",
+    "unit": "neurons",
+    "sha256": "3f569beca5b5ee7d0e5868aa44c1b5300cb1d1364fa3a1ea683f1cd626370642"
+   }
+  ]
+ },
+ "observed_count": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "CountWitness.lean",
+    "time": "2026-12-18T22:26:02Z",
+    "by": "runner-E012",
+    "unit": "neurons",
+    "sha256": "3735ca07dc207a7d222d843826817662557f83701c4a593f811465a0647a5b09"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "Overlap.lean",
+    "time": "2026-12-18T22:29:10Z",
+    "by": "runner-E012",
+    "unit": "fits",
+    "note": "Common count of one or two only.",
+    "sha256": "8d5894995d18208a2c84d606959976e0b2576358c24b250fd4436ada2f829d8d"
+   }
+  ]
+ },
+ "span_rank": {
+  "versions": [
+   {
+    "value": 7,
+    "source": "JointRank.lean",
+    "time": "2026-12-18T22:29:10Z",
+    "by": "runner-E012",
+    "unit": "dimensions",
+    "sha256": "fa6c42474ca75f42810371306c3c470c5fc41ce6684bb7b9552fa01137a126f0"
+   }
+  ]
+ },
+ "conditional_min": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "Overlap.lean",
+    "time": "2026-12-18T22:29:10Z",
+    "by": "runner-E012",
+    "unit": "neurons",
+    "note": "Under nonempty overlap only.",
+    "sha256": "8d5894995d18208a2c84d606959976e0b2576358c24b250fd4436ada2f829d8d"
+   }
+  ]
+ }
+}

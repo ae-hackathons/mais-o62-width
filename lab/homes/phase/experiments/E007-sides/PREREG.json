@@ -1,0 +1,37 @@
+{
+ "registered_at": "2026-12-18T21:49:22Z",
+ "by": "runner-E007",
+ "question": "Must an exact width-eight network mix frequencies on each input side at modulus five?",
+ "kill": "An exact one-sided pure width-eight solution refutes the statement. Any assumed rank or Fourier hypothesis at the endpoint, unhandled units or failure to compile leaves verification incomplete.",
+ "design": "Check arbitrary real weights and single-frequency tables on the left, allowing the right side to vary freely. Derive the Fourier equations, kernel projections and contradiction in Lean, then exchange the inputs. Replay an unrestricted eight-unit fit and a pure nine-unit fit to test the boundary.",
+ "design_fields": {
+  "model": "Real vector-weighted sums of eight squared lookup sums on Fin 5 with one-hot targets. No free output bias.",
+  "assumptions": "A pure table is in the real span of a constant and either algebraic Fourier pair from E002. Include offsets, zero weights and one-sided units. Opposite side unrestricted.",
+  "prediction": "Zero exact width-eight fits with one side entirely pure. Width nine admits a fit with every neuron pure.",
+  "data_for_check": "Lean theorem types and axiom reports. E002 at eight and a pure nine-unit construction. A critic verifies that no coefficient hypotheses remain."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "A pair of exact endpoint statements, including the unrestricted opposite side."
+  },
+  {
+   "step": 1,
+   "question": "Do Lean and independent replay certify both endpoints under the intended quantifiers?",
+   "go": "Both boundary fits and the unrestricted implication checked using only standard axioms, without warnings."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Lean certifies zero width-eight exact fits at five with all tables pure on either side, and certifies a fully single-frequency width-nine fit.",
+   "claim": "N01.C3",
+   "prior": 0.79,
+   "sense": "supports",
+   "registered_at": "2026-12-18T21:49:22Z"
+  }
+ ],
+ "amendments": []
+}

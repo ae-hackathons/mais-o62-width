@@ -1,0 +1,134 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 7,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:22:48Z",
+    "by": "runner-E024",
+    "unit": "rows per line besides one shared constant",
+    "sha256": "26a06cd1788cef11df89156cb25dd11221c3825c44427a52c931f9f46a1df886"
+   }
+  ]
+ },
+ "predicted_mix": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:22:48Z",
+    "by": "runner-E024",
+    "unit": "minimum simultaneous mixers per line",
+    "sha256": "26a06cd1788cef11df89156cb25dd11221c3825c44427a52c931f9f46a1df886"
+   }
+  ]
+ },
+ "predicted_pure": {
+  "versions": [
+   {
+    "value": 8,
+    "source": "PREREG.json",
+    "time": "2026-12-18T23:22:48Z",
+    "by": "runner-E024",
+    "unit": "pure-side rows per line besides one shared constant",
+    "sha256": "26a06cd1788cef11df89156cb25dd11221c3825c44427a52c931f9f46a1df886"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 7,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:26:41Z",
+    "by": "runner-E024",
+    "unit": "rows per line beyond one global unit in the minimum width",
+    "sha256": "591ec57784f0f95d184cf581d9316c97574f83d652a32541fa69f1f0f32cdff4"
+   }
+  ]
+ },
+ "observed_mix": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:26:41Z",
+    "by": "runner-E024",
+    "unit": "minimum simultaneous mixers per line at optimal width",
+    "sha256": "591ec57784f0f95d184cf581d9316c97574f83d652a32541fa69f1f0f32cdff4"
+   }
+  ]
+ },
+ "observed_pure": {
+  "versions": [
+   {
+    "value": 8,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:26:41Z",
+    "by": "runner-E024",
+    "unit": "pure-side rows per line beyond one global unit",
+    "sha256": "591ec57784f0f95d184cf581d9316c97574f83d652a32541fa69f1f0f32cdff4"
+   }
+  ]
+ },
+ "independent": {
+  "versions": [
+   {
+    "value": 7,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:26:41Z",
+    "by": "runner-E024",
+    "unit": "independent projected interaction tensors per line at equality",
+    "sha256": "591ec57784f0f95d184cf581d9316c97574f83d652a32541fa69f1f0f32cdff4"
+   }
+  ]
+ },
+ "vector_width": {
+  "versions": [
+   {
+    "value": 43,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:26:41Z",
+    "by": "runner-E024",
+    "unit": "minimum neurons for two coordinates modulo five",
+    "sha256": "591ec57784f0f95d184cf581d9316c97574f83d652a32541fa69f1f0f32cdff4"
+   }
+  ]
+ },
+ "vector_mix": {
+  "versions": [
+   {
+    "value": 18,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:26:41Z",
+    "by": "runner-E024",
+    "unit": "least simultaneous mixers at width 43 for two coordinates",
+    "sha256": "591ec57784f0f95d184cf581d9316c97574f83d652a32541fa69f1f0f32cdff4"
+   }
+  ]
+ },
+ "residual": {
+  "versions": [
+   {
+    "value": -0.04,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:26:41Z",
+    "by": "runner-E024",
+    "unit": "coordinate zero shift on all input pairs at size 25",
+    "sha256": "591ec57784f0f95d184cf581d9316c97574f83d652a32541fa69f1f0f32cdff4"
+   }
+  ]
+ },
+ "cyclic_lower": {
+  "versions": [
+   {
+    "value": 45,
+    "source": "PROOF.md",
+    "time": "2026-12-18T23:26:42Z",
+    "by": "runner-E024",
+    "unit": "lower bound for the cyclic minimum at size 25",
+    "sha256": "591ec57784f0f95d184cf581d9316c97574f83d652a32541fa69f1f0f32cdff4"
+   }
+  ]
+ }
+}

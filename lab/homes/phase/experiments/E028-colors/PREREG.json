@@ -1,0 +1,61 @@
+{
+ "registered_at": "2026-12-21T12:35:07Z",
+ "by": "runner-E028",
+ "question": "Does a three-color argument improve the bound for all odd orders and make it sharp for vectors over seven elements?",
+ "kill": "A valid counterexample refutes the corresponding bound. A missing reduction, degree argument, real construction or support hypothesis leaves that conclusion inconclusive.",
+ "design": "Audit the proposed coloring of the E023 marker matrix using directed Brooks and signed label relations. Transfer the lower estimate to odd abelian groups and lift paid constant constructions using disjoint character subgroups. Check low orders, a forbidden rank-one example and all dimensions over seven elements.",
+ "design_fields": {
+  "model": "Exact one-hot group addition, real lookup tables on whole inputs, squared sums with linear readout, no free bias.",
+  "assumptions": "Finite abelian group of odd order 2m+1. Count subgroups of orders 3,5,7 in the dual by f,g,h. Set d=m−f−2g and U=1+4m−f−g. Use E021–E023, directed Brooks, and the external witness audited in E027.",
+  "prediction": "Marked minor rank at least one third of its size, U−floor(d/3) ≤ H ≤ U−h and exact width 1+11(7^r−1)/6 for vectors over seven elements.",
+  "data_for_check": "Paper audit of a proposed argument with independent review. Check the all-ones order-four matrix and groups of orders 3, 5, 7, 9, 15, 23, 25, 49 and 343. Compare cyclic and vector cases."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "Record the rank fraction, cyclic and vector predictions before the full audit."
+  },
+  {
+   "step": 1,
+   "question": "Can degree, signed-label and lifting arguments prove these bounds?",
+   "go": "Require a complete paper proof and independent audit, including the controls and a check of E027 before relying on the external witness."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "For the E023 selected scalar minor on any odd abelian group, rank is at least one third of its size.",
+   "claim": "",
+   "prior": 0.91,
+   "sense": "supports",
+   "registered_at": "2026-12-21T12:35:07Z"
+  },
+  {
+   "id": "H2",
+   "statement": "For odd cyclic p, H is at least U−floor(d/3), implying the lower estimate in C8.",
+   "claim": "N03.C8",
+   "prior": 0.88,
+   "sense": "supports",
+   "registered_at": "2026-12-21T12:35:07Z"
+  },
+  {
+   "id": "H3",
+   "statement": "For every finite abelian group of odd order, U−floor(d/3) ≤ H ≤ U−h with f,g,h counting dual subgroups of orders three, five and seven.",
+   "claim": "",
+   "prior": 0.82,
+   "sense": "supports",
+   "registered_at": "2026-12-21T12:35:07Z"
+  },
+  {
+   "id": "H4",
+   "statement": "For every positive dimension r, vector addition over seven elements needs exactly 1+11(7^r−1)/6 real quadratic neurons.",
+   "claim": "",
+   "prior": 0.84,
+   "sense": "supports",
+   "registered_at": "2026-12-21T12:35:07Z"
+  }
+ ],
+ "amendments": []
+}

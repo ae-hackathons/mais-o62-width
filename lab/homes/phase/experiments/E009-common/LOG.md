@@ -1,0 +1,27 @@
+# E009 log
+
+Append-only. One line per event, written by `lab.py log`.
+
+- 2026-12-18 22:03Z · Hunch · Hunch: Does a three-dimensional readout kernel exclude disjoint sets of mixed left and right neurons? [by director-phase]
+- 2026-12-18 22:05Z · Registered · H1 registered with priors 0.81. Kill: A width-eight fit with disjoint sets of mixed input tables refutes the claim. A missing case or an unproved rank assertion makes the proof incomplete. [by runner-E009]
+- 2026-12-18 22:05Z · Launch · step 0 started: Derive the prediction [by runner-E009]
+- 2026-12-18 22:05Z · Fact · E009:predicted = 0 · source PREREG.json [by runner-E009]
+- 2026-12-18 22:05Z · Step · step 0 pass: The negation requires each neuron to have at least one pure table, allowing that choice to change between neurons. Check E002 at eight and E007 at nine. [by runner-E009]
+- 2026-12-18 22:05Z · Launch · step 1 started: Does the disjointness assumption force a contradiction under every support pattern? [by runner-E009]
+- 2026-12-18 22:06Z · Fact · E009:observed = 0 · source PROOF.md [by runner-E009]
+- 2026-12-18 22:06Z · Fact · E009:guaranteed = 1 · source PROOF.md [by runner-E009]
+- 2026-12-18 22:06Z · Fact · E009:example_eight = 3 · source PROOF.md [by runner-E009]
+- 2026-12-18 22:06Z · Fact · E009:example_nine = 0 · source PROOF.md [by runner-E009]
+- 2026-12-18 22:06Z · Fact · E009:restricted_rank = 2 · source PROOF.md [by runner-E009]
+- 2026-12-18 22:06Z · Note · validity assumptions_stated pass: Real Fourier expansion with arbitrary offsets and separate input tables. E005 excludes zero or proportional activations. The proof assumes no common index and derives a contradiction. [by runner-E009]
+- 2026-12-18 22:06Z · Note · validity extra:controls pass: The three mixed units in E002 each combine both pairs on both sides. E007 nine uses a single pair per unit and a paid constant. [by runner-E009]
+- 2026-12-18 22:06Z · Note · validity extra:support pass: Both off-diagonal orders and signs are included. Restricted kernel images and supported vectors are separated. Mismatched and constant-side rows are treated explicitly. [by runner-E009]
+- 2026-12-18 22:06Z · Step · step 1 pass: Two kernel bases force three rows in each matching block. The remaining two squares would be constant and mergeable. Readout rank and the cubic are used under explicit hypotheses. [by runner-E009]
+- 2026-12-18 22:08Z · Fact · E009:observed = 0 · source PROOF.md [by runner-E009]
+- 2026-12-18 22:08Z · Fact · E009:guaranteed = 1 · source PROOF.md [by runner-E009]
+- 2026-12-18 22:08Z · Fact · E009:example_eight = 3 · source PROOF.md [by runner-E009]
+- 2026-12-18 22:08Z · Fact · E009:example_nine = 0 · source PROOF.md [by runner-E009]
+- 2026-12-18 22:08Z · Fact · E009:restricted_rank = 2 · source PROOF.md [by runner-E009]
+- 2026-12-18 22:08Z · Result · H1 holds (One common witness is guaranteed) · Paper theorem. Count may be higher. ▸ N01.C4 [by runner-E009]
+- 2026-12-18 22:08Z · Result · Finding: Every exact eight-neuron adder at five has at least one active neuron whose two input tables each mix both frequencies. The displayed solution has three. [by runner-E009]
+- 2026-12-18 22:08Z · Done · GO: The common witness follows on paper. Independent review V020 checked the contradiction and exact controls. E007 verifies the weaker separate-witness theorem in Lean. [by runner-E009]

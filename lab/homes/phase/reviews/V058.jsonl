@@ -1,0 +1,2 @@
+{"id": "V058", "target": "E026", "kind": "result", "time": "2026-12-21T12:32:41Z", "by": "runner-E026"}
+{"close": {"verdict": "pass", "by": "critic-E026", "why": "With E024 as a paper premise, H1–H3 hold. Empty supports and both restricted ranks yield two perpendicular pure rows per pair with zero combined offsets. One kernel line supplies both tensor lists. Arbitrary eliminations force a unique positive constant square. E002, its lift and the sign control agree."}, "time": "2026-12-21T12:33:50Z"}

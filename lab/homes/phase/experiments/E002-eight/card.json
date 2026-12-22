@@ -1,0 +1,126 @@
+{
+ "schema": 2,
+ "id": "E002",
+ "home": "phase",
+ "slug": "eight",
+ "title": "Can eight neurons compute addition modulo five exactly?",
+ "template": "theory",
+ "narrative": "N01",
+ "secondary": [],
+ "serves": [],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "Lean checks all output coordinates and a destructive ablation.",
+ "next": "Compare against the seven-unit obstruction and audit the frequency support of the witness.",
+ "question": "Can eight neurons compute all one-hot sums modulo five?",
+ "why": "A shorter exact circuit tests the claim that the familiar Fourier implementation is necessary.",
+ "design": "Inspect public numerical candidates for algebraic structure and derive exact lookup tables. Check every output coordinate symbolically, including any offset, and verify a deliberate perturbation fails.",
+ "kill": "Any nonzero residual invalidates the proposed witness. Failure to construct one leaves existence open.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E002",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "MAIS-O62 at p=5 and H=8, with two real input tables per unit and a vector readout.",
+  "assumptions": "All residues, exact one-hot outputs, no external constant, real arithmetic. Public success at floating precision known before registration.",
+  "prediction": "Exactly zero mismatches in all 125 scalar equalities. At least one mismatch under a nontrivial destructive change.",
+  "data_for_check": "The complete addition table from the definition. Use Lean to check exact arithmetic, and independently inspect the connection to real weights."
+ },
+ "answers": {
+  "track": "Mathematical interpretability",
+  "novel": "The progress report supplies numerical evidence at eight. Check for intervening exact work before claiming priority.",
+  "demo": "Show the eight units, their spectra and every output check."
+ },
+ "plain": {
+  "one_line": "Turn numerical evidence into an exact width certificate.",
+  "findings": [
+   "Eight units produce exact one-hot sums. Three mixed squares cancel the doubled frequencies. Removing the constant column shifts output coordinate zero by one fifth for every input."
+  ],
+  "running": [],
+  "limits": [
+   "Existence alone says nothing about minimality, training, approximate classifiers or larger moduli."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "There exist eight real quadratic units giving zero mismatches across all 125 output coordinates.",
+   "claim": "N01.C1",
+   "prior": 0.92,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Zero mismatches",
+   "qualifier": "Lean over real weights",
+   "evidence": [
+    "observed"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T21:12:25Z",
+   "registered_at": "2026-12-18T21:06:44Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "a number or shape that data can check",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Three affine squares can generate two mixed corrections because doubling cycles between the two real Fourier planes.",
+   "at": "2026-12-18T21:08:39Z",
+   "started": "2026-12-18T21:06:44Z"
+  },
+  {
+   "step": 1,
+   "question": "Check it against data",
+   "cost": "varies",
+   "go": "the registered match criterion",
+   "approval": "",
+   "outcome": "pass",
+   "note": "The Lean kernel verifies the complete real witness and a failed ablation, with only standard axioms.",
+   "at": "2026-12-18T21:12:13Z",
+   "started": "2026-12-18T21:08:39Z"
+  }
+ ],
+ "validity": {
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "Real lookup tables indexed by Fin 5. Eight columns, no bias, exact one-hot outputs. Removing the first constant column shifts coordinate zero by one fifth.",
+   "at": "2026-12-18T21:12:13Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T21:06:00Z",
+ "registered": "2026-12-18T21:06:44Z",
+ "done_at": "2026-12-18T21:12:26Z",
+ "sessions": [],
+ "reached": "done"
+}

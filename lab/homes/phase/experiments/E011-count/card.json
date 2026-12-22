@@ -1,0 +1,142 @@
+{
+ "schema": 2,
+ "id": "E011",
+ "home": "phase",
+ "slug": "count",
+ "title": "How many neurons must mix both inputs at optimum?",
+ "template": "theory",
+ "narrative": "N01",
+ "secondary": [],
+ "serves": [
+  "N01.C5"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "Can the seven-dimensional span of the readout kernel and the intended harmonics fit on fewer than three common rows?",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "V024 checked the sharp lower bound and both controls independently. Preserve the distinction from the Lean result on separate witnesses.",
+ "next": "Seek formal verification of the common-row count, beginning with the rank and equality cases.",
+ "question": "Can fewer than three neurons simultaneously mix both tables in an exact width-eight adder modulo five?",
+ "why": "The known example uses three. E009 guarantees one. Closing this gap would make frequency mixing quantitatively testable.",
+ "design": "Audit the pre-existing rank sketch on paper. Split rows by which frequency products they carry, count the dimensions on each set and compare to the construction.",
+ "kill": "An exact fit with zero, one or two common mixed rows refutes the proposed minimum. Any omitted rank or support case leaves the audit incomplete.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E011",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "Exact width-eight real squared sums and arbitrary linear readout at five. No free bias. Count active neurons with both nonconstant frequency pairs in each input table.",
+  "assumptions": "Allow offsets, repeated and zero coefficients, mismatched pure rows and one-sided tables. E005 minimality can exclude inactive terms.",
+  "prediction": "Every width-eight fit has at least three common mixed neurons. Three is attained.",
+  "data_for_check": "Exact dimension bounds, including exclusive blocks of ranks one and two and rows without a match. E002 and E007 controls at eight and nine."
+ },
+ "answers": {
+  "track": "A quantitative interpretability theorem at the optimal width.",
+  "novel": "Prospective audit of an exploratory derivation. Improves the local common-index statement if true. No priority claim.",
+  "demo": "Compare the three common mixed units in the example with zero in the wider adder."
+ },
+ "plain": {
+  "one_line": "Count neurons whose two input tables both mix frequencies in every optimal fit.",
+  "findings": [
+   "Every optimal five-residue adder has at least three active neurons that mix both input tables. The eight-unit example achieves three, while the pure nine-unit example has none."
+  ],
+  "running": [],
+  "limits": [
+   "Paper result. The proof determines a minimum and leaves possible higher counts open."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "The minimum number of active neurons with both tables mixed in an exact real width-eight fit at five is three.",
+   "claim": "N01.C5",
+   "prior": 0.84,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Minimum three common mixed neurons",
+   "qualifier": "Paper argument at exact width eight",
+   "evidence": [
+    "observed",
+    "witness",
+    "at_nine",
+    "span_rank",
+    "exclusive_bound"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T22:19:43Z",
+   "registered_at": "2026-12-18T22:16:59Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "State the exact count and identify the independent target columns and kernel dimensions.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Count inputs with a common frequency pair product in both planes. The readout kills a three-dimensional kernel. Four desired columns are independent modulo it.",
+   "at": "2026-12-18T22:16:59Z",
+   "started": "2026-12-18T22:16:59Z"
+  },
+  {
+   "step": 1,
+   "question": "Can seven independent columns fit on the four row classes with fewer than three common rows?",
+   "cost": "varies",
+   "go": "Exclude each smaller count without genericity assumptions and verify both examples.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Under fewer than three common rows, zero makes two activation columns mergeable. One or two cannot supply seven independent columns. The eight-unit solution attains three.",
+   "at": "2026-12-18T22:18:16Z",
+   "started": "2026-12-18T22:16:59Z"
+  }
+ ],
+ "validity": {
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "Every active row included. Complete real Fourier coefficients and readout. Kernel images under coordinate restriction are distinguished from supported vectors.",
+   "at": "2026-12-18T22:18:16Z"
+  },
+  "extra:cases": {
+   "result": "pass",
+   "note": "Zero is rederived using the cubic. At one the rank budget is strict. At two equality forces a contradiction using an unmatched row.",
+   "at": "2026-12-18T22:18:16Z"
+  },
+  "extra:controls": {
+   "result": "pass",
+   "note": "E002 has one constant, four pure and three common mixed units. E007 has one constant and eight other pure units.",
+   "at": "2026-12-18T22:18:16Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T22:10:30Z",
+ "registered": "2026-12-18T22:16:59Z",
+ "done_at": "2026-12-18T22:19:44Z",
+ "sessions": [],
+ "reached": "done"
+}

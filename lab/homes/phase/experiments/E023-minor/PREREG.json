@@ -1,0 +1,53 @@
+{
+ "registered_at": "2026-12-18T23:18:39Z",
+ "by": "runner-E023",
+ "question": "Can the disjointness of component input labels improve the rank estimate from one fifth to one quarter, and prevent equality when no short cycles remain?",
+ "kill": "A smaller rank for an eligible marker matrix or an exact fit below the stated thresholds refutes that prediction. A gap or failed control gives an inconclusive result for the affected case.",
+ "design": "Audit a retrospective triangular-minor count after the E022 projection. Select a scalar entry from each surviving marker and average over index orders. Test possible equality by examining the four-element supports, including signed additive coincidences and exceptional cycles.",
+ "design_fields": {
+  "model": "Odd p=2m+1 at least three. Exact real quadratic one-hot network with arbitrary tables and no free output bias. Let f,g indicate divisibility by three and five, and d=m−f−2g.",
+  "assumptions": "Use E021 basis components, E022 eligible markers and projection. For each surviving marker select any nonzero real entry of its component at that marker, using the corresponding output row and marginal column together.",
+  "prediction": "Rank at least one quarter of surviving markers. Unrestricted width at least 1+4m−floor((3m+5f+2g)/8). Add one more if d is a positive multiple of eight.",
+  "data_for_check": "A proof for each threshold, independent review, unrestricted matrix control with blocks of ones, comparison with E022 and E015 at 3,5,7,9,11,13,15,17,25,31 and 33."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "Record the quarter, width formula and extra-unit condition separately before proof audit."
+  },
+  {
+   "step": 1,
+   "question": "Does the rank estimate imply the floor bound, and can the proposed exceptional equality be ruled out?",
+   "go": "Require complete proof and independent review of each claim. Check the block-of-ones control, small moduli and E022 comparison."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "The scalar matrix selected after the singleton projection has real rank at least one quarter of the surviving marker count.",
+   "claim": "",
+   "prior": 0.94,
+   "sense": "supports",
+   "registered_at": "2026-12-18T23:18:39Z"
+  },
+  {
+   "id": "H2",
+   "statement": "For every odd p=2m+1 from three, unrestricted width is at least 1+4m−floor((3m+5f+2g)/8), with f,g indicating divisibility by three and five.",
+   "claim": "N03.C8",
+   "prior": 0.9,
+   "sense": "supports",
+   "registered_at": "2026-12-18T23:18:39Z"
+  },
+  {
+   "id": "H3",
+   "statement": "When m−f−2g is a positive multiple of eight, the width bound in H2 increases by at least one.",
+   "claim": "",
+   "prior": 0.76,
+   "sense": "supports",
+   "registered_at": "2026-12-18T23:18:39Z"
+  }
+ ],
+ "amendments": []
+}

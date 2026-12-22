@@ -1,0 +1,5 @@
+mode=none p=13 a=1 b=5 q=[] sides=LR trials=4 seed=5 time=3s  genuine=4  min res=3.90e-15
+  res=3.9e-15 |V|=6.7e-01 smin=3.2e-01 supp a/b/ov=3/4/0 min|y|=5.5e-21 min|v|=8.4e-16 #y0=3 #v0=3 sameZ=True facts: c-rank ratio 8.7e-01, unmatched 1.7e-15, yY0 ratio 1.3e-15, C@yY0 1.5e-15
+  res=4.1e-15 |V|=6.7e-01 smin=7.9e-01 supp a/b/ov=4/3/0 min|y|=6.8e-21 min|v|=1.1e-16 #y0=4 #v0=4 sameZ=True facts: c-rank ratio 8.7e-01, unmatched 2.0e-15, yY0 ratio 5.2e-17, C@yY0 1.9e-15
+  res=1.2e-13 |V|=6.7e-01 smin=8.7e-01 supp a/b/ov=4/3/0 min|y|=2.2e-15 min|v|=2.6e-12 #y0=4 #v0=4 sameZ=True facts: c-rank ratio 8.7e-01, unmatched 8.3e-14, yY0 ratio 5.6e-15, C@yY0 4.4e-15
+  res=5.1e-13 |V|=6.7e-01 smin=8.7e-01 supp a/b/ov=4/3/0 min|y|=6.1e-10 min|v|=1.0e-15 #y0=4 #v0=4 sameZ=True facts: c-rank ratio 8.7e-01, unmatched 3.6e-13, yY0 ratio 9.9e-10, C@yY0 3.6e-13

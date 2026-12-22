@@ -1,0 +1,146 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PREREG.json",
+    "time": "2026-12-21T12:29:03Z",
+    "by": "runner-E026",
+    "unit": "simultaneous mixers per projected line",
+    "sha256": "e560079f84de829df726ba33ebc2f7bc6f1a1db441ce66011926707b2565254b"
+   }
+  ]
+ },
+ "predicted_pure": {
+  "versions": [
+   {
+    "value": 2,
+    "source": "PREREG.json",
+    "time": "2026-12-21T12:29:03Z",
+    "by": "runner-E026",
+    "unit": "doubly pure rows per pair",
+    "sha256": "e560079f84de829df726ba33ebc2f7bc6f1a1db441ce66011926707b2565254b"
+   }
+  ]
+ },
+ "predicted_offset": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PREREG.json",
+    "time": "2026-12-21T12:29:03Z",
+    "by": "runner-E026",
+    "unit": "combined mean per pure row",
+    "sha256": "e560079f84de829df726ba33ebc2f7bc6f1a1db441ce66011926707b2565254b"
+   }
+  ]
+ },
+ "predicted_dc": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PREREG.json",
+    "time": "2026-12-21T12:29:03Z",
+    "by": "runner-E026",
+    "unit": "nonzero-sum column with constant square",
+    "sha256": "e560079f84de829df726ba33ebc2f7bc6f1a1db441ce66011926707b2565254b"
+   }
+  ]
+ },
+ "predicted_rank": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PREREG.json",
+    "time": "2026-12-21T12:29:03Z",
+    "by": "runner-E026",
+    "unit": "joint cross tensor rank per line",
+    "sha256": "e560079f84de829df726ba33ebc2f7bc6f1a1db441ce66011926707b2565254b"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PROOF.md",
+    "time": "2026-12-21T12:32:41Z",
+    "by": "runner-E026",
+    "unit": "simultaneous mixers per projected line",
+    "sha256": "657b3b532153ce795972821a0022e48b3b4bb6253bda9f13345628e3cf35770c"
+   }
+  ]
+ },
+ "pure": {
+  "versions": [
+   {
+    "value": 2,
+    "source": "PROOF.md",
+    "time": "2026-12-21T12:32:41Z",
+    "by": "runner-E026",
+    "unit": "pure rows per pair",
+    "sha256": "657b3b532153ce795972821a0022e48b3b4bb6253bda9f13345628e3cf35770c"
+   }
+  ]
+ },
+ "pure_line": {
+  "versions": [
+   {
+    "value": 4,
+    "source": "PROOF.md",
+    "time": "2026-12-21T12:32:41Z",
+    "by": "runner-E026",
+    "unit": "pure rows per line",
+    "sha256": "657b3b532153ce795972821a0022e48b3b4bb6253bda9f13345628e3cf35770c"
+   }
+  ]
+ },
+ "offset": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-21T12:32:41Z",
+    "by": "runner-E026",
+    "unit": "combined mean of each pure row",
+    "sha256": "657b3b532153ce795972821a0022e48b3b4bb6253bda9f13345628e3cf35770c"
+   }
+  ]
+ },
+ "dc": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PROOF.md",
+    "time": "2026-12-21T12:32:41Z",
+    "by": "runner-E026",
+    "unit": "nonzero-sum column with positive constant square",
+    "sha256": "657b3b532153ce795972821a0022e48b3b4bb6253bda9f13345628e3cf35770c"
+   }
+  ]
+ },
+ "rank": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PROOF.md",
+    "time": "2026-12-21T12:32:41Z",
+    "by": "runner-E026",
+    "unit": "joint cross tensor rank per line",
+    "sha256": "657b3b532153ce795972821a0022e48b3b4bb6253bda9f13345628e3cf35770c"
+   }
+  ]
+ },
+ "pure_two": {
+  "versions": [
+   {
+    "value": 24,
+    "source": "PROOF.md",
+    "time": "2026-12-21T12:32:41Z",
+    "by": "runner-E026",
+    "unit": "pure nonconstant rows at dimension two",
+    "sha256": "657b3b532153ce795972821a0022e48b3b4bb6253bda9f13345628e3cf35770c"
+   }
+  ]
+ }
+}

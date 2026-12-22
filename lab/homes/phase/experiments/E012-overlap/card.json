@@ -1,0 +1,160 @@
+{
+ "schema": 2,
+ "id": "E012",
+ "home": "phase",
+ "slug": "overlap",
+ "title": "Can Lean exclude precisely one or two common mixed neurons?",
+ "template": "theory",
+ "narrative": "N01",
+ "secondary": [],
+ "serves": [
+  "N01.C5"
+ ],
+ "pool": false,
+ "explore_deadline": "",
+ "hunch": "Can the positive-overlap rank proof in E011 be checked with the exact real network equation in Lean?",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "GO",
+ "status": "Registered; step 0 next",
+ "latest": "V027 verified the positive-count theorem and concrete construction. The independent nine-unit control has no common mixed neurons.",
+ "next": "Remove the positive-overlap premise in E013.",
+ "question": "Can an exact eight-unit circuit at five have precisely one or two active neurons with both tables mixed?",
+ "why": "E011 has separate arguments for no common neuron and for positive overlap. The second step is a useful formal target.",
+ "design": "Derive all required Fourier and rank conditions in Lean from the real network equation. Prove the common count cannot be one or two and replay the boundary controls.",
+ "kill": "A fit with exactly one or two common units refutes the implication. Unchecked assumptions, axioms, warnings or incomplete proofs leave verification inconclusive.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E012",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "model": "Width eight. Arbitrary real squared sums and output columns, exact one-hot addition over Fin 5, no free bias.",
+  "assumptions": "Use the E007 definitions of active and pure. A common unit is active with neither table pure. Only the premise of positive overlap may supplement the network equation.",
+  "prediction": "Zero fits with positive common count below three. A three-unit mixed set is possible in the eight-unit example.",
+  "data_for_check": "Exact Lean implication and the E002 common set {5,6,7} in Lean. Replay E007 nine as the zero control. Check types, axioms and clean build independently."
+ },
+ "answers": {
+  "track": "Formal interpretability of optimal neural computation.",
+  "novel": "A prospective formal check of part of the earlier E011 paper proof. No new discovery claim.",
+  "demo": "Compare the positive-count implication with the example using three and the nine-neuron pure alternative."
+ },
+ "plain": {
+  "one_line": "Check the step from one common mixed neuron to at least three in Lean.",
+  "findings": [
+   "Lean excludes one or two common mixed neurons at width eight. It certifies the exact example with three, indexed 5, 6 and 7."
+  ],
+  "running": [],
+  "limits": [
+   "This argument requires nonempty overlap. E013 tests the missing zero case."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Lean excludes all exact width-eight fits modulo five containing precisely one or two active neurons with both tables mixed.",
+   "claim": "",
+   "prior": 0.71,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Counts one and two excluded",
+   "qualifier": "Conditional on positive overlap, Lean",
+   "evidence": [
+    "observed",
+    "conditional_min",
+    "span_rank"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T22:31:40Z",
+   "registered_at": "2026-12-18T22:22:53Z",
+   "post_hoc": false
+  },
+  {
+   "id": "H2",
+   "statement": "Lean verifies that the exact width-eight construction has precisely three active neurons with both tables mixed, giving the upper half of the count claim.",
+   "claim": "N01.C5",
+   "prior": 0.96,
+   "sense": "supports",
+   "status": "holds",
+   "result": "E002 achieves three common indices",
+   "qualifier": "Exact Lean witness, upper bound only",
+   "evidence": [
+    "observed_count"
+   ],
+   "seeds": 0,
+   "families": [
+    "quadratic"
+   ],
+   "since": "2026-12-18T22:31:40Z",
+   "registered_at": "2026-12-18T22:22:53Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "cost": "hours",
+   "go": "Specify positive count as an explicit premise or exclude exactly one and two. Include arbitrary real weights.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Require one active common index to imply at least three distinct active common indices. No purity assumption on either side. Verify the exact index set on E002.",
+   "at": "2026-12-18T22:22:54Z",
+   "started": "2026-12-18T22:22:53Z"
+  },
+  {
+   "step": 1,
+   "question": "Does the exact implication compile with all Fourier and rank steps proved?",
+   "cost": "varies",
+   "go": "A clean build with only propext, Classical.choice and Quot.sound, no warnings, both boundary control replays and an independent statement check.",
+   "approval": "",
+   "outcome": "pass",
+   "note": "All named endpoints compiled from source. A nonempty common set has at least three members. The concrete E002 fit has exactly three. A separate scope audit follows.",
+   "at": "2026-12-18T22:30:04Z",
+   "started": "2026-12-18T22:22:54Z"
+  }
+ ],
+ "validity": {
+  "extra:witness": {
+   "result": "pass",
+   "note": "Overlap.witness_three proves the concrete E002 fit and exactly indices 5, 6 and 7 active with both tables mixed. Its axiom list is standard.",
+   "at": "2026-12-18T22:26:02Z"
+  },
+  "assumptions_stated": {
+   "result": "pass",
+   "note": "Overlap.positive_three is quantified over arbitrary real weights satisfying exact one-hot equality. Its second premise requires one active index mixing both tables.",
+   "at": "2026-12-18T22:29:10Z"
+  },
+  "extra:replay": {
+   "result": "pass",
+   "note": "Clean verification rebuilt twenty-five modules including the width-eight and width-nine controls. No warnings or nonstandard axioms. Nine has only pure pairs by Sides.nine, so zero common mixed indices.",
+   "at": "2026-12-18T22:30:04Z"
+  }
+ },
+ "contributors": [
+  {
+   "kind": "agent",
+   "name": "director-phase",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T22:20:54Z",
+ "registered": "2026-12-18T22:22:53Z",
+ "done_at": "2026-12-18T22:31:40Z",
+ "sessions": [],
+ "reached": "done"
+}

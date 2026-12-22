@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two ways to add 25 symbols · Modular addition</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#f8f7f1,#141c1d);--ink:light-dark(#162828,#edf5ef);--soft:light-dark(#536561,#acbbb5);--line:light-dark(#cdd4cb,#3d504f);--one:light-dark(#09685f,#57d7bd);--two:light-dark(#994522,#f7a77b);--mono:ui-monospace,menlo,monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.46 system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:clamp(18px,4vw,44px)}
+header,footer,.row,.inputs,.examples,.vectors{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+header,footer,.label{font:12px/1.5 var(--mono);color:var(--soft)}
+header,.label{text-transform:uppercase;letter-spacing:.1em}
+header{border-bottom:1px solid var(--line);padding-bottom:12px}
+h1{font:normal clamp(34px,5vw,60px)/1.03 Georgia,serif;letter-spacing:-.045em;margin:26px 0 12px}
+p{margin:0 0 20px;max-width:80ch;color:var(--soft)}
+a{color:var(--one);text-underline-offset:3px}
+button,select{font:inherit;background:var(--paper);color:inherit;border:1px solid var(--line);border-radius:6px;min-height:38px;padding:5px 12px;cursor:pointer}
+button:hover,select:hover{border-color:currentColor}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--one);outline-offset:3px}
+.inputs{gap:12px}
+.vectors{font:italic 22px Georgia,serif}
+.vectors select{font:16px var(--mono)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,52px)}
+section{min-width:0}
+.law,.circuit,.audit{border-top:2px solid var(--ink);margin-top:22px;padding-top:12px}
+h2,h3{font-size:17px;font-weight:560;margin:0}
+h3{font-size:16px}
+small,.note{font-size:14px;color:var(--soft)}
+small{display:block}
+.one{color:var(--one)}.two{color:var(--two)}
+.width{font:17px var(--mono)}
+.sum{font:clamp(19px,2.4vw,25px)/1.3 var(--mono);margin:16px 0 12px;display:block}
+.circuit label{display:flex;align-items:center;gap:8px;cursor:pointer}
+input{margin:0;accent-color:var(--one);width:18px;height:18px}
+.circuit p{max-width:94ch;margin:10px 0 18px}
+#cells{display:grid;grid-template-columns:25px repeat(5,1fr);align-items:center;gap:5px;font:14px var(--mono);text-align:center;color:var(--soft);margin:10px 0}
+#cells button{position:relative;font:inherit;padding:3px 0;min-width:0;color:var(--ink);height:43px}
+#cells .target{color:var(--one);background:color-mix(in srgb,var(--one) 14%,transparent);border:1.5px solid var(--one);font-weight:bold}
+#cells button[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+#cells .target[aria-pressed=true]{background:var(--one);border-color:var(--one)}
+#cells .error{color:var(--two)}
+#cells .error[aria-pressed=true]{background:var(--two);color:var(--paper);border-color:var(--two)}
+#cells .target::after{content:"✓";position:absolute;top:0;right:2px;font-size:11px}
+.actions{justify-content:flex-start;margin:12px 0}
+.actions button{font-size:14px}
+#chosen,#matches,#summary{font:15px var(--mono)}
+table{width:100%;border-collapse:collapse;text-align:right;margin:12px 0}
+th{font-size:13px;font-weight:500;color:var(--soft)}
+th:first-child,td:first-child{text-align:left}
+th,td{padding:7px 5px;border-bottom:1px solid var(--line)}
+td{font:15px/1.5 var(--mono)}
+td:last-child{width:22%}
+tr.agree{color:var(--one);background:color-mix(in srgb,var(--one) 9%,transparent)}
+#summary{display:block;margin:12px 0;color:var(--ink)}
+.audit{padding-top:14px}
+.audit p{margin:8px 0 0;max-width:98ch}
+#score{font-weight:600}
+footer{border-top:1px solid var(--line);padding-top:14px;margin-top:22px}
+@media(max-width:740px){
+  header{font-size:10px}
+  .grid{grid-template-columns:1fr;gap:20px}
+  .laws{gap:0}
+  .vectors,.examples{width:100%;gap:4px}
+  .examples button{flex:1 0 auto;padding:4px 6px;font-size:14px}
+  select,button,.circuit label,#cells button{min-height:44px}
+  .circuit>.row{gap:3px}
+  .circuit p{margin:5px 0 15px}
+  #cells{grid-template-columns:22px repeat(5,1fr);font-size:clamp(12px,3.6vw,15px);gap:4px}
+  .width{font-size:15px}
+}
+@media(max-width:365px){
+  .vectors select{padding:4px}
+  .sum{font-size:18px}
+  th,td{padding:7px 3px}
+  td,#summary{font-size:13px}
+  #cells{font-size:11px;gap:3px}
+}
+</style>
+<main>
+<header><span>Complex phases &nbsp; / &nbsp; Research lab</span><a href="widths.html?p=25">← Explore widths at 25</a></header>
+<h1>Two ways to add 25 symbols</h1>
+<p>Each pair (<i>x</i>, <i>y</i>) also names a number <i>x</i> + 5<i>y</i>. Add the coordinates separately, or add the numbers and carry into <i>y</i>. The rule changes how many real quadratic neurons it takes to put a 1 at the sum and zeros everywhere else.</p>
+<div class="inputs">
+  <div class="vectors"><label for="a">A</label><select id="a" aria-label="Vector A"></select><span>+</span><label for="b">B</label><select id="b" aria-label="Vector B"></select></div>
+  <div class="examples" role="group" aria-label="Example inputs">
+    <button id="carry">Carry</button><button id="noCarry">No carry</button><button id="zeroSum">Zero vector sum</button>
+  </div>
+</div>
+<div class="grid laws">
+  <section class="law">
+    <div class="row"><h2>Vectors mod 5</h2><span class="one width">43 neurons</span></div>
+    <output id="vectorSum" class="one sum" aria-live="polite"></output>
+    <small>Each coordinate wraps at five. At the minimum width of 43, at least 18 neurons must each mix frequencies in both input tables. The circuit below uses exactly 18.</small>
+  </section>
+  <section class="law">
+    <div class="row"><h2>Numbers mod 25</h2><span class="two width">45–48 neurons</span></div>
+    <output id="cyclicSum" class="two sum" aria-live="polite"></output>
+    <small><span id="carryNote"></span> The exact minimum remains open. A circuit with 48 neurons works and the lower bound is 45.</small>
+  </section>
+</div>
+<p class="note" style="margin:14px 0 0;max-width:100%"><strong>Both rules require 49 neurons with one pure side.</strong> Each active table on that input side can use at most one frequency pair plus a constant.</p>
+<section class="circuit">
+  <div class="row">
+    <h2>Inside the vector circuit</h2>
+    <label><input id="constant" type="checkbox" checked>Shared constant square</label>
+  </div>
+  <p class="note">Six groups each add a different projection modulo five. Each group uses seven neurons, including three that mix both inputs. They share a constant neuron, giving <span style="white-space:nowrap">6 × 7 + 1 = 43.</span> Select an output cell to see which projections agree with the sum.</p>
+  <div class="grid">
+    <section>
+      <div class="row"><h3>Output cells</h3><output id="chosen"></output></div>
+      <div id="cells" role="group" aria-label="Output coordinates by x column and y row"></div>
+      <small>Columns give <i>x</i>, rows give <i>y</i>. The check marks the target.</small>
+      <div class="row actions"><button id="pickSum">Select sum</button><button id="pickZero">Select (0, 0)</button></div>
+    </section>
+    <section>
+      <div class="row"><h3>Six projections</h3><output id="matches" class="one" aria-live="polite"></output></div>
+      <table>
+        <thead><tr><th>Rule</th><th>A + B</th><th>Sum</th><th>Cell</th><th>Score</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <small id="explain"></small>
+      <output id="summary"></output>
+    </section>
+  </div>
+</section>
+<section class="audit">
+  <div class="row"><h2>All input pairs</h2><output id="score" aria-live="polite"></output></div>
+  <p id="ablation"></p>
+  <p class="note">Each neuron squares the sum of two real table entries. The linear readout has no free bias. The browser checks all 25 output coordinates for each input pair using floating point with tolerance 10⁻⁹. The vector minima and cyclic bounds have paper proofs. Lean verifies the scalar results at five.</p>
+</section>
+<footer>
+  <a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/homes/phase/experiments/E024-vectors/PROOF.md">Vector proof</a>
+  <a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/homes/phase/experiments/E023-minor/PROOF.md">Cyclic bound</a>
+  <a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/homes/phase/experiments/E002-eight/PROOF.md">Scalar construction</a>
+  <a href="demo.html">Try the scalar circuit</a>
+  <a href="https://github.com/ae-hackathons/mais-o62-width/blob/main/lab/proofs/Scope.lean">Lean at five</a>
+</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const digits=[0,1,2,3,4], all=Array.from({length:25},(_,n)=>n);
+const x=n=>n%5, y=n=>Math.floor(n/5), pair=n=>'('+x(n)+', '+y(n)+')';
+const add=(a,b)=>(x(a)+x(b))%5+5*((y(a)+y(b))%5);
+const rules=[['x',1,0],['y',0,1],['x + y',1,1],['x + 2y',1,2],['x + 3y',1,3],['x + 4y',1,4]];
+const projections=rules.map(([,u,v])=>all.map(n=>(u*x(n)+v*y(n))%5));
+const C=t=>Math.cos(2*Math.PI*t/5), S=t=>Math.sin(2*Math.PI*t/5), Z=t=>C(t)-S(t);
+const tolerance=1e-9;
+
+// E002 squares 1 through 7. The last three mix both frequency pairs on each side.
+function squares(a,b){
+  const z=Z(a)+Z(b), w=Z(2*a)+Z(2*b);
+  return [
+    S(a)+S(b), C(a)-C(b), C(2*a)+C(2*b), S(2*a)-S(2*b),
+    z+w+3/4, z-2*w+3/2, z+w/2+1/4
+  ].map(v=>v*v);
+}
+
+// Decode both characters using the same paid constant h0 in all six groups.
+function decode([p,q,r,s,f,g,l],h0){
+  const m=-2*f/3+g/15+8*l/5+h0/8, n=2*f/3+2*g/15-4*l/5-5*h0/8;
+  return digits.map(c=>
+    C(c)*(2*h0-p-q)+S(c)*(2*h0-m+p-q)+C(2*c)*(r+s-2*h0)+S(2*c)*(2*h0-n+r-s)
+  );
+}
+
+function evaluate(a,b,includeConstant){
+  const h0=includeConstant?1:0;
+  const groups=projections.map(v=>decode(squares(v[a],v[b]),h0));
+  const out=all.map(c=>groups.reduce((sum,group,i)=>sum+group[projections[i][c]],h0)/25);
+  return {out,groups,h0};
+}
+
+// The integer targets enter only the check and the explanatory table.
+function audit(){
+  const stats=[0,0];
+  let shifted=0;
+  for(const a of all) for(const b of all){
+    const goal=add(a,b);
+    const outputs=[false,true].map(active=>evaluate(a,b,active).out);
+    for(const i of [0,1]){
+      if(outputs[i].every((v,c)=>Math.abs(v-Number(c===goal))<tolerance)) stats[i]++;
+    }
+    if(Math.abs(outputs[0][0]-outputs[1][0]+1/25)<tolerance) shifted++;
+  }
+  return {stats,shifted};
+}
+
+const report=audit();
+const format=(v,places=3)=>(Math.abs(v)<.5*10**(-places)?0:v).toFixed(places).replace('-','−');
+const examples={carry:[8,14],noCarry:[6,17],zeroSum:[11,19]};
+let selected=0;
+function render(){
+  const a=Number($('a').value), b=Number($('b').value), goal=add(a,b), cyclic=(a+b)%25;
+  const enabled=$('constant').checked;
+  const {out,groups,h0}=evaluate(a,b,enabled);
+  for(const [id,[u,v]] of Object.entries(examples)) $(id).setAttribute('aria-pressed',u===a&&v===b);
+  $('vectorSum').textContent=pair(a)+' + '+pair(b)+' = '+pair(goal);
+  $('cyclicSum').textContent=a+' + '+b+' ≡ '+cyclic+' → '+pair(cyclic);
+  $('carryNote').textContent=x(a)+x(b)>=5?'The first coordinate carries 1 into the second.':'There is no carry, so both sums agree.';
+  $('chosen').textContent='Cell '+pair(selected);
+  $('cells').querySelectorAll('button').forEach((btn,c)=>{
+    const error=Math.abs(out[c]-Number(c===goal))>=tolerance;
+    btn.classList.toggle('target',c===goal);
+    btn.classList.toggle('error',error);
+    btn.setAttribute('aria-pressed',c===selected);
+    btn.setAttribute('aria-label',pair(c)+', value '+format(out[c])+(c===goal?', target':''));
+    btn.textContent=format(out[c]);
+  });
+  let matches=0, total=0;
+  $('rows').innerHTML=projections.map((v,i)=>{
+    const sum=(v[a]+v[b])%5, cell=v[selected], agree=cell===sum;
+    const score=groups[i][cell];
+    total+=score;
+    matches+=Number(agree);
+    const label=enabled?(score>0?'+':'')+format(score,0):format(score);
+    return '<tr class="'+(agree?'agree':'')+'"><td>'+rules[i][0]+'</td><td>'+v[a]+' + '+v[b]+
+      '</td><td>'+sum+'</td><td>'+cell+(agree?' ✓':'')+'</td><td>'+label+'</td></tr>';
+  }).join('');
+  $('matches').textContent=matches+' / 6 agree';
+  const why=selected===goal?'The sum agrees on all six projections. Every other cell agrees on exactly one.':
+    y(selected)===y(goal)?'Only y matches. Adding any multiple of y to x leaves the difference in x unchanged.':
+    'The y values differ. Exactly one choice of k from 0 to 4 makes x + ky agree modulo five.';
+  $('explain').textContent=enabled?
+    why+' Each match scores +4 and each miss scores −1. Add the shared 1 and divide by 25.':
+    selected===0?'At (0, 0) the six scores stay fixed. Removing the shared square takes away only the leading 1 here.':
+    'The projections still compare the same integers. Removing the shared square changes some scores as well as the leading 1.';
+  $('summary').textContent=enabled?
+    '(1 + '+matches+' × 4 − '+(6-matches)+') / 25 = '+format(out[selected]):
+    '(0 '+(total<0?'−':'+')+' '+format(Math.abs(total))+') / 25 ≈ '+format(out[selected]);
+  $('score').textContent=report.stats[h0]+' / 625 match';
+  $('score').className=report.stats[h0]===625?'one':'two';
+  $('ablation').textContent='Output at (0, 0) is '+format(out[0])+'. '+(enabled?
+    'Switch off the shared constant to test what this neuron contributes.':
+    'Without the shared square, this coordinate drops by 1/25 on '+report.shifted+' of 625 input pairs. Other coordinates can change too.');
+}
+
+function choose(a,b){
+  $('a').value=a;
+  $('b').value=b;
+  selected=0;
+  render();
+}
+for(const id of ['a','b']){
+  for(const n of all) $(id).add(new Option(pair(n),n));
+  $(id).onchange=render;
+}
+for(const [id,inputs] of Object.entries(examples)) $(id).onclick=()=>choose(...inputs);
+for(const col of ['y↘x',...digits]){
+  const label=document.createElement('span');
+  label.textContent=col;
+  $('cells').append(label);
+}
+for(const row of digits){
+  const label=document.createElement('span');
+  label.textContent=row;
+  $('cells').append(label);
+  for(const col of digits){
+    const button=document.createElement('button');
+    button.onclick=()=>{selected=5*row+col;render()};
+    $('cells').append(button);
+  }
+}
+$('constant').onchange=render;
+$('pickSum').onclick=()=>{selected=add(Number($('a').value),Number($('b').value));render()};
+$('pickZero').onclick=()=>{selected=0;render()};
+choose(...examples.carry);
+</script>
+</html>

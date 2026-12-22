@@ -1,0 +1,53 @@
+{
+ "registered_at": "2026-12-18T22:02:22Z",
+ "by": "runner-E008",
+ "question": "How many affine squares recover cyclically corrected quadratics, and what does this imply for the fixed helpers at seven?",
+ "kill": "Any counterexample falsifies the relevant bound. An unproved conic case or possible grid relation leaves the corresponding exclusion inconclusive.",
+ "design": "Audit pre-existing exploratory arguments on paper, prove the symbolic bounds and test the grid-to-polynomial reduction against two controls.",
+ "design_fields": {
+  "model": "Real affine squares on d variables with a freely shared constant, targets u_i² + λ_i u_{i+1}. At seven, pay for the constant and the six specific pure helpers.",
+  "assumptions": "d at least two. All corrections nonzero and real. Only the fixed projections at seven, with arbitrary readout and offsets in five further squares.",
+  "prediction": "2d−1 through 2d squares for all d, exactly six at d=3, zero exact width-twelve fits with the fixed dictionary.",
+  "data_for_check": "Exact polynomial identities and rank arguments, including degenerate directions. Reproduce the E002 two-cycle, the paired upper bound and the map back from the seven-residue grid."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "State exact bounds and the helper restriction, plus a control where a saving occurs."
+  },
+  {
+   "step": 1,
+   "question": "Do all polynomial cases and the seven-residue reduction survive an independent proof audit?",
+   "go": "Proofs without genericity assumptions, both controls and a justified restriction to the fixed dictionary."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "For all d at least two with nonzero real corrections, affine extraction modulo constants requires 2d−1 to 2d squares inclusive.",
+   "claim": "N02.C1",
+   "prior": 0.97,
+   "sense": "supports",
+   "registered_at": "2026-12-18T22:02:22Z"
+  },
+  {
+   "id": "H2",
+   "statement": "For d equal to three and any nonzero real corrections the exact minimum is six.",
+   "claim": "N02.C2",
+   "prior": 0.82,
+   "sense": "supports",
+   "registered_at": "2026-12-18T22:02:22Z"
+  },
+  {
+   "id": "H3",
+   "statement": "At seven no exact width-twelve solution uses the six specified helpers, a constant and five affine squares in the three prescribed projections.",
+   "claim": "N02.C3",
+   "prior": 0.76,
+   "sense": "supports",
+   "registered_at": "2026-12-18T22:02:22Z"
+  }
+ ],
+ "amendments": []
+}

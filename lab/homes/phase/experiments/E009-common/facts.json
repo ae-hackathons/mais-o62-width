@@ -1,0 +1,119 @@
+{
+ "predicted": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PREREG.json",
+    "time": "2026-12-18T22:05:12Z",
+    "by": "runner-E009",
+    "unit": "fits",
+    "sha256": "d6e6acb16152c2d144c832e1542942267f98f52225bd8be14bf5ffb209990e90"
+   }
+  ]
+ },
+ "observed": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:06:19Z",
+    "by": "runner-E009",
+    "unit": "fits",
+    "sha256": "3581b7dd8ea51bf536a1f6a7ee301272d8f6ae527f2f7615a81710fd65ba13ef"
+   },
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:08:23Z",
+    "by": "runner-E009",
+    "unit": "fits",
+    "note": "Statement clarified after V020. No mathematical change.",
+    "sha256": "05f9c8e0677b8372ca2ad63cdeb088b0ea66f2124336786ebca466d16a8d9d7c"
+   }
+  ]
+ },
+ "guaranteed": {
+  "versions": [
+   {
+    "value": 1,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:06:19Z",
+    "by": "runner-E009",
+    "unit": "neuron",
+    "sha256": "3581b7dd8ea51bf536a1f6a7ee301272d8f6ae527f2f7615a81710fd65ba13ef"
+   },
+   {
+    "value": 1,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:08:23Z",
+    "by": "runner-E009",
+    "unit": "neuron",
+    "note": "Lower bound on common mixed neurons.",
+    "sha256": "05f9c8e0677b8372ca2ad63cdeb088b0ea66f2124336786ebca466d16a8d9d7c"
+   }
+  ]
+ },
+ "example_eight": {
+  "versions": [
+   {
+    "value": 3,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:06:19Z",
+    "by": "runner-E009",
+    "unit": "neurons",
+    "sha256": "3581b7dd8ea51bf536a1f6a7ee301272d8f6ae527f2f7615a81710fd65ba13ef"
+   },
+   {
+    "value": 3,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:08:23Z",
+    "by": "runner-E009",
+    "unit": "neurons",
+    "note": "Eight-unit witness only.",
+    "sha256": "05f9c8e0677b8372ca2ad63cdeb088b0ea66f2124336786ebca466d16a8d9d7c"
+   }
+  ]
+ },
+ "example_nine": {
+  "versions": [
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:06:19Z",
+    "by": "runner-E009",
+    "unit": "neurons",
+    "sha256": "3581b7dd8ea51bf536a1f6a7ee301272d8f6ae527f2f7615a81710fd65ba13ef"
+   },
+   {
+    "value": 0,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:08:23Z",
+    "by": "runner-E009",
+    "unit": "neurons",
+    "note": "Nine-unit witness only.",
+    "sha256": "05f9c8e0677b8372ca2ad63cdeb088b0ea66f2124336786ebca466d16a8d9d7c"
+   }
+  ]
+ },
+ "restricted_rank": {
+  "versions": [
+   {
+    "value": 2,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:06:19Z",
+    "by": "runner-E009",
+    "unit": "dimensions",
+    "sha256": "3581b7dd8ea51bf536a1f6a7ee301272d8f6ae527f2f7615a81710fd65ba13ef"
+   },
+   {
+    "value": 2,
+    "source": "PROOF.md",
+    "time": "2026-12-18T22:08:23Z",
+    "by": "runner-E009",
+    "unit": "dimensions",
+    "note": "Conditional on the contradictory assumption of disjoint mixed sets.",
+    "sha256": "05f9c8e0677b8372ca2ad63cdeb088b0ea66f2124336786ebca466d16a8d9d7c"
+   }
+  ]
+ }
+}

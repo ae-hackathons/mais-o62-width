@@ -1,0 +1,37 @@
+{
+ "registered_at": "2026-12-21T12:31:12Z",
+ "by": "runner-E027",
+ "question": "Does the reported certificate give a real width-twelve exact adder on seven residues?",
+ "kill": "One verified unequal coordinate or an impossible real embedding defeats this witness. Missing validation or a failed control leaves it inconclusive.",
+ "design": "Audit the published certificate by exact reduction for all input and output triples. Prove that the defining equations admit real parameters, justify all divisions and check the quintet summation. Require a negative control and independent review.",
+ "design_fields": {
+  "model": "Two arbitrary real lookup tables per unit. Square their sum, linearly combine twelve outputs with no free bias, and require every coordinate of the one-hot sum modulo seven.",
+  "assumptions": "Use the October corrected archive. Check a common real embedding, five distinct real quintic roots and all denominators. Do not assume a general lower bound or a prescribed helper family.",
+  "prediction": "All 343 scalar equations hold exactly at width twelve in one real network. Corrupting a target or a constant-square readout changes at least one equation.",
+  "data_for_check": "Retrospective proof audit of Owen’s corrected archive (GitHub attachment 33694057), SHA-256 identification, exact rational reduction, real-root proof, negative control and independent audit. The external result was known before registration."
+ },
+ "template": "theory",
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Derive the prediction",
+   "go": "Record the expected width and exact count before the local audit."
+  },
+  {
+   "step": 1,
+   "question": "Does the exact certificate realize the claimed real adder?",
+   "go": "Require all 343 identities, real parameters and roots, justified divisions, a rejecting negative control and independent review."
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "Owen’s certificate realizes a width-twelve real adder modulo seven satisfying all 343 one-hot identities exactly.",
+   "claim": "N03.C2",
+   "prior": 0.97,
+   "sense": "refutes",
+   "registered_at": "2026-12-21T12:31:12Z"
+  }
+ ],
+ "amendments": []
+}

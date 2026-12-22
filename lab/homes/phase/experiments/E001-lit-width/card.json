@@ -1,0 +1,119 @@
+{
+ "schema": 2,
+ "id": "E001",
+ "home": "phase",
+ "slug": "lit-width",
+ "title": "What is already proved about modular addition width?",
+ "template": "literature",
+ "narrative": "",
+ "secondary": [],
+ "serves": [],
+ "pool": true,
+ "explore_deadline": "2026-12-20T21:05:36Z",
+ "hunch": "",
+ "hunch_id": "",
+ "state": "done",
+ "verdict": "MIXED",
+ "status": "Registered; step 0 next",
+ "latest": "Exact proof at five remains a target in the inspected record.",
+ "next": "Try a constructive upper bound and a separate lower bound.",
+ "question": "Does the literature already certify a minimum width for addition modulo five?",
+ "why": "Numerical fits are useful leads. The submission requires an exact proof.",
+ "design": "Audit the open problem, its progress record, subsequent issues and formal references. Check the network definition and separate exact results from approximations.",
+ "kill": "A prior exact resolution closes the novelty claim.",
+ "kill_met": false,
+ "new_angle": "",
+ "next_test": "",
+ "compute": "",
+ "models": "",
+ "code": [],
+ "jobs": "phase-E001",
+ "depends_on": [],
+ "knowledge": [],
+ "cites": [],
+ "objective_version": 1,
+ "design_fields": {
+  "date": "2026-12-18",
+  "queries": "MAIS-O62, minimum width modular addition quadratic network, Fourier structure learning coefficient, MAIS-O6.",
+  "sources": "GitHub MAIS including issues, CSLib Frontier, arXiv, web search.",
+  "nearest_work": "MAIS-A6, Shi and Opus progress report, CSLib Fourier construction.",
+  "how_this_differs": "Seek an exact witness and obstruction at five. Initial scouting preceded this audit."
+ },
+ "answers": {
+  "track": "Mathematical interpretability",
+  "novel": "Search establishes a gap in the inspected record only.",
+  "demo": "Show the open question beside the exact and numerical bounds."
+ },
+ "plain": {
+  "one_line": "Check which parts of the width gap remain.",
+  "findings": [
+   "The project lists an open minimum at five, bounded by seven and nine. Its progress report distinguishes numerical candidates at eight from a proof."
+  ],
+  "running": [],
+  "limits": [
+   "New work could exist outside these sources."
+  ]
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "The inspected public record reports at least one numerical width-eight candidate without certifying it exactly.",
+   "claim": "",
+   "prior": 0.99,
+   "sense": "supports",
+   "status": "holds",
+   "result": "Twelve numerical candidates",
+   "qualifier": "Retrospective search only",
+   "evidence": [
+    "candidates"
+   ],
+   "seeds": 0,
+   "families": [],
+   "since": "2026-12-18T21:08:40Z",
+   "registered_at": "2026-12-18T21:06:51Z",
+   "post_hoc": false
+  }
+ ],
+ "ladder": [
+  {
+   "step": 0,
+   "question": "Search",
+   "cost": "minutes",
+   "go": "the queries and sources are recorded",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Queries and source classes recorded. Discovery preceded this retrospective audit.",
+   "at": "2026-12-18T21:08:39Z",
+   "started": "2026-12-18T21:06:44Z"
+  },
+  {
+   "step": 1,
+   "question": "Read the nearest three",
+   "cost": "an hour",
+   "go": "how this differs is stated",
+   "approval": "",
+   "outcome": "pass",
+   "note": "Four linked records distinguish numerical evidence, exact constructions and singular learning.",
+   "at": "2026-12-18T21:08:40Z",
+   "started": "2026-12-18T21:08:40Z"
+  }
+ ],
+ "validity": {},
+ "contributors": [
+  {
+   "kind": "human",
+   "name": "researcher",
+   "what": "created"
+  }
+ ],
+ "spent": {
+  "gpu_hours": 0.0,
+  "usd": 0.0
+ },
+ "amendments": 0,
+ "created": "2026-12-18T21:05:36Z",
+ "registered": "2026-12-18T21:06:51Z",
+ "done_at": "2026-12-18T21:08:40Z",
+ "sessions": [],
+ "reached": "done"
+}
