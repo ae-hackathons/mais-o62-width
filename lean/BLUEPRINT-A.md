@@ -1,6 +1,6 @@
 # Blueprint for Theorem A (E021) in Lean
 
-Target, stated with Seinari's definition `MAIS.O62.LowerBound.IsExactFitP` (the one in his and Owen's Lean results):
+Target, stated with Owen's definition `MAIS.O62.LowerBound.IsExactFitP` (also used in #94):
 
 ```lean
 theorem width_lower (p : ℕ) (hp : 3 ≤ p) (hodd : Odd p) (H : ℕ)
@@ -174,6 +174,6 @@ Apply 2e to the set `S` of saving singleton pairs: get `S'`. For `v ∈ S'` pick
 
 ## Ground rules
 
-Lean 4.33.0, Mathlib `db584cd6d46c92f209a44c0f1c829460d327499d`, Seinari's `mais-lean` at `a06426c` as a dependency.
+Lean 4.37.1 and Mathlib `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. [Owen's Fourier lemmas](Owen/README.md) supply the reduction. The upper bound uses `mais-lean` at `a06426c`.
 No `sorry`, `admit`, `axiom`, `native_decide`. Final check: `#print axioms` on `width_lower` shows only
 `propext`, `Classical.choice`, `Quot.sound`.

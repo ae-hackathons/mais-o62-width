@@ -22,7 +22,7 @@ theorem remainder {V B E} (h : Coeff V B E) {r s : H} (hr : r ∈ ker V) (hs : s
     obtain ⟨y,hy,he⟩ := restrict x hx
     exact (he f hf).trans (hz y hy f hf)
   right
-  push_neg at hz
+  push Not at hz
   obtain ⟨t,ht,f,hf,tf⟩ := hz
   obtain ⟨i,hi⟩ := hi
   obtain ⟨j,hj⟩ := hj

@@ -6,13 +6,14 @@ Replay check for Theorem A and the upper bound of Theorem B. Run from this direc
 
     lake env lean AxiomsCheck.lean
 
-Expected: the two statements below, Seinari's definition of an exact fit, and
-`depends on axioms: [propext, Classical.choice, Quot.sound]` for both `O62Width.width_lower`
-(Theorem A) and `O62Width.width_upper` (upper bound of Theorem B).
+Check the exact-fit predicate shared with #94, the two width bounds and the
+width-12 construction with one constant neuron at modulus seven.
 -/
 
 #check @O62Width.width_lower
 #check @O62Width.width_upper
+#check @O62Width.fitsConst_seven
 #print MAIS.O62.LowerBound.IsExactFitP
 #print axioms O62Width.width_lower
 #print axioms O62Width.width_upper
+#print axioms O62Width.fitsConst_seven

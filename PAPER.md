@@ -5,7 +5,7 @@
 **Lorenzo Vella**, with GPT-6.3 Astra (Codex) and Claude Opus 5.5 · December 2026
 
 > **Status, read this first.**
-> - **Theorem A** (about $7p/4$) is **checked in Lean 4**: `O62Width.width_lower` in [lean/](lean/), stated with Seinari's definition of an exact fit, no `sorry`, standard axioms only. The Lean proof follows the paper proof module by module ([lean/BLUEPRINT-A.md](lean/BLUEPRINT-A.md)).
+> - **Theorem A** (about $7p/4$) is **checked in Lean 4**: `O62Width.width_lower` in [lean/](lean/), stated with Owen's `IsExactFitP` as in #94, no `sorry`, standard axioms only. The Lean proof follows the paper proof module by module ([lean/BLUEPRINT-A.md](lean/BLUEPRINT-A.md)).
 > - **Theorem B** (about $11p/6$). Its **lower bound for cyclic $p$ is a complete paper proof, not yet in Lean.** Its key lemma, E022, now has a self-contained proof ([lean/BLUEPRINT-B-E022.md](lean/BLUEPRINT-B-E022.md), written for formalization), which an independent review found sound ([R3](reviews/R3-E022.md)). The rest of the argument was read independently in [R2](reviews/R2-E021-E028.md). E022 is stated only for cyclic $p$; for non-cyclic groups, including $\mathbb F_7^r$, it must first be restated and reproved. Its **upper bound** for cyclic $p$, $H(p)\le 2p-1-(f+g+h)$, is **checked in Lean 4** (`O62Width.width_upper`).
 > - **Theorem C** (structure of minimum circuits at $p=5$) is **checked in Lean 4**. It extends results of Owen and Claude Opus, who proved $H(5)=8$ first.
 > - The argument behind Theorem A generalizes **Mitchell Owen and Claude Opus's proof that $H(7)=12$**, from October 2026. The lab derived it without having seen that proof, but the method is theirs first.
@@ -129,12 +129,12 @@ Each claim, and what checked it:
 
 | Claim | Evidence | Checked by |
 |---|---|---|
-| Theorem C, $p=5$ | Lean 4.24 + Mathlib, no `sorry`, standard axioms only | Lean kernel. Replay: `lab/proofs/verify.sh` |
+| Theorem C, $p=5$ | Lean and Mathlib 4.37.1, no `sorry`, standard axioms only | Lean kernel. Replay: `lab/proofs/verify.sh` |
 | Vector construction over $\mathbb F_5$ | Lean | Lean kernel |
 | Owen's width-12 circuit at $p=7$ | exact arithmetic on all 343 equations ([E027](lab/homes/phase/experiments/E027-certificate/PROOF.md)) | lab; Owen's own Lean proof |
-| **Theorem A** | **Lean 4.33.0 + Mathlib `db584cd`**, on Seinari's `IsExactFitP` (mais-lean `a06426c`); 2,190 lines, no `sorry`, standard axioms only | **Lean kernel.** Replay: [lean/REPLAY.log](lean/REPLAY.log); rebuilt from source again in Codex's review. Earlier reads: lab review [V047](lab/homes/phase/reviews/V047.jsonl), independent read [R2](reviews/R2-E021-E028.md) |
+| **Theorem A** | **Lean 4.37.1 and Mathlib `58f6e1a`**, using [Owen's `IsExactFitP`](lean/Owen/README.md) as in #94. The nine local modules total 2,188 lines, with no `sorry` and only the standard axioms | **Lean kernel.** Replay: [lean/REPLAY.log](lean/REPLAY.log); rebuilt from source again in Codex's review. Earlier reads: lab review [V047](lab/homes/phase/reviews/V047.jsonl), independent read [R2](reviews/R2-E021-E028.md) |
 | **Lemma E022**, cyclic $p$ | self-contained paper proof ([lean/BLUEPRINT-B-E022.md](lean/BLUEPRINT-B-E022.md): Case A, a case tree closed by Theorem A's Lean lemma `leak_core`, and a four-row obstruction), plus numerical falsification tests | independent review [R3](reviews/R3-E022.md): sound, one fixable gap in the planned Lean statement (fixed), and its own search found no solution in 5,000 starts. Earlier: independent read [R1](reviews/R1-E022.md) of the lab's proof |
-| **Theorem B, upper bound, cyclic $p$** | **Lean 4**, `O62Width.width_upper`: Seinari's constructions plus Owen's width-12 fit (vendored in [lean/Owen/](lean/Owen/), CC BY 4.0), standard axioms only | **Lean kernel.** Replay: [lean/REPLAY.log](lean/REPLAY.log) |
+| **Theorem B, upper bound, cyclic $p$** | **Lean 4.37.1**, `O62Width.width_upper`: Seinari's constructions plus Owen's width-12 fit (vendored in [lean/Owen/](lean/Owen/), CC BY 4.0), standard axioms only | **Lean kernel.** Replay: [lean/REPLAY.log](lean/REPLAY.log) |
 | **Theorem B, lower bound** | paper proof: E028 and E023, with E022 above; a Lean plan in [lean/BLUEPRINT-B-assembly.md](lean/BLUEPRINT-B-assembly.md) | lab review [V061](lab/homes/phase/reviews/V061.jsonl); independent read [R2](reviews/R2-E021-E028.md): holds for cyclic $p$ given E022; with R3, complete for cyclic $p$. Non-cyclic groups need E022 restated |
 | $H(\mathbb F_7^r)$ exact | Theorem B plus Owen's certificate | as Theorem B |
 
@@ -179,15 +179,14 @@ After that review, Claude Opus 5.5 and one subagent wrote the self-contained pro
 ## 10. Reproduce
 
 ```sh
-# Theorem A and Theorem B's upper bound in Lean (Lean 4.33.0 via elan; Mathlib and mais-lean pinned in lean/lake-manifest.json)
+# Theorem A and Theorem B's upper bound in Lean (Lean and Mathlib 4.37.1, with mais-lean pinned in lean/lake-manifest.json)
 cd lean
 lake exe cache get               # once: Mathlib's prebuilt files
 ./replay.sh                      # from-scratch build and axiom check; writes REPLAY.log
-                                 # (one to two minutes on a 16-core Mac; Owen's width-12 data is checked by the kernel)
-lake env lean AxiomsCheck.lean   # width_lower and width_upper: [propext, Classical.choice, Quot.sound]
+lake env lean AxiomsCheck.lean   # print both bounds, fitsConst_seven and their axioms
 cd ..
 
-# Theorem C and the other p=5 results (Lean 4.24.0, Mathlib v4.24.0, pinned in the script)
+# Theorem C and the other p=5 results (Lean 4.37.1, Mathlib v4.37.1, pinned in the script)
 lab/proofs/verify.sh --prepare   # once: fetch Mathlib and its cache
 lab/proofs/verify.sh             # rebuild and check axioms of the named theorems
 

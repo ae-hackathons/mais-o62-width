@@ -88,7 +88,7 @@ theorem local_bound {V : Readout} {B E : Block} {k : Bool}
     have hv := cut_mem (P := P) hx (fun l => (D.t l : ℂ) * D.z l)
       (fun l hl => by simp [D, trim, cut, hl, he l hl])
       (fun l hl => by simp [D, trim, hl])
-    simpa [memC, Block.linR, Block.linI] using hv
+    simpa [memC, Block.linR, Block.linI] using! hv
   have hne : D.linR ≠ 0 ∨ D.linI ≠ 0 := by
     by_contra! hz
     have hip : P i := hi

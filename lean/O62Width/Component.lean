@@ -112,16 +112,14 @@ lemma rrk_eq_finrank_map (b : ι → K → ℂ) (d : ι → ℂ) (V : Submodule 
 /-- Row rank equals column rank: the evaluation map at `J` has rank `frk b J`. -/
 lemma finrank_range_rowMap (b : ι → K → ℂ) (J : Finset ι) :
     finrank ℂ (LinearMap.range (rowMap b (fun _ => 1) J)) = frk b J := by
-  have h := Matrix.rank_eq_finrank_span_row
-    (Matrix.of fun (j : J) k => (fun _ => (1 : ℂ)) (j : ι) * b j k)
   have hs : Set.range (Matrix.of fun (j : J) k => (fun _ => (1 : ℂ)) (j : ι) * b j k).row =
       b '' (J : Set ι) := by
     rw [Set.image_eq_range]
     congr 1
     funext j k
     simp [Matrix.row]
-  rw [Matrix.rank, hs] at h
-  exact h
+  rw [rowMap, Matrix.finrank_range_mulVecLin, ← Matrix.finrank_span_range_row, hs]
+  rfl
 
 /-- Restriction never increases rank: `rrk a U J ≤ frk a J`. -/
 lemma rrk_le_frk (a : ι → K → ℂ) (U : Submodule ℂ (K → ℂ)) (J : Finset ι) :
@@ -380,7 +378,7 @@ lemma apply_eq_zero_of_mem_omega [DecidableEq K] {O : Finset K} {u : K → ℂ} 
     rw [omega, Submodule.span_le]
     rintro _ ⟨⟨o, ho⟩, rfl⟩
     simp only [SetLike.mem_coe, LinearMap.mem_ker, LinearMap.proj_apply]
-    rw [Pi.single_apply, if_neg (by rintro rfl; exact hk ho)]
+    rw [Pi.single_apply, ite_eq_right (by rintro rfl; exact hk ho)]
   exact hle hu
 
 omit [Fintype K] in

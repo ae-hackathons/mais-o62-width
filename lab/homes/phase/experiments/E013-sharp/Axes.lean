@@ -59,27 +59,27 @@ lemma offset_axis (em : E.Match V k') (thin : Thin E) (sb : Supported s (Hit E))
       · refine mem_span_singleton.mpr ⟨a,?_⟩
         funext i
         by_cases hi : Hit E i
-        · simp only [T,trim,Block.sqR,if_pos hi,Pi.smul_apply,smul_eq_mul]
+        · simp only [T,trim,Block.sqR,ite_eq_left hi,Pi.smul_apply,smul_eq_mul]
           exact (ha' i).symm.trans (congrArg Complex.re (hq i (es i hi)))
         · simp [T,trim,Block.sqR,hi,hzero i hi]
       · refine mem_span_singleton.mpr ⟨b,?_⟩
         funext i
         by_cases hi : Hit E i
-        · simp only [T,trim,Block.sqI,if_pos hi,Pi.smul_apply,smul_eq_mul]
+        · simp only [T,trim,Block.sqI,ite_eq_left hi,Pi.smul_apply,smul_eq_mul]
           exact (hb' i).symm.trans (congrArg Complex.im (hq i (es i hi)))
         · simp [T,trim,Block.sqI,hi,hzero i hi]
     · constructor
       · refine mem_span_singleton.mpr ⟨a,?_⟩
         funext i
         by_cases hi : Hit E i
-        · simp only [T,trim,Block.sqR,if_pos hi,Pi.smul_apply,smul_eq_mul]
+        · simp only [T,trim,Block.sqR,ite_eq_left hi,Pi.smul_apply,smul_eq_mul]
           simpa only [Complex.star_def,Complex.conj_re] using
             (ha' i).symm.trans (congrArg Complex.re (hq i (es i hi)))
         · simp [T,trim,Block.sqR,hi,hzero i hi]
       · refine mem_span_singleton.mpr ⟨-b,?_⟩
         funext i
         by_cases hi : Hit E i
-        · simp only [T,trim,Block.sqI,if_pos hi,Pi.smul_apply,smul_eq_mul,neg_mul]
+        · simp only [T,trim,Block.sqI,ite_eq_left hi,Pi.smul_apply,smul_eq_mul,neg_mul]
           have hl' := (hb' i).symm.trans (congrArg Complex.im (hq i (es i hi)))
           simpa only [Complex.star_def,Complex.conj_im,neg_neg] using congrArg Neg.neg hl'
         · simp [T,trim,Block.sqI,hi,hzero i hi]

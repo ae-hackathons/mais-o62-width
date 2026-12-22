@@ -12,7 +12,7 @@ theorem kernel_dim {V : Readout} (ho : Function.Surjective V) : finrank ℝ (ker
   rw [hy, hh] at h
   omega
 
-private lemma add_products {V : Readout} {B : Block} {k : Bool} {K : Space}
+lemma add_products {V : Readout} {B : Block} {k : Bool} {K : Space}
     (hm : B.Match V k) (hk : K ≤ ker V) :
     finrank ℝ (K ⊔ B.products : Space) = finrank ℝ K + 2 := by
   have hd : Disjoint K B.products := by
@@ -45,9 +45,9 @@ theorem joint_rank {V B E} (h : Coeff V B E) : finrank ℝ (joint V B E) = 7 := 
     simp [hc, hd']
   have hs := finrank_sup_add_finrank_inf_eq (ker V ⊔ B.products) E.products
   rw [disjoint_iff.mp hd, add_products h.bm le_rfl, kernel_dim h.onto, Block.rank_products h.em] at hs
-  simpa [joint] using hs
+  simpa [joint] using! hs
 
-private lemma sample_bound {W : Space} {n : ℕ} (s : Fin n → Ix)
+lemma sample_bound {W : Space} {n : ℕ} (s : Fin n → Ix)
     (h : ∀ x ∈ W, (∀ k, x (s k) = 0) → x = 0) : finrank ℝ W ≤ n := by
   let F : W →ₗ[ℝ] (Fin n → ℝ) :=
     { toFun := fun x k => x.val (s k)

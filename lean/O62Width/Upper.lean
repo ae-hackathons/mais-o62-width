@@ -1,4 +1,4 @@
-import MAIS.O62.LowerBound
+import Philos.MAIS.O62LowerBound
 import MAIS.O62.O62Upper
 import Philos.MAIS.O62Width12
 
@@ -125,7 +125,7 @@ theorem fitsConst_upper (p : ℕ) (hodd : Odd p) : FitsConst p (2 * p - 2 - savi
   have f7 : FitsConst 7 (2 * 7 - 3) := fitsConst_seven
   unfold savings
   by_cases h3 : 3 ∣ p <;> by_cases h5 : 5 ∣ p <;> by_cases h7 : 7 ∣ p <;>
-    simp only [h3, h5, h7, if_true, if_false, Nat.reduceAdd, Nat.sub_zero]
+    simp only [h3, h5, h7, ite_true, ite_false, Nat.reduceAdd, Nat.sub_zero]
   · exact fitsConst_save_three hodd h3 h5 h7
   · exact fitsConst_save_two hodd h3 h5 (by decide) (by norm_num) (by norm_num) f3 f5
   · exact fitsConst_save_two hodd h3 h7 (by decide) (by norm_num) (by norm_num) f3 f7

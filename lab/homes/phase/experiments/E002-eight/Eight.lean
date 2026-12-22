@@ -1,5 +1,5 @@
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
@@ -66,8 +66,8 @@ lemma delta (a c : R) :
   have h := kernel (a-c)
   rw [dsub, sub_eq_add_neg, sub_eq_add_neg, cadd, cadd, cneg, cneg, sneg, sneg, ← sub_eq_add_neg] at h
   split
-  · next he => rw [if_pos (sub_eq_zero.mpr he)] at h; linear_combination h/5
-  · next he => rw [if_neg (mt sub_eq_zero.mp he)] at h; linear_combination h/5
+  · next he => rw [ite_eq_left (sub_eq_zero.mpr he)] at h; linear_combination h/5
+  · next he => rw [ite_eq_right (mt sub_eq_zero.mp he)] at h; linear_combination h/5
 
 abbrev J := Fin 8
 def Z (a : R) := C a - S a

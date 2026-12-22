@@ -10,7 +10,7 @@ Write $p=2m+1$, and let $f$ be 1 if 3 divides $p$, otherwise 0.
 
 | Result | Status |
 |---|---|
-| **Theorem A.** $H(p)\ge 1+4m-\lfloor (m+f)/2\rfloor\approx 1.75p$ for every odd $p$ | **Lean 4**: `O62Width.width_lower` in [lean/](lean/), on Seinari's definition `IsExactFitP`, standard axioms only. No human referee yet. |
+| **Theorem A.** $H(p)\ge 1+4m-\lfloor (m+f)/2\rfloor\approx 1.75p$ for every odd $p$ | **Lean 4**: `O62Width.width_lower` in [lean/](lean/), using Owen's `IsExactFitP` as in #94, standard axioms only. No human referee yet. |
 | **Theorem B.** $U-\lfloor d/3\rfloor\le H(G)\le U-h\approx 1.83p$ for every odd abelian group; exact for $\mathbb F_7^r$ (89 at $r=2$) | **Upper bound, cyclic $p$: Lean 4** (`O62Width.width_upper`, standard axioms only). **Lower bound, cyclic $p$: complete paper proof, not yet in Lean.** Its key lemma E022 now has a self-contained proof ([lean/BLUEPRINT-B-E022.md](lean/BLUEPRINT-B-E022.md)), found sound by an independent review ([R3](reviews/R3-E022.md)). Non-cyclic groups need E022 restated. |
 | **Theorem C.** At $p=5$, single-frequency tables on one side force width 9, and every 8-neuron circuit has at least 3 neurons mixing both frequency pairs on both inputs | **Lean 4**, standard axioms only |
 
@@ -32,17 +32,22 @@ Exact values $H(3)=4$, $H(5)=8$, $H(7)=12$ and the earlier general bounds are du
 
 ## Replay
 
+Both replays use Lean and Mathlib 4.37.1. The main project imports the upper-bound constructions from
+`mais-lean` at `a06426c`. The [vendored Fourier lemmas](lean/Owen/README.md) keep Owen’s exact-fit
+definition and the declaration names used in #94. The separate modulus-five replay keeps its own
+versioned cache under `.proof-cache/`.
+
 ```sh
-# Theorem A and Theorem B's upper bound: Lean 4.33.0 via elan; Mathlib and Seinari's mais-lean pinned in lean/lake-manifest.json
+# Theorem A and the upper bound of Theorem B
 cd lean
 lake exe cache get               # once
-./replay.sh                      # from-scratch build (one to two minutes on a 16-core Mac) and axiom check, writes REPLAY.log
-lake env lean AxiomsCheck.lean   # width_lower and width_upper: [propext, Classical.choice, Quot.sound]
+./replay.sh                      # rebuild the project and check axioms, writing REPLAY.log
+lake env lean AxiomsCheck.lean   # print both bounds, fitsConst_seven and their axioms
 cd ..
 ```
 
 ```sh
-# Theorem C and the other p=5 results: Lean 4.24.0 with Mathlib v4.24.0 (the script pins the commit)
+# Theorem C and the other p=5 results
 lab/proofs/verify.sh --prepare   # once
 lab/proofs/verify.sh             # rebuilds every module, warnings are errors, checks axioms
 ```

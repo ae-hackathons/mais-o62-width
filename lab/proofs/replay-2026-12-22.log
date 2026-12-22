@@ -1,0 +1,88 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking Eight
+'WidthFive.width_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthFive.remove_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Obstruction
+'Phase.noThreeDirections' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cubic
+'Mixing.four_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fourier
+Checking Reduction
+Checking Rigidity
+'Lower.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Harmonics
+Checking Minimum
+'Lower.no_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lower.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SideDefs
+Checking Characters
+'Sides.pure_iff_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SideFourier
+'Sides.equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Directions
+'Sides.square_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sides.profile_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SideRank
+'Sides.no_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Nine
+'Sides.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BothSides
+'Sides.both_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sides.pure_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OverlapDefs
+Checking CountWitness
+'Overlap.witness_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FullFourier
+'Overlap.coefficients_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sampling
+Checking JointRank
+'Overlap.kernel_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.joint_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.sample_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.exclusive_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProductLines
+'Overlap.support_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.good_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.good_on_line_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.pure_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Crossing
+Checking Exclusive
+'Overlap.exclusive_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Remainder
+'Overlap.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Overlap
+'Overlap.escapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.positive_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpDefs
+Checking RestrictionDefs
+Checking StrongFourier
+'Sharp.strong_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Separation
+Checking Restricted
+'Sharp.trim_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Axes
+'Sharp.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sharp
+'Sharp.must_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.count_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.count_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.sharp_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Scope
+'PhaseAudit.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseAudit.pure_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseAudit.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking VectorGrid
+'VectorFive.grids' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking VectorCircuit
+'VectorFive.Grid.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorFive.Grid.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorFive.Grid.delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking VectorMix
+'VectorFive.Grid.which' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorFive.Grid.count_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking VectorWitness
+'VectorFive.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorFive.checks' depends on axioms: [propext, Classical.choice, Quot.sound]

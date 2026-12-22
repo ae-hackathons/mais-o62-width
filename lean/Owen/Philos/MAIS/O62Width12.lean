@@ -27,7 +27,7 @@ All entries lie in the degree-84 field `K = ℚ(g₀, k₀)`, where `g₀` is a 
 Translation loss: none. `IsExactFitP 7 12` is the problem's `W₀(7, 12) ≠ ∅`.
 -/
 import Mathlib
-import MAIS.O62.LowerBound
+import Philos.MAIS.O62LowerBound
 import Philos.MAIS.O62.EulerJacobi
 import Philos.MAIS.O62.PackedPoly
 import Philos.MAIS.O62Width12Data
@@ -179,8 +179,8 @@ theorem fit_of_roots (hg : peval g0 mG = 0) (hk : peval k0 pK = 0) (hτ : Strict
       rw [← ZMod.val_add, ZMod.val_injective 7 |>.eq_iff]
     unfold delta
     by_cases h : a + b = c
-    · rw [if_pos (this.mp h), if_pos h]; simp
-    · rw [if_neg (fun h' => h (this.mpr h')), if_neg h]; simp
+    · rw [ite_eq_left (this.mp h), ite_eq_left h]; simp
+    · rw [ite_eq_right (fun h' => h (this.mpr h')), ite_eq_right h]; simp
   rw [← hdelta]
   unfold eqR at hR
   push_cast at hR

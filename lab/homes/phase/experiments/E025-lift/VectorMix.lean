@@ -78,7 +78,7 @@ theorem count_mix (g : Grid r D) : mixedCount g.u g.v g.W = 3 * ((5^r - 1) / 4) 
   have h (d : D) : (∑ j : Fin 7, if Mixer g.u g.v g.W (some (d,j)) then 1 else 0 : ℕ) = 3 := by
     simp only [g.which]
     decide
-  simp only [if_neg g.constant, zero_add, h, Finset.sum_const, Finset.card_univ, smul_eq_mul,
+  simp only [ite_eq_right g.constant, zero_add, h, Finset.sum_const, Finset.card_univ, smul_eq_mul,
     ← g.size]
   omega
 

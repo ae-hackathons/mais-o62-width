@@ -1,28 +1,28 @@
 #!/bin/sh
-# Replay with Lean 4.24.0 and the mathlib 4.24.0 checkout. No network by default.
+# Replay with Lean 4.37.1 and the mathlib 4.37.1 checkout. No network by default.
 set -eu
 root=$(CDPATH='' cd "$(dirname "$0")/../.." && pwd)
-cache=${PROOF_CACHE:-"$root/.proof-cache"}
+cache=${PROOF_CACHE:-"$root/.proof-cache/v4.37.1"}
 mathlib="$cache/mathlib"
 if [ -x "$cache/lean/bin/lean" ]; then
     export PATH="$cache/lean/bin:$PATH"
 fi
-pin=f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+pin=58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
 if [ "${1:-}" = "--prepare" ]; then
     mkdir -p "$cache"
     if [ ! -d "$mathlib" ]; then
-        git clone --depth 1 --branch v4.24.0 https://github.com/leanprover-community/mathlib4.git "$mathlib"
+        git clone --depth 1 --branch v4.37.1 https://github.com/leanprover-community/mathlib4.git "$mathlib"
     fi
 fi
 if [ ! -d "$mathlib" ]; then
-    echo 'Install Lean 4.24.0 or elan, then run this script with --prepare to download mathlib.' >&2
+    echo 'Install Lean 4.37.1 or elan, then run this script with --prepare to download mathlib.' >&2
     exit 1
 fi
 cd "$mathlib"
 test "$(git rev-parse HEAD)" = "$pin" || { echo "Expected mathlib $pin" >&2; exit 1; }
-lean --version | grep 'version 4\.24\.0,'
+lean --version | grep 'version 4\.37\.1,'
 if [ "${1:-}" = "--prepare" ]; then
-    lake exe cache get Mathlib/Data/Real/Sqrt.lean Mathlib/Tactic/FinCases.lean \
+    lake exe cache get Mathlib/Analysis/Real/Sqrt.lean Mathlib/Tactic/FinCases.lean \
       Mathlib/Tactic/Ring.lean Mathlib/Tactic/NormNum.lean Mathlib/Tactic/LinearCombination.lean \
       Mathlib/Data/Fin/VecNotation.lean Mathlib/Algebra/BigOperators/Fin.lean \
       Mathlib/LinearAlgebra/Complex/FiniteDimensional.lean \

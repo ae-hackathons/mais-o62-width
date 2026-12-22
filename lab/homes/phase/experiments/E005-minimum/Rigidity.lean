@@ -318,7 +318,6 @@ private lemma pair_geometry {P : Plane} {u v : A}
   have hz : (a*d - b*c) • P.other u = 0 := by
     have he := congrArg (fun z : ℂ => d • z) h₃
     have hf := congrArg (fun z : ℂ => b • z) h₄
-    dsimp only at he hf
     rw [smul_add, ← mul_smul, ← mul_smul, mul_comm d a, mul_comm d b, smul_zero] at he
     rw [smul_add, ← mul_smul, ← mul_smul, smul_zero] at hf
     rw [sub_smul, sub_eq_zero]

@@ -234,7 +234,7 @@ lemma exists_coeff (h : Reduced p ι X Y W) {B : Finset ι}
       Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩))
   rw [hspan, Set.image_eq_range, Submodule.mem_span_range_iff_exists_fun] at hmem
   obtain ⟨a, ha⟩ := hmem
-  refine ⟨fun j => if hj : j ∈ B then a ⟨j, hj⟩ else 0, fun j hj => dif_neg hj, ?_⟩
+  refine ⟨fun j => if hj : j ∈ B then a ⟨j, hj⟩ else 0, fun j hj => dite_eq_right hj, ?_⟩
   rw [← ha, ← Finset.sum_coe_sort B]
   refine Finset.sum_congr rfl fun j _ => ?_
   simp
@@ -661,20 +661,20 @@ lemma Emat_diag (h : Reduced p ι X Y W) (hE : Expansion X Y B c) {v : Fin m}
     rfl
   have hne : (kn v : NZ p) ≠ kp v := (kp_ne_kn v).symm
   have hleak := leak hI (fun j => X j (fr v)) (fun j => Y j (fr v)) (fun j => c (kp v) j)
-    (by have e := entry (kp v) (kp v); rw [diagT_apply, if_pos ⟨rfl, rfl⟩] at e; exact e)
+    (by have e := entry (kp v) (kp v); rw [diagT_apply, ite_eq_left ⟨rfl, rfl⟩] at e; exact e)
     (by
       have e := entry (kp v) (kn v)
-      rw [diagT_apply, if_neg (fun h => hne h.2)] at e
+      rw [diagT_apply, ite_eq_right (fun h => hne h.2)] at e
       simp only [← h.conjY]
       exact e)
     (by
       have e := entry (kn v) (kp v)
-      rw [diagT_apply, if_neg (fun h => hne h.1)] at e
+      rw [diagT_apply, ite_eq_right (fun h => hne h.1)] at e
       simp only [← h.conjX]
       exact e)
     (by
       have e := entry (kn v) (kn v)
-      rw [diagT_apply, if_neg (fun h => hne h.1)] at e
+      rw [diagT_apply, ite_eq_right (fun h => hne h.1)] at e
       simp only [← h.conjX, ← h.conjY]
       exact e)
   rcases hleak with hl | hl

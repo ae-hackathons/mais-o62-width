@@ -12,7 +12,7 @@ noncomputable section
 namespace Overlap
 open WidthFive Sides LinearMap
 
-private def wave (z : ℂ) (i : R) : ℝ := z.re * C i + z.im * S i
+def wave (z : ℂ) (i : R) : ℝ := z.re * C i + z.im * S i
 
 private lemma pure_form (u : Y) (h : Pure u) :
     ∃ (t : ℝ) (z e : ℂ), (z = 0 ∨ e = 0) ∧ ∀ i, u i = t + wave z i + wave e (D i) := by
@@ -23,7 +23,7 @@ private lemma pure_form (u : Y) (h : Pure u) :
   · refine ⟨t, 0, ⟨a,b⟩, Or.inl rfl, fun i => ?_⟩
     simp [hk, wave, arg, add_assoc]
 
-private lemma full_form (v : Y) :
+lemma full_form (v : Y) :
     ∃ (t : ℝ) (w e : ℂ), ∀ i, v i = t + wave w i + wave e (D i) := by
   obtain ⟨t,f,h⟩ := Lower.expand v
   refine ⟨t, ⟨f (1,0), f (Complex.I,0)⟩, ⟨f (0,1), f (0,Complex.I)⟩, fun i => ?_⟩
@@ -34,7 +34,7 @@ private lemma full_form (v : Y) :
   simp only [map_add, map_smul, smul_eq_mul, wave]
   ring
 
-private lemma unique_form {t s : ℝ} {z e w f : ℂ}
+lemma unique_form {t s : ℝ} {z e w f : ℂ}
     (h : ∀ i, t + wave z i + wave e (D i) = s + wave w i + wave f (D i)) :
     z = w ∧ e = f := by
   have he := Lower.unique (t-s) (z.re-w.re) (z.im-w.im) (e.re-f.re) (e.im-f.im) (by
@@ -45,7 +45,7 @@ private lemma unique_form {t s : ℝ} {z e w f : ℂ}
   simp only [sub_eq_zero] at he
   exact ⟨Complex.ext he.2.1 he.2.2.1, Complex.ext he.2.2.2.1 he.2.2.2.2⟩
 
-private lemma mixed_iff (u : Y) {t : ℝ} {z e : ℂ}
+lemma mixed_iff (u : Y) {t : ℝ} {z e : ℂ}
     (h : ∀ i, u i = t + wave z i + wave e (D i)) :
     ¬ Pure u ↔ z ≠ 0 ∧ e ≠ 0 := by
   constructor
@@ -64,14 +64,14 @@ private lemma mixed_iff (u : Y) {t : ℝ} {z e : ℂ}
     obtain ⟨rfl,rfl⟩ := unique_form (fun i => (h i).symm.trans (hu i))
     exact hs.elim hz he
 
-private def readout (W : Fin 8 → Y) : Readout where
+def readout (W : Fin 8 → Y) : Readout where
   toFun x c := ∑ j, W j c * x j
   map_add' x y := by funext c; simp [mul_add, Finset.sum_add_distrib]
   map_smul' r x := by funext c; simp [Finset.mul_sum, mul_left_comm]
 
 private def hidden (u v : R → H) (a b : R) : H := fun j => (u a j + v b j)^2
 
-private lemma onto (u v : R → H) (W : Fin 8 → Y) (h : Fits u v W) :
+lemma onto (u v : R → H) (W : Fin 8 → Y) (h : Fits u v W) :
     Function.Surjective (readout W) := by
   intro y
   refine ⟨∑ i, y i • hidden u v i 0, ?_⟩
@@ -79,7 +79,7 @@ private lemma onto (u v : R → H) (W : Fin 8 → Y) (h : Fits u v W) :
   funext c
   simp only [Finset.sum_apply, map_smul, Pi.smul_apply, smul_eq_mul]
   have ht (i : R) : readout W (hidden u v i 0) c = if i = c then 1 else 0 := by
-    simpa only [add_zero] using h i 0 c
+    simpa only [add_zero] using! h i 0 c
   simp [ht, mul_ite]
 
 private def row (t a b c d : H) (i : R) : H :=
@@ -97,14 +97,14 @@ private lemma coefficients (V : Readout) (r : R) (t a b c d : H) (s x y z w : �
     linear_combination hi)
   simpa only [sub_eq_zero] using hu
 
-private def re (f : Fin 8 → ℂ) : H := fun j => (f j).re
-private def im (f : Fin 8 → ℂ) : H := fun j => (f j).im
+def re (f : Fin 8 → ℂ) : H := fun j => (f j).re
+def im (f : Fin 8 → ℂ) : H := fun j => (f j).im
 
 /-- A nonconstant coefficient in the first input, as a table in the second. -/
 private def column (Q p : H) (B E : Block) (i : R) : H :=
   fun j => Q j + 4 * p j * (wave (B.w j) i + wave (E.w j) (D i))
 
-private lemma project_column (V : Readout) (r : R) (Q p : H) (B E : Block)
+lemma project_column (V : Readout) (r : R) (Q p : H) (B E : Block)
     (x y z w : ℝ) (h : ∀ i, V (column Q p B E i) r =
       x * C i + y * S i + z * C (D i) + w * S (D i)) :
     V Q r = 0 ∧
@@ -123,7 +123,7 @@ private lemma project_column (V : Readout) (r : R) (Q p : H) (B E : Block)
   simpa only [map_smul, Pi.smul_apply, smul_eq_mul] using hc
 
 /-- Squaring a wave at frequency two doubles it to minus frequency one. -/
-private lemma square (t : ℝ) (z e : ℂ) (i : R) (hs : z = 0 ∨ e = 0) :
+lemma square (t : ℝ) (z e : ℂ) (i : R) (hs : z = 0 ∨ e = 0) :
     2 * (t + wave z i + wave e (D i))^2 =
       (2*t^2 + z.re^2 + z.im^2 + e.re^2 + e.im^2) +
       C i * ((e^2).re + 4*t*z.re) + S i * (4*t*z.im - (e^2).im) +
@@ -163,10 +163,10 @@ private lemma square_coeffs {p t : ℝ} {x y z e : ℂ}
     rw [(hs (Or.inl hz)).1]
     apply Complex.ext <;> simp [hz]
 
-private def leftSquare (B E : Block) (j : Fin 8) (a : R) : ℝ :=
+def leftSquare (B E : Block) (j : Fin 8) (a : R) : ℝ :=
   2 * (B.t j + wave (B.z j) a + wave (E.z j) (D a))^2
 
-private def rightWave (B E : Block) (j : Fin 8) (b : R) : ℝ :=
+def rightWave (B E : Block) (j : Fin 8) (b : R) : ℝ :=
   wave (B.w j) b + wave (E.w j) (D b)
 
 private def baseline (B E : Block) (p : H) (b : R) : H := fun j =>
@@ -186,7 +186,7 @@ private lemma rows (u v : R → H) (B E : Block) (p : H) (x y : Z)
     hidden, h, rightWave, leftSquare, wave] at hj ⊢
   linear_combination -hj
 
-private lemma project_input (u v : R → H) (W : Fin 8 → Y) (h : Fits u v W)
+lemma project_input (u v : R → H) (W : Fin 8 → Y) (h : Fits u v W)
     (B E : Block) (p : H) (x y : Z)
     (hs : ∀ j a, leftSquare B E j a = p j + wave (x j) a + wave (y j) (D a))
     (huv : ∀ j a b, u a j + v b j =
@@ -212,7 +212,7 @@ private lemma project_input (u v : R → H) (W : Fin 8 → Y) (h : Fits u v W)
 
 /-- The two desired products and the two terms in the kernel come from
 the four real mixed coefficients in a single frequency pair. -/
-private lemma products (V : Readout) (B : Block) (k : Bool)
+lemma products (V : Readout) (B : Block) (k : Bool)
     (h : ∀ r,
       4 * V (re B.z * re B.w) r = 2 * cosOut k r ∧
       4 * V (re B.z * im B.w) r = 2 * sinOut k r ∧
@@ -240,7 +240,7 @@ private lemma products (V : Readout) (B : Block) (k : Bool)
 
 /-- All four real coefficients for unequal frequencies vanish.
 Combine them into products with either sign on the second frequency. -/
-private lemma tensor_zero (V : Readout) (z w : Z)
+lemma tensor_zero (V : Readout) (z w : Z)
     (h : ∀ r,
       4 * V (re z * re w) r = 0 ∧ 4 * V (re z * im w) r = 0 ∧
       4 * V (im z * re w) r = 0 ∧ 4 * V (im z * im w) r = 0) :

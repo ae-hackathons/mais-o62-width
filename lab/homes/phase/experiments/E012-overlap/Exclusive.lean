@@ -10,7 +10,7 @@ open Sides Module LinearMap Submodule
 
 variable {V : Readout} {B E : Block} {k : Bool} {P : Rows} {r s : H}
 
-private lemma one_of_good (hl : Line (ker V) P r) (hp : ∀ i, P i → Excl B E i)
+lemma one_of_good (hl : Line (ker V) P r) (hp : ∀ i, P i → Excl B E i)
     (hs : ∃ z ∈ ker V, ∀ i, P i → z i ≠ 0)
     (hg : ∃ c : ℂ, ∀ i, P i → B.z i * B.w i = (r i : ℂ) * c) :
     One (joint V B E) P := by
@@ -27,7 +27,7 @@ private lemma one_of_good (hl : Line (ker V) P r) (hp : ∀ i, P i → Excl B E 
   simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im]
   ring
 
-private lemma two_of_pure (br : B.Reject V) (hm : Marginal (ker V) B E)
+lemma two_of_pure (br : B.Reject V) (hm : Marginal (ker V) B E)
     (hl : Line (ker V) (Excl B E) r) (hr : Supported r (Hit B))
     (hi : SomeRow (Excl B E)) (he : ∀ i, Excl B E i → ¬ Meet E.z B.w i) :
     Two (joint V B E) (Excl B E) := by
@@ -46,7 +46,7 @@ private lemma two_of_pure (br : B.Reject V) (hm : Marginal (ker V) B E)
 private lemma cross_disjoint {i : Ix} (h : Excl B E i) (a : Meet B.z E.w i)
     (b : Meet E.z B.w i) : False := h.2 ⟨b.1,a.2⟩
 
-private lemma partition_two (hd : finrank ℝ (ker V) = 3) (br : B.Reject V)
+lemma partition_two (hd : finrank ℝ (ker V) = 3) (br : B.Reject V)
     (dc : Tensor (ker V) B.z E.w) (ec : Tensor (ker V) E.z B.w)
     (hr : r ∈ ker V) (hs : s ∈ ker V) (ra : Supported r (Hit B)) (sb : Supported s (Hit E))
     (hj : SomeRow (Excl E B)) (di : ∃ i, Excl B E i ∧ Meet B.z E.w i)
@@ -104,7 +104,7 @@ theorem exclusive_sample (hd : finrank ℝ (ker V) = 3)
     by_cases ei : ∃ i, Excl B E i ∧ Meet E.z B.w i
     · have hh := one_of_good hl (fun _ h => h) ⟨r,hr,hrp⟩ (good_on_line_right br hl ec ei)
       exact ⟨hh.two,fun _ => hh⟩
-    push_neg at di ei
+    push Not at di ei
     refine ⟨two_of_pure br hm hl ra hi ei,fun hh => ?_⟩
     obtain ⟨i,hi⟩ := hi
     exact (hh.elim (fun h => di i hi (h i hi)) (fun h => ei i hi (h i hi))).elim

@@ -56,7 +56,8 @@ private lemma agrees (u v : Fin 5 → Fin 8 → ℝ) (W : Fin 8 → Fin 5 → �
   unfold mixedCount Sharp.mixedSet
   congr 1
   ext j
-  simp only [Finset.mem_filter,Overlap.Common,Sides.pure_iff_character,Active,Pure,Sides.Active]
+  rw [Finset.mem_filter, Finset.mem_filter]
+  simp only [Overlap.Common, Sides.pure_iff_character, Active, Pure, Sides.Active]
 
 /-- At least three active neurons each mix both input tables. The
 lower bound is attained by a single explicit choice of the weights. -/

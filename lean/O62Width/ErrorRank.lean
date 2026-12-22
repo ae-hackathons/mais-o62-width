@@ -58,7 +58,7 @@ theorem error_rank {ι M O C : Type*} [Fintype ι] [Fintype O] [Fintype C] [Deci
     simp only [SetLike.mem_coe, LinearMap.mem_ker, f, Fintype.linearCombination_apply,
       Matrix.row, D, Matrix.of_apply, sub_smul, Finset.sum_sub_distrib, hsame, sub_self]
   have hD_le : D.rank ≤ finrank ℂ (LinearMap.ker f) := by
-    rw [Matrix.rank_eq_finrank_span_row]
+    rw [← Matrix.finrank_span_range_row]
     exact Submodule.finrank_mono hrow
   have hrn := LinearMap.finrank_range_add_finrank_ker f
   rw [Fintype.range_linearCombination, Module.finrank_fintype_fun_eq_card] at hrn

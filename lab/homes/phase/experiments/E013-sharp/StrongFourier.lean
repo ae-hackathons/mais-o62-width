@@ -12,8 +12,6 @@ noncomputable section
 namespace Sharp
 open Overlap Sides LinearMap
 open WidthFive (R D)
-open private wave full_form unique_form mixed_iff readout onto re im square
-  leftSquare rightWave project_input project_column products tensor_zero from FullFourier
 
 /-- Doubling frequency two gives minus frequency one. Thus the
 quadratic term in the first coefficient carries a conjugation. -/

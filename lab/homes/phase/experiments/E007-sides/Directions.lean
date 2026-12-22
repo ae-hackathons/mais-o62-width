@@ -19,7 +19,7 @@ private lemma pair_rank (x y : H) :
   · intro h
     by_contra! hz
     have bound (v : H) : finrank ℝ (Submodule.span ℝ ({v} : Set H)) ≤ 1 := by
-      simpa using (finrank_span_finset_le_card (R := ℝ) ({v} : Finset H))
+      simpa using! (finrank_span_finset_le_card (R := ℝ) ({v} : Finset H))
     by_cases hy : y = 0
     · rw [Set.pair_comm, hy, Submodule.span_insert_eq_span (Submodule.zero_mem _)] at h
       have := bound x

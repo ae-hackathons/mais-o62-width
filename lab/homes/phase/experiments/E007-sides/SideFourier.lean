@@ -47,7 +47,7 @@ private lemma onto (u v : R → H) (W : Fin 8 → Y) (h : Fits u v W) :
   funext c
   simp only [Finset.sum_apply, map_smul, Pi.smul_apply, smul_eq_mul]
   have ht (i : R) : readout W (hidden u v i 0) c = if i = c then 1 else 0 := by
-    simpa only [add_zero] using h i 0 c
+    simpa only [add_zero] using! h i 0 c
   simp [ht, mul_ite]
 
 private def row (t a b c d : H) (i : R) : H :=
@@ -208,19 +208,19 @@ theorem equations (u v : Fin 5 → Fin 8 → ℝ) (W : Fin 8 → Fin 5 → ℝ)
   have h₁ (r : R) := project_column V r (E.sqR + (4 : ℝ) • B.linR) (re B.z) B E
     (2*cosOut false r) (2*sinOut false r) 0 0 (by
       intro b
-      simpa only [zero_mul, add_zero] using (ha b r).1)
+      simpa only [zero_mul, add_zero] using! (ha b r).1)
   have h₂ (r : R) := project_column V r (-(E.sqI - (4 : ℝ) • B.linI)) (im B.z) B E
     (2*sinOut false r) (-(2*cosOut false r)) 0 0 (by
       intro b
-      simpa only [zero_mul, add_zero, neg_mul, sub_eq_add_neg] using (ha b r).2.1)
+      simpa only [zero_mul, add_zero, neg_mul, sub_eq_add_neg] using! (ha b r).2.1)
   have h₃ (r : R) := project_column V r (B.sqR + (4 : ℝ) • E.linR) (re E.z) B E
     0 0 (2*cosOut true r) (2*sinOut true r) (by
       intro b
-      simpa only [zero_mul, zero_add] using (ha b r).2.2.1)
+      simpa only [zero_mul, zero_add] using! (ha b r).2.2.1)
   have h₄ (r : R) := project_column V r (B.sqI + (4 : ℝ) • E.linI) (im E.z) B E
     0 0 (2*sinOut true r) (-(2*cosOut true r)) (by
       intro b
-      simpa only [zero_mul, zero_add, neg_mul, sub_eq_add_neg] using (ha b r).2.2.2)
+      simpa only [zero_mul, zero_add, neg_mul, sub_eq_add_neg] using! (ha b r).2.2.2)
   obtain ⟨bm,br⟩ := products V B false (fun r =>
     ⟨(h₁ r).2.1, (h₁ r).2.2.1, (h₂ r).2.1, (h₂ r).2.2.1⟩)
   obtain ⟨em,er⟩ := products V E true (fun r =>

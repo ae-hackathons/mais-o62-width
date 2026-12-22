@@ -30,7 +30,6 @@ private lemma vanish (s : Finset (Fin 6)) (w t a b : Fin 6 → ℝ) (r c e : ℝ
     (2 * ∑ j ∈ s, w j*(a j*b j)) (by
       intro i
       have hh := congrArg (fun z : ℝ => 2*z) (h i)
-      dsimp only at hh
       rw [mul_sum] at hh
       simp only [square, sum_add_distrib, ← sum_mul, ← mul_sum] at hh
       linear_combination hh)

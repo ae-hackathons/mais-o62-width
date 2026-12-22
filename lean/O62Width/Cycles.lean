@@ -127,7 +127,7 @@ lemma depth_lt {σ : Perm P} {S : Finset P} {u : P} (hu : u ∈ acyclicSet σ S)
   have h1 := exists_exit hu
   have h2 := exists_exit hσu
   unfold depth
-  rw [dif_pos h1, dif_pos h2, Nat.lt_iff_add_one_le, Nat.le_find_iff]
+  rw [dite_eq_left h1, dite_eq_left h2, Nat.lt_iff_add_one_le, Nat.le_find_iff]
   intro n hn
   rcases n with _ | k
   · simpa using hu

@@ -56,7 +56,7 @@ private theorem slope_sum (x t : R) :
     ∑ a : R, score (x + a * t) = if t = 0 then 5 * score x else 0 := by
   by_cases h : t = 0
   · simp [h, R]
-  rw [if_neg h]
+  rw [ite_eq_right h]
   have cancel : ∀ d a b : R, d ≠ 0 → a*d = b*d → a = b := by decide
   have inj : Function.Injective (fun a : R => x + a*t) :=
     fun a b he => cancel t a b h (add_left_cancel he)
@@ -95,14 +95,14 @@ def Grid.grow (g : Grid r D) : Grid (r+1) (Option (D × R)) where
           cases i using Fin.cases
           · exact h
           · exact congrFun hr _
-      simp only [if_pos h, ← Finset.mul_sum, hz]
+      simp only [ite_eq_left h, ← Finset.mul_sum, hz]
       have hc := g.count (rest z)
       rw [show score (z 0) = 4 by norm_num [score, h]]
       split <;> rename_i he
-      · rw [if_pos he] at hc
+      · rw [ite_eq_left he] at hc
         rw [pow_succ]
         linear_combination 5 * hc
-      · rw [if_neg he] at hc
+      · rw [ite_eq_right he] at hc
         linear_combination 5 * hc
     · have hz : z ≠ 0 := fun he => h (congrFun he 0)
       simp [score, h, hz]

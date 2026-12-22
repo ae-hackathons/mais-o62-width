@@ -45,7 +45,7 @@ lemma two_of_repr {W : Space} {P : Rows} {r f : H} {i : Ix} (hi : P i) (hri : r 
       linear_combination r i * xj - r j * xi)).resolve_right hj'
     have ha : a = 0 := (mul_eq_zero.mp (show a * r i = 0 by simpa [hb] using xi)).resolve_right hri
     simp [he l hl,ha,hb]
-  · push_neg at hh
+  · push Not at hh
     refine ⟨i,i,fun x hx xi _ l hl => ?_⟩
     obtain ⟨a,b,he⟩ := h x hx
     rw [he i hi] at xi

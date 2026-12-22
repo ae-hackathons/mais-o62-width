@@ -1,4 +1,4 @@
-import MAIS.O62.LowerBound
+import Philos.MAIS.O62LowerBound
 import O62Width.Defs
 
 /-!
@@ -51,7 +51,7 @@ the left single-input term `∑ₜ F f t · F f (k − t) + 2 · F g 0 · F f k`
 lemma unit_coeff_k0 (f g : ZMod p → ℝ) {k : ZMod p} (hk : k ≠ 0) :
     ∑ a, ∑ b, (((f a + g b) ^ 2 : ℝ) : ℂ) * (ch (-(k * a)) * ch (-(0 * b))) =
       ∑ t, F f t * F f (k - t) + 2 * F g 0 * F f k := by
-  rw [unit_coeff, sum_ch_neg_mul, sum_ch_neg_mul, if_pos rfl, if_neg hk, zero_mul, add_zero,
+  rw [unit_coeff, sum_ch_neg_mul, sum_ch_neg_mul, ite_eq_left rfl, ite_eq_right hk, zero_mul, add_zero,
     ← conv_sq]
   ring
 
@@ -67,7 +67,7 @@ lemma sum_coeff_k0 (G : ZMod p → ℝ) {k : ZMod p} (hk : k ≠ 0) :
     congr 1
     exact Fintype.sum_equiv (Equiv.addLeft a) _ _ (fun _ => rfl)
   simp_rw [this]
-  rw [← Finset.mul_sum, sum_ch_neg_mul, if_neg hk, mul_zero]
+  rw [← Finset.mul_sum, sum_ch_neg_mul, ite_eq_right hk, mul_zero]
 
 variable {H : ℕ} {x y : Fin H → ZMod p → ℝ} {V : ZMod p → Fin H → ℝ}
 
@@ -141,9 +141,9 @@ theorem reduce {p H : ℕ} [NeZero p] {x y : Fin H → ZMod p → ℝ} {V : ZMod
       rw [← Finset.mul_sum, sum_ch_mul_ch_neg]
       by_cases hik : k = i
       · subst hik; simp only [and_self, ↓reduceIte]; ring
-      · rw [if_neg (Ne.symm hik), if_neg (fun hh => hik hh.1), mul_zero]
-    · simp only [if_neg hkl, mul_zero, Finset.sum_const_zero]
-      rw [if_neg (fun hh => hkl (hh.1.trans hh.2.symm))]
+      · rw [ite_eq_right (Ne.symm hik), ite_eq_right (fun hh => hik hh.1), mul_zero]
+    · simp only [ite_eq_right hkl, mul_zero, Finset.sum_const_zero]
+      rw [ite_eq_right (fun hh => hkl (hh.1.trans hh.2.symm))]
   · intro i k hk
     have e : ∀ j : {j : Fin H // j ≠ j0},
         Lrow (fun j : {j : Fin H // j ≠ j0} => F (x j.1)) (fun j => F (y j.1)) j k =

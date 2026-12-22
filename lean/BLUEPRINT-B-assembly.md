@@ -556,8 +556,8 @@ the previous agent against this project's toolchain with standard axioms only
    `O62Width12Data` (generated, 120 KB), `Formula`, `Check0..6`, `CheckE`, `Sound`, `Intervals`,
    `Roots`, `O62Width12` (1280 lines together), and `IsExactFitP` (retarget to
    `MAIS.O62.LowerBound.IsExactFitP` instead of importing Owen's 1070-line `O62LowerBound`).
-   Owen built them with Lean 4.33.1 / Mathlib `v4.33.1`; this project pins Lean 4.33.0 / Mathlib
-   `db584cd`. Compile status against this project: see 4.5.
+   Owen built them with Lean and Mathlib 4.33.1. Section 4.5 records the initial test on 4.33.0.
+   The [current vendored files](Owen/README.md) build with Lean and Mathlib 4.37.1.
 3. **The assembly theorem** (~60 lines): `fits_upper : Odd p → 3 ≤ p → Fits p (2p − 1 − f − g − h)`
    by the eight cases of 4.3, then the `Fits ↔ IsExactFitP` bridge.
 
@@ -569,7 +569,7 @@ E028 §4's subgroup pull-back is `fitsConst_of_dvd`.
 
 `build_owen12.sh` (scratch only; `lean -o` into the scratch tree, never `lake build`) compiled
 Owen's `PackedPoly`, `EulerJacobi`, `O62Width12Data`, `Formula`, `Check0..6`, `CheckE`, `Sound`,
-`Intervals`, `Roots`, `O62Width12` **unchanged** with this project's Lean 4.33.0 / Mathlib
+`Intervals`, `Roots`, `O62Width12` **unchanged** with the original project pin of Lean 4.33.0 / Mathlib
 `db584cd`, replacing only Owen's `O62LowerBound` import by a 6-line shim containing the identical
 `IsExactFitP` definition (the full `O62LowerBound` pulls in `CMulRank` etc., not needed). All
 modules exit 0; total wall time about 2 minutes (kernel `decide` checks ≈ 11 s each);

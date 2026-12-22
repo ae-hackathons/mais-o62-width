@@ -6,11 +6,13 @@ The original paper proof is `../lab/homes/phase/experiments/E021-growth/PROOF.md
 
 ## Setup
 
-- Lean 4.33.0 through elan: run `export PATH=$HOME/.elan/bin:$PATH` first.
-- Mathlib is pinned at `db584cd` (August 2026) and prebuilt. Its source is in `.lake/packages/mathlib/Mathlib`.
+- Lean 4.37.1 through elan: run `export PATH=$HOME/.elan/bin:$PATH` first.
+- Mathlib is pinned at `58f6e1a` (v4.37.1) and prebuilt. Its source is in `.lake/packages/mathlib/Mathlib`.
   Search it with `grep -rn` to find lemma names; names changed a lot in 2025–2026, so check before using one
   from memory.
-- Seinari's and Owen's O62 code is in `.lake/packages/MAIS/MAIS/O62` (CC BY 4.0). Only `Reduce.lean` imports it.
+- `Upper.lean` imports `MAIS.O62.O62Upper` from the pinned `mais-lean` dependency.
+  For the exact-fit predicate and Fourier lemmas, import `Philos.MAIS.O62LowerBound` from `Owen/`.
+  See `Owen/README.md` for the namespace and dependency details.
 
 ## Checking your file
 

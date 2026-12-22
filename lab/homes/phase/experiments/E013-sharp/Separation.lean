@@ -5,8 +5,6 @@ Each set carries at least three dimensions of the joint space. -/
 noncomputable section
 namespace Overlap
 open Sharp Sides LinearMap Submodule Module
-open private partition_two one_of_good two_of_pure from Exclusive
-open private sample_bound add_products from JointRank
 
 variable {V : Readout} {B E : Block} {k k' : Bool} {r s : H}
 
@@ -69,7 +67,7 @@ theorem away (hd : finrank ℝ (ker V) = 3) (bm : B.Match V k) (br : B.Reject V)
     · exact (one_of_good lin (fun _ hx => hx) ⟨r,hr,rp⟩ (good_on_line br lin dc di)).two
     by_cases ei : ∃ i, Excl B E i ∧ Meet E.z B.w i
     · exact (one_of_good lin (fun _ hx => hx) ⟨r,hr,rp⟩ (good_on_line_right br lin ec ei)).two
-    push_neg at ei
+    push Not at ei
     exact two_of_pure br hm lin ra (h.excl bm) ei
   intro x hx hz
   exact off_line hd hr hs (h.excl bm) rp sz ⟨l,(sb l).mpr hl⟩ nl x hx (fun j hj => hz j hj.1)
