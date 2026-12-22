@@ -135,7 +135,7 @@ footer{font-size:14px;color:var(--soft)}
 <h2>Bounds by modulus</h2>
 <p>Lower bounds on the least width <i>H</i>(<i>p</i>), against the best known circuit. The highlighted row follows the slider.</p>
 <div class="tbl"><table><thead><tr><th><i>p</i></th><th>Owen, Lean</th><th>Seinari, Lean</th><th>E021, Lean</th><th>E028, paper*</th><th>Best circuit</th></tr></thead><tbody id="tbody"></tbody></table></div>
-<p style="font-size:14px;color:var(--soft);margin-top:10px">* A complete paper proof, found sound by an independent review, not yet checked in Lean. Owen's bound is (3<i>p</i>+1)/2, Seinari's is (3<i>p</i>+3)/2 for <i>p</i> ≥ 7. At <i>p</i> = 3, 5 and 7 the exact values 4, 8 and 12 are known.</p>
+<p style="font-size:14px;color:var(--soft);margin-top:10px">* A complete paper proof, found sound by an independent review, not yet checked in Lean. Owen's bound is (3<i>p</i>+1)/2, Seinari's is (3<i>p</i>+3)/2 for <i>p</i> ≥ 7. At <i>p</i> = 3, 5, 7 and 9 the exact values 4, 8, 12 and 16 are known.</p>
 </div>
 </section>
 
@@ -185,7 +185,7 @@ function drawRows(p){
   <div class="cap" style="left:${x(b.up)}"></div>
   <div class="dot ${r.cls}" style="left:${x(v)}" title="${r.who}: H(${p}) ≥ ${v}"></div></div></div>`}).join('');
   const open=k=>b.up-b[k]+1;
-  $('readout').innerHTML=p===7?`At <i>p</i> = 7 every bound from Seinari on meets the circuit: <b>H(7) = 12</b>, first proved by Owen and Claude Opus.`:
+  $('readout').innerHTML=p===7?`At <i>p</i> = 7 every bound from Seinari on meets the circuit: <b>H(7) = 12</b>, first proved by Owen and Claude Opus.`:p===9?`At <i>p</i> = 9 the best circuit uses 16 neurons, and Gunuganti's Lean proof (MAIS issue #102) shows that none uses fewer: <b>H(9) = 16</b>. Seinari's bound and both of ours give 15 here.`:
   `At <i>p</i> = ${p} the best circuit uses <b>${b.up}</b> neurons. Seinari's Lean bound is ${b.sein}, leaving ${open('sein')} possible widths. Our Lean-checked bound raises it to <b>${b.e21}</b> (${open('e21')} left), and our paper proof raises it to <b>${b.e28}</b> (${open('e28')} left).`;
   for(const btn of $('presets').children)btn.setAttribute('aria-pressed',+btn.dataset.p===p);
 }
@@ -212,12 +212,13 @@ function drawOrbit(p){
 }
 function drawTable(p){
   const ps=[7,9,11,13,15,17,19,21,23,25,31,49,101];if(!ps.includes(p)){ps.push(p);ps.sort((a,b)=>a-b)}
-  $('tbody').innerHTML=ps.map(q=>{const b=bounds(q);return `<tr class="${q===p?'sel':''}"><td>${q}</td><td>${q===7?'12 (exact)':b.owen}</td><td>${b.sein}</td><td class="mine">${b.e21}</td><td class="mine">${b.e28}</td><td>${b.up}</td></tr>`}).join('');
+  $('tbody').innerHTML=ps.map(q=>{const b=bounds(q);return `<tr class="${q===p?'sel':''}"><td>${q}</td><td>${q===7?'12 (exact)':b.owen}</td><td>${b.sein}</td><td class="mine">${b.e21}</td><td class="mine">${b.e28}</td><td>${q===9?'16 (exact)':b.up}</td></tr>`}).join('');
 }
 const STATUS=[
   {icon:'lean',label:'Checked in Lean 4',items:[
    'H(5) = 8, H(7) = 12 and H(p) ≥ (3p+1)/2 for odd p ≥ 5: Mitchell Owen and Claude Opus, October 2026 (MAIS issue #2).',
    'H(p) ≥ (3p+3)/2 for odd p ≥ 7, H(15) ≤ 27 and H(9) ∈ {15, 16}: Seinari, December 21 (MAIS issue #94).',
+   'H(9) = 16: Sai Arun Gunuganti with GPT-6.3 Astra and Claude Opus 5.6, December 22 (MAIS issue #102).',
    'E021, this lab: H(p) ≥ 1 + 4m − ⌊(m+f)/2⌋, about 1.75p, for every odd p ≥ 3, where p = 2m+1 and f = 1 if 3 divides p. Stated with Seinari’s definition of an exact fit (theorem O62Width.width_lower). It meets the known exact values at p = 3, 5 and 7.',
    'At p = 5, this lab: keeping one input side single-frequency forces 9 neurons, and every 8-neuron circuit has at least 3 neurons that mix both frequency pairs on both inputs, with 3 attained.',
    'E028’s upper bound for every odd p, this lab: H(p) ≤ 2p − 1 minus one for each of 3, 5 and 7 dividing p (theorem O62Width.width_upper). It combines Seinari’s Lean constructions for 3 and 5 with Owen and Claude Opus’s Lean width-12 fit at p = 7.',
