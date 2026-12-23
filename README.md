@@ -13,6 +13,7 @@ Write $p=2m+1$, and let $f$ be 1 if 3 divides $p$, otherwise 0.
 | **Theorem A.** $H(p)\ge 1+4m-\lfloor (m+f)/2\rfloor\approx 1.75p$ for every odd $p$ | **Lean 4**: `O62Width.width_lower` in [lean/](lean/), using Owen's `IsExactFitP` as in #94, standard axioms only. No human referee yet. |
 | **Theorem B.** $U-\lfloor d/3\rfloor\le H(G)\le U-h\approx 1.83p$ for every odd abelian group; exact for $\mathbb F_7^r$ (89 at $r=2$) | **Upper bound, cyclic $p$: Lean 4** (`O62Width.width_upper`, standard axioms only). **Lower bound, cyclic $p$: complete paper proof, not yet in Lean.** Its key lemma E022 now has a self-contained proof ([lean/BLUEPRINT-B-E022.md](lean/BLUEPRINT-B-E022.md)), found sound by an independent review ([R3](reviews/R3-E022.md)). Non-cyclic groups need E022 restated. |
 | **Theorem C.** At $p=5$, single-frequency tables on one side force width 9, and every 8-neuron circuit has at least 3 neurons mixing both frequency pairs on both inputs | **Lean 4**, standard axioms only |
+| **Theorem D.** For every odd $p$, single-frequency left tables force $H\ge 2p-1-f$. So when 5 or 7 divides $p$ ($p=5,7,15,21,25,35,\dots$), every minimum circuit has a neuron mixing frequencies on each input | **Lean 4** (`O62Width.Pure.pure_width`, `mixed_of_minimal`, `mixed_indispensable` in [lean/O62Width/Pure/](lean/O62Width/Pure/)), standard axioms only. Added December 23; the paper proof (E006) was in the first release. Rebuilt and checked again in a separate Codex session. |
 
 Exact values $H(3)=4$, $H(5)=8$, $H(7)=12$ and the earlier general bounds are due to Iris Shi and Opus, Mitchell Owen and Claude Opus, and Seinari ([MAIS #2](https://github.com/Math-for-AI-Safety/MAIS/issues/2), [#94](https://github.com/Math-for-AI-Safety/MAIS/issues/94)). Sai Arun Gunuganti proved $H(9)=16$ in Lean ([#102](https://github.com/Math-for-AI-Safety/MAIS/issues/102)); our bounds give 15 there. Theorem A generalizes the method of Owen and Claude Opus's proof that $H(7)=12$, and its component lemma is a special case of Lovitz and Petrov's splitting theorem (arXiv:2103.15633, Theorem 6). Credits are in Section 2 of the paper.
 
@@ -21,7 +22,7 @@ Exact values $H(3)=4$, $H(5)=8$, $H(7)=12$ and the earlier general bounds are du
 | Path | Contents |
 |---|---|
 | [PAPER.md](PAPER.md) | Theorems, proof outlines, verification status, credits, provenance |
-| [lean/](lean/) | Lean 4 proofs of Theorem A ([Main.lean](lean/O62Width/Main.lean); [BLUEPRINT-A.md](lean/BLUEPRINT-A.md) maps each module to the paper proof) and of Theorem B's upper bound ([Upper.lean](lean/O62Width/Upper.lean), using Owen's width-12 fit vendored in [lean/Owen/](lean/Owen/)). [REPLAY.log](lean/REPLAY.log) is a from-scratch build. Blueprints for Theorem B's lower bound are in `lean/BLUEPRINT-B-*.md` |
+| [lean/](lean/) | Lean 4 proofs of Theorem A ([Main.lean](lean/O62Width/Main.lean); [BLUEPRINT-A.md](lean/BLUEPRINT-A.md) maps each module to the paper proof) of Theorem B's upper bound ([Upper.lean](lean/O62Width/Upper.lean), using Owen's width-12 fit vendored in [lean/Owen/](lean/Owen/)) and of Theorem D ([Pure/](lean/O62Width/Pure/), plan in [BLUEPRINT-E031.md](lean/BLUEPRINT-E031.md)). [REPLAY.log](lean/REPLAY.log) is a from-scratch build. Blueprints for Theorem B's lower bound are in `lean/BLUEPRINT-B-*.md` |
 | [lab/homes/phase/experiments/E021-growth/PROOF.md](lab/homes/phase/experiments/E021-growth/PROOF.md) | Paper proof of Theorem A |
 | [E022-leakage](lab/homes/phase/experiments/E022-leakage/PROOF.md), [E023-minor](lab/homes/phase/experiments/E023-minor/PROOF.md), [E028-colors](lab/homes/phase/experiments/E028-colors/PROOF.md) | Full proof of Theorem B |
 | [lab/proofs/Scope.lean](lab/proofs/Scope.lean), [lab/proofs/verify.sh](lab/proofs/verify.sh) | Lean statements of Theorem C and the replay script |
@@ -38,11 +39,11 @@ definition and the declaration names used in #94. The separate modulus-five repl
 versioned cache under `.proof-cache/`.
 
 ```sh
-# Theorem A and the upper bound of Theorem B
+# Theorems A and D and the upper bound of Theorem B
 cd lean
 lake exe cache get               # once
 ./replay.sh                      # rebuild the project and check axioms, writing REPLAY.log
-lake env lean AxiomsCheck.lean   # print both bounds, fitsConst_seven and their axioms
+lake env lean AxiomsCheck.lean   # print both bounds, fitsConst_seven, Theorem D and their axioms
 cd ..
 ```
 
@@ -62,6 +63,6 @@ python3 numerics/twopair.py 11 1 3 8 2,6 40 0   # control, one more neuron: expe
 
 ## Provenance
 
-The mathematics was produced by AI. A Codex lab (GPT-6.3 Astra), directed by Lorenzo Vella, ran for December 18–21, 2026. Claude Opus 5.5 audited it, ran the numerical test, commissioned the independent reviews, wrote the paper and explainer, formalized Theorem A in Lean with Claude Opus 5.5 subagents, and wrote a self-contained proof of Lemma E022 that a separate subagent refereed. No human has refereed the proofs yet.
+The mathematics was produced by AI. A Codex lab (GPT-6.3 Astra), directed by Lorenzo Vella, ran for December 18–21, 2026. Claude Opus 5.5 audited it, ran the numerical test, commissioned the independent reviews, wrote the paper and explainer, formalized Theorem A in Lean with Claude Opus 5.5 subagents, and wrote a self-contained proof of Lemma E022 that a separate subagent refereed. On December 23 the lab, now run by Claude Opus 5.5 with Codex as a second checker, formalized Theorem D; a separate Codex session rebuilt and checked it. No human has refereed the proofs yet.
 
 Credit line: Lorenzo Vella, with GPT-6.3 Astra (Codex) and Claude Opus 5.5. License: CC BY 4.0, matching MAIS.

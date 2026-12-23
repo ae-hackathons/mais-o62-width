@@ -8,6 +8,7 @@
 > - **Theorem A** (about $7p/4$) is **checked in Lean 4**: `O62Width.width_lower` in [lean/](lean/), stated with Owen's `IsExactFitP` as in #94, no `sorry`, standard axioms only. The Lean proof follows the paper proof module by module ([lean/BLUEPRINT-A.md](lean/BLUEPRINT-A.md)).
 > - **Theorem B** (about $11p/6$). Its **lower bound for cyclic $p$ is a complete paper proof, not yet in Lean.** Its key lemma, E022, now has a self-contained proof ([lean/BLUEPRINT-B-E022.md](lean/BLUEPRINT-B-E022.md), written for formalization), which an independent review found sound ([R3](reviews/R3-E022.md)). The rest of the argument was read independently in [R2](reviews/R2-E021-E028.md). E022 is stated only for cyclic $p$; for non-cyclic groups, including $\mathbb F_7^r$, it must first be restated and reproved. Its **upper bound** for cyclic $p$, $H(p)\le 2p-1-(f+g+h)$, is **checked in Lean 4** (`O62Width.width_upper`).
 > - **Theorem C** (structure of minimum circuits at $p=5$) is **checked in Lean 4**. It extends results of Owen and Claude Opus, who proved $H(5)=8$ first.
+> - **Theorem D** (single-frequency neurons, every odd $p$) is **checked in Lean 4** (`O62Width.Pure`, added December 23). If every active neuron's left table is single-frequency, $H\ge 2p-1-\mathbf 1_{3\mid p}$; so when 5 or 7 divides $p$, every minimum circuit mixes frequencies on both inputs. The paper proof (E006) was in the first release. The Lean proof is new.
 > - The argument behind Theorem A generalizes **Mitchell Owen and Claude Opus's proof that $H(7)=12$**, from October 2026. The lab derived it without having seen that proof, but the method is theirs first.
 > - The mathematics was produced by AI systems. See [Provenance](#9-provenance).
 
@@ -35,6 +36,15 @@ The upper bound shares one constant neuron across all subgroups of order 3, 5 an
 Owen and Claude Opus's width-8 circuit has exactly three mixed neurons ([MAIS #2, October 12](https://github.com/Math-for-AI-Safety/MAIS/issues/2#issuecomment-6132277820)); it is the example that attains 3. Part 2 shows that every minimum circuit needs at least that many.
 
 So no minimum-width circuit at $p=5$ can be read one frequency per neuron. A search for "pure Fourier neurons" would miss all of them.
+
+**Theorem D** ([E006](lab/homes/phase/experiments/E006-cycles/PROOF.md), paper proof; Lean 4: [`O62Width.Pure`](lean/O62Width/Pure/Main.lean)). Call a table *pure* if it is a constant plus at most one cosine and sine pair: its Fourier transform vanishes at every nonzero frequency outside one pair $\pm k$. Otherwise it is *mixed*. A neuron is *active* if its output column is not zero. For every odd $p\ge3$:
+1. (`pure_width`) If every active neuron has a pure left table, then $H\ge 2p-1-f$. The right tables are unrestricted.
+2. (`mixed_both_sides`, `mixed_of_minimal`) If $5\mid p$ or $7\mid p$, every exact circuit of width at most $2p-1-(f+g+h)$, and so every minimum circuit, has an active neuron with a mixed left table, and an active neuron, possibly a different one, with a mixed right table.
+3. (`mixed_indispensable`) At those widths, the neurons with pure left tables cannot be refitted on their own: no output weights that vanish on every neuron with a mixed left table give an exact circuit. The same holds on the right.
+
+Part 2 follows from part 1 because the upper bound of Theorem B, $2p-1-(f+g+h)$, is below $2p-1-f$ exactly when 5 or 7 divides $p$. So mixing is forced at $p=5,7,15,21,25,35,\dots$ At $p=5$, Theorem C says more. At $p=9$ the pure bound is 16, which equals $H(9)$ (#102), so nothing is forced there. At a prime $p\ge11$ the pure bound is $2p-1$, so mixing is forced exactly if $H(p)\le 2p-2$, which is open. The bound in part 1 is attained at $p=5$: E007's 9-neuron circuit is pure on both sides (restated in Lean as `pure_satisfiable`).
+
+What Theorem D does not say. It concerns exact circuits at or below the best known width. It does not say how many neurons are mixed, or that any single mixed neuron is needed: part 3 only rules out refitting with every mixed neuron of one side removed. At a minimum width, removing any neuron already prevents an exact refit. Part 3 says more only at widths not known to be minimal, from $p=15$ on. Theorem D does not settle MAIS-O62's question 4.3, the unrestricted minimum width, and it says nothing about MAIS-O6's Conjecture 4.9, which concerns widths $H\ge 2p-1$.
 
 ### How the bounds compare
 
@@ -65,7 +75,8 @@ Theorem A shrinks the open range by about $p/4$, and Theorem B by about $p/3$. N
 
   Theorem A replaces the first by a bound for connected groups of $h$ pairs ($4h-1$ terms, Section 3.2) and the second by a triangular system along the doubling map (Section 3.3). The lab's December 18 snapshot of the problem missed Owen's comments. It found them on December 21 and audited his width-12 certificate ([E027](lab/homes/phase/experiments/E027-certificate/PROOF.md)). **The method is Owen's first.**
 - **Seinari** ([MAIS #94](https://github.com/Math-for-AI-Safety/MAIS/issues/94), December 21) proved in Lean that $H(p)\ge(3p+3)/2$ for odd $p\ge7$, $H(15)\le27$ (refuting $H=2p-2$) and $H(9)\in\lbrace 15,16 \rbrace$. Their upper bound shares a constant across coprime divisors. Theorem B's upper bound is the same idea for orders 3, 5 and 7 in any odd abelian group. Our Lean proof of it for cyclic $p$ uses their lemmas directly, and supplies the hypothesis `FitsConst 7 11` of their `fits_105_of_fitsConst_seven` from Owen's width-12 fit, so that lemma now holds unconditionally.
-- **Sai Arun Gunuganti**, with GPT-6.3 Astra and Claude Opus 5.6 ([MAIS #102](https://github.com/Math-for-AI-Safety/MAIS/issues/102), December 22), proved in Lean that $H(9)=16$. At $p=9$ Theorem A and the lower bound of Theorem B both give 15, so neither is tight there; the upper bound of Theorem B gives 16. We saw #102 while preparing this release.
+- **Sai Arun Gunuganti**, with GPT-6.3 Astra and Claude Opus 5.6 ([MAIS #102](https://github.com/Math-for-AI-Safety/MAIS/issues/102), December 22), proved in Lean that $H(9)=16$. At $p=9$ Theorem A and the lower bound of Theorem B both give 15, so neither is tight there; the upper bound of Theorem B gives 16. We saw #102 while preparing this release. Four of its lemmas, stated and decided on `ZMod 9` (`OneInput.one_input`, `Fifteen.sq_double`, `Fifteen.sq_far`, `Block.sq_self`), were the templates for two general-$p$ lemmas of Theorem D's Lean proof; nothing is imported from it.
+- **Iris Shi and Jess Hunt-Yates** ([MAIS #21](https://github.com/Math-for-AI-Safety/MAIS/issues/21), MAIS-O6, August 2026) study exact fits whose active units are all single-frequency on both sides. They prove an occupancy lemma: at such a fit, every frequency orbit carries at least three units. Numerically they find such fits at width $2p-2$ only as limits, not exactly, at $p=5$ and $7$, and exact ones at $p=9$; and every width-8 fit they found at $p=5$ is mixed. This agrees with Theorem D, which assumes purity on one side only. We found #21 after the Lean proof was finished.
 - **Lovitz and Petrov** [LP21, Theorem 6] proved that a connected family of product tensors $x_a\otimes y_a$ spans a space of dimension at least $d_1+d_2-1$, where $d_1,d_2$ are the dimensions of the spans of the $x_a$ and of the $y_a$. Our component lemma (Section 3.2) is a special case: see the remark there. We learned this from Codex's review after the Lean proof was finished.
 - Winograd [W77] gives the unconstrained tensor rank $(3p-1)/2$. Gromov [G23] describes the Fourier circuit. Tian [T25] studies quadratic networks on abelian groups with a loss that ignores the output mean, while this problem charges for it.
 
@@ -119,7 +130,7 @@ The upper bound ([E028 §4](lab/homes/phase/experiments/E028-colors/PROOF.md)) r
 These are in the lab's [N01 narrative](lab/homes/phase/narratives/N01-width/NARRATIVE.md) and checked by [lab/proofs/verify.sh](lab/proofs/verify.sh):
 
 - `PhaseAudit.width`: an exact circuit at $p=5$ exists exactly when $n\ge8$. Owen and Claude Opus proved this first. The lab's proof is independent and uses exact algebraic weights ([E002](lab/homes/phase/experiments/E002-eight/PROOF.md), [E005](lab/homes/phase/experiments/E005-minimum/README.md)).
-- `PhaseAudit.pure_width`: single-frequency left tables force width 9 ([E007](lab/homes/phase/experiments/E007-sides/BothSides.lean)).
+- `PhaseAudit.pure_width`: single-frequency left tables force width 9 ([E007](lab/homes/phase/experiments/E007-sides/BothSides.lean)). This is the case $p=5$ of Theorem D, proved separately; `O62Width.Pure.pure_width` is the general statement.
 - `PhaseAudit.sharp`: at least 3 neurons mix both pairs on both inputs, and 3 is attained ([E013](lab/homes/phase/experiments/E013-sharp/Sharp.lean)).
 - Vectors over five elements: a Lean construction of width $1+7q$, $q=(5^r-1)/4$, with $3q$ mixing neurons, in every dimension ([E025](lab/homes/phase/experiments/E025-lift/VectorWitness.lean)). Its optimality ([E024](lab/homes/phase/experiments/E024-vectors/PROOF.md)) is a paper proof.
 
@@ -130,6 +141,7 @@ Each claim, and what checked it:
 | Claim | Evidence | Checked by |
 |---|---|---|
 | Theorem C, $p=5$ | Lean and Mathlib 4.37.1, no `sorry`, standard axioms only | Lean kernel. Replay: `lab/proofs/verify.sh` |
+| **Theorem D**, every odd $p$ | **Lean 4.37.1 and Mathlib `58f6e1a`**, in the main project ([lean/O62Width/Pure/](lean/O62Width/Pure/), plan in [lean/BLUEPRINT-E031.md](lean/BLUEPRINT-E031.md)). Five modules, 2,506 lines, no `sorry`, standard axioms only | **Lean kernel.** Replay: [lean/REPLAY.log](lean/REPLAY.log). Rebuilt again in a separate Codex session, which found the six statements and their axioms unchanged (lab review V074) |
 | Vector construction over $\mathbb F_5$ | Lean | Lean kernel |
 | Owen's width-12 circuit at $p=7$ | exact arithmetic on all 343 equations ([E027](lab/homes/phase/experiments/E027-certificate/PROOF.md)) | lab; Owen's own Lean proof |
 | **Theorem A** | **Lean 4.37.1 and Mathlib `58f6e1a`**, using [Owen's `IsExactFitP`](lean/Owen/README.md) as in #94. The nine local modules total 2,188 lines, with no `sorry` and only the standard axioms | **Lean kernel.** Replay: [lean/REPLAY.log](lean/REPLAY.log); rebuilt from source again in Codex's review. Earlier reads: lab review [V047](lab/homes/phase/reviews/V047.jsonl), independent read [R2](reviews/R2-E021-E028.md) |
@@ -159,10 +171,11 @@ A hit is a numerical solution with residual below $10^{-9}$, not an exact one; t
 - **Formalize Theorem B's lower bound in Lean.** The blueprints are written: [lean/BLUEPRINT-B-E022.md](lean/BLUEPRINT-B-E022.md) for E022 (estimated 1,400–1,600 lines) and [lean/BLUEPRINT-B-assembly.md](lean/BLUEPRINT-B-assembly.md) for the rest, including the special case of the directed Brooks theorem that the argument uses.
 - **Exact values for primes $p\ge11$.** $H(11)\in\lbrace 19,20,21 \rbrace$, or $\lbrace 20,21 \rbrace$ given Theorem B. The best circuits known use $2p-1$ at primes $p\ge 11$. Either a saving circuit exists at some prime, or the lower bound can be pushed to $2p-1$.
 - Groups of three or more pairs are charged nothing. Charging them is the obvious route past $11p/6$.
+- **Mixing at primes $p\ge11$.** By Theorem D, minimum circuits at such a prime must mix frequencies exactly if $H(p)\le 2p-2$.
 
 ## 8. Why it matters for AI safety
 
-The minimum width is where the set of exact solutions stops being empty, so it bounds what [MAIS-O6](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O6.md) and [O63](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O63.md) can ask about the geometry of exact fits. Theorem C is a small, fully checked example for interpretability: at the minimum width, every circuit for addition mod 5 must mix frequencies inside single neurons. An analysis that assumes one frequency per neuron finds none of the optimal circuits. These results concern exact fits. They say nothing about which circuit training selects.
+The minimum width is where the set of exact solutions stops being empty, so it bounds what [MAIS-O6](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O6.md) and [O63](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O63.md) can ask about the geometry of exact fits. Theorem C is a small, fully checked example for interpretability: at the minimum width, every circuit for addition mod 5 must mix frequencies inside single neurons. An analysis that assumes one frequency per neuron finds none of the optimal circuits. Theorem D extends this to every $p$ divisible by 5 or 7: each minimum circuit has mixed neurons on both inputs. These results concern exact fits. They say nothing about which circuit training selects.
 
 ## 9. Provenance
 
@@ -174,16 +187,18 @@ Finally, a fresh Codex session (GPT-6.3 Astra) reviewed the whole package read-o
 
 After that review, Claude Opus 5.5 and one subagent wrote the self-contained proof of Lemma E022 ([lean/BLUEPRINT-B-E022.md](lean/BLUEPRINT-B-E022.md)). Claude checked its pairing case and the four-row obstruction by hand, and a fresh Claude Opus 5.5 subagent refereed the whole proof ([R3](reviews/R3-E022.md)). The Codex review above predates this proof and did not read it.
 
+On December 23 the lab formalized E006's single-frequency bound as Theorem D (lab experiment E031). A Claude Opus 5.5 session wrote the plan ([lean/BLUEPRINT-E031.md](lean/BLUEPRINT-E031.md)) and the Lean statements, which were frozen before proving began. Claude Opus 5.5 subagents wrote the proofs, and the statements were checked unchanged afterwards. A separate Codex session then rebuilt the project in its own sandbox, compared the six statements with the frozen ones, checked their axioms and read the definitions against the network equation ([V074](lab/homes/phase/reviews/V074.jsonl) in the lab's record). It read the definitions without the plan, but with the experiment's registration in view, so it is a second-model check, not a blind one. Its notes set the limits stated after Theorem D.
+
 **Credit line requested:** Lorenzo Vella, with GPT-6.3 Astra (Codex) and Claude Opus 5.5.
 
 ## 10. Reproduce
 
 ```sh
-# Theorem A and Theorem B's upper bound in Lean (Lean and Mathlib 4.37.1, with mais-lean pinned in lean/lake-manifest.json)
+# Theorems A and D and Theorem B's upper bound in Lean (Lean and Mathlib 4.37.1, with mais-lean pinned in lean/lake-manifest.json)
 cd lean
 lake exe cache get               # once: Mathlib's prebuilt files
 ./replay.sh                      # from-scratch build and axiom check; writes REPLAY.log
-lake env lean AxiomsCheck.lean   # print both bounds, fitsConst_seven and their axioms
+lake env lean AxiomsCheck.lean   # print both bounds, fitsConst_seven, Theorem D and their axioms
 cd ..
 
 # Theorem C and the other p=5 results (Lean 4.37.1, Mathlib v4.37.1, pinned in the script)

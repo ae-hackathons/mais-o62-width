@@ -221,6 +221,7 @@ const STATUS=[
    'H(9) = 16: Sai Arun Gunuganti with GPT-6.3 Astra and Claude Opus 5.6, December 22 (MAIS issue #102).',
    'E021, this lab: H(p) ≥ 1 + 4m − ⌊(m+f)/2⌋, about 1.75p, for every odd p ≥ 3, where p = 2m+1 and f = 1 if 3 divides p. Stated with Seinari’s definition of an exact fit (theorem O62Width.width_lower). It meets the known exact values at p = 3, 5 and 7.',
    'At p = 5, this lab: keeping one input side single-frequency forces 9 neurons, and every 8-neuron circuit has at least 3 neurons that mix both frequency pairs on both inputs, with 3 attained.',
+   'E006 and E031, this lab, added December 23: if every active neuron’s left table is single-frequency, then H ≥ 2p − 1 − f, for every odd p (theorem O62Width.Pure.pure_width). So when 5 or 7 divides p (p = 5, 7, 15, 21, 25, 35, …), every minimum circuit mixes frequencies on each input, and the neurons with single-frequency tables on one side cannot be refitted into an exact circuit by themselves.',
    'E028’s upper bound for every odd p, this lab: H(p) ≤ 2p − 1 minus one for each of 3, 5 and 7 dividing p (theorem O62Width.width_upper). It combines Seinari’s Lean constructions for 3 and 5 with Owen and Claude Opus’s Lean width-12 fit at p = 7.',
    'Every result in this group builds with only the standard axioms.']},
   {icon:'paper',label:'Paper proof, not yet in Lean',items:[

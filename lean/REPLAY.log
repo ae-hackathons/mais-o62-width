@@ -1,5 +1,5 @@
 Replay of the O62Width Lean results
-date: 2026-12-22T21:06Z
+date: 2026-12-23T14:31Z
 toolchain: leanprover/lean4:v4.37.1   Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 dependencies (lake-manifest.json):
    MAIS a06426c21b532baa8c0fbd8978fb888a3a1ac759
@@ -25,24 +25,18 @@ line counts:
         29 O62Width/Minor.lean
        165 O62Width/Reduce.lean
        146 O62Width/Upper.lean
-      2334 total
+      1065 O62Width/Pure/Block.lean
+       723 O62Width/Pure/Count.lean
+        37 O62Width/Pure/Defs.lean
+       406 O62Width/Pure/Fourier.lean
+       275 O62Width/Pure/Main.lean
+      4840 total
   Owen (vendored, see Owen/README.md): 2688 lines
 
 lines using sorry/admit/axiom/native_decide in .lean files (docstrings saying "no native_decide" excluded): 0
 
 $ rm -rf .lake/build && lake build O62Width
-✔ [18450/18510] Built O62Width.Defs (10s)
-✔ [18452/18510] Built O62Width.Minor (10s)
-✔ [18454/18510] Built Philos.MAIS.O62Width12Intervals (10s)
-✔ [18456/18510] Built O62Width.Cycles (10s)
-✔ [18458/18510] Built O62Width.ErrorRank (10s)
-✔ [18460/18510] Built Philos.MAIS.O62.EulerJacobi (10s)
-✔ [18462/18510] Built Philos.MAIS.O62LowerBound (10s)
-✔ [18464/18510] Built Philos.MAIS.O62.PackedPoly (13s)
-✔ [18466/18510] Built O62Width.Reduce (2.7s)
-✔ [18468/18510] Built O62Width.Component (3.6s)
-✔ [18470/18510] Built O62Width.Leak (14s)
-⚠ [18472/18510] Built MAIS.O62.Width8Sqrt5 (15s)
+⚠ [18450/18520] Replayed MAIS.O62.Width8Sqrt5
 warning: MAIS/O62/Width8Sqrt5.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: MAIS/O62/Width8Sqrt5.lean:101:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
 
@@ -544,16 +538,8 @@ warning: MAIS/O62/Width8Sqrt5.lean:1093:6: `if_neg` has been deprecated: Use `it
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-⚠ [18473/18510] Ran MAIS.O62.Width8Sqrt5:irArts
-✔ [18474/18510] Built Philos.MAIS.O62Width12Data (4.3s)
-⚠ [18476/18510] Built O62Width.Core (2.9s)
-warning: O62Width/Core.lean:768:57: Variable name `hm` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hm
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [18478/18510] Built MAIS.O62.O62Upper (4.1s)
+⚠ [18451/18520] Ran MAIS.O62.Width8Sqrt5:irArts
+⚠ [18452/18520] Replayed MAIS.O62.O62Upper
 warning: MAIS/O62/O62Upper.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: MAIS/O62/O62Upper.lean:163:10: This simp argument is unused:
   ZMod.natCast_zmod_val
@@ -650,26 +636,55 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: MAIS/O62/O62Upper.lean:830:39: Unused tactic linter: `norm_num` is never executed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [18479/18510] Ran MAIS.O62.O62Upper:irArts
-✔ [18480/18510] Built O62Width.Main (2.5s)
-✔ [18482/18510] Built Philos.MAIS.O62Width12Formula (2.8s)
-✔ [18484/18510] Built Philos.MAIS.O62Width12CheckE (7.2s)
-✔ [18486/18510] Built Philos.MAIS.O62Width12Check0 (9.8s)
-✔ [18488/18510] Built Philos.MAIS.O62Width12Check1 (9.8s)
-✔ [18490/18510] Built Philos.MAIS.O62Width12Check2 (9.8s)
-✔ [18492/18510] Built Philos.MAIS.O62Width12Check3 (9.9s)
-✔ [18494/18510] Built Philos.MAIS.O62Width12Check4 (9.8s)
-✔ [18496/18510] Built Philos.MAIS.O62Width12Check5 (9.8s)
-✔ [18498/18510] Built Philos.MAIS.O62Width12Check6 (9.8s)
-✔ [18500/18510] Built Philos.MAIS.O62Width12Sound (2.2s)
-✔ [18502/18510] Built Philos.MAIS.O62Width12Roots (2.5s)
-✔ [18504/18510] Built Philos.MAIS.O62Width12 (2.3s)
-⚠ [18506/18510] Built O62Width.Upper (2.3s)
-⚠ [18507/18510] Ran O62Width.Upper:irArts
-⚠ [18508/18510] Built O62Width (2.1s)
-⚠ [18509/18510] Ran O62Width:irArts
-Build completed successfully (18510 jobs).
-build seconds: 44
+⚠ [18453/18520] Ran MAIS.O62.O62Upper:irArts
+✔ [18454/18520] Built O62Width.Defs (8.4s)
+✔ [18456/18520] Built O62Width.Minor (8.4s)
+✔ [18458/18520] Built Philos.MAIS.O62Width12Intervals (8.4s)
+✔ [18460/18520] Built O62Width.Cycles (8.6s)
+✔ [18462/18520] Built O62Width.ErrorRank (8.6s)
+✔ [18464/18520] Built Philos.MAIS.O62.EulerJacobi (8.6s)
+✔ [18466/18520] Built Philos.MAIS.O62LowerBound (8.8s)
+✔ [18468/18520] Built Philos.MAIS.O62.PackedPoly (10s)
+✔ [18470/18520] Built O62Width.Component (2.8s)
+✔ [18472/18520] Built O62Width.Reduce (2.3s)
+✔ [18474/18520] Built O62Width.Leak (12s)
+✔ [18476/18520] Built Philos.MAIS.O62Width12Data (3.6s)
+⚠ [18478/18520] Built O62Width.Core (2.4s)
+warning: O62Width/Core.lean:768:57: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [18480/18520] Built O62Width.Main (2.2s)
+✔ [18482/18520] Built Philos.MAIS.O62Width12Formula (2.3s)
+✔ [18484/18520] Built Philos.MAIS.O62Width12CheckE (6.8s)
+✔ [18486/18520] Built Philos.MAIS.O62Width12Check0 (9.2s)
+✔ [18488/18520] Built Philos.MAIS.O62Width12Check1 (9.2s)
+✔ [18490/18520] Built Philos.MAIS.O62Width12Check2 (9.3s)
+✔ [18492/18520] Built Philos.MAIS.O62Width12Check3 (9.3s)
+✔ [18494/18520] Built Philos.MAIS.O62Width12Check4 (9.3s)
+✔ [18496/18520] Built Philos.MAIS.O62Width12Check5 (9.3s)
+✔ [18498/18520] Built Philos.MAIS.O62Width12Check6 (9.3s)
+✔ [18500/18520] Built Philos.MAIS.O62Width12Sound (1.9s)
+✔ [18502/18520] Built Philos.MAIS.O62Width12Roots (2.2s)
+✔ [18504/18520] Built Philos.MAIS.O62Width12 (1.0s)
+⚠ [18506/18520] Built O62Width.Upper (2.0s)
+⚠ [18507/18520] Ran O62Width.Upper:irArts
+⚠ [18508/18520] Built O62Width.Pure.Defs (1.9s)
+⚠ [18509/18520] Ran O62Width.Pure.Defs:irArts
+⚠ [18510/18520] Built O62Width.Pure.Fourier (2.1s)
+⚠ [18511/18520] Ran O62Width.Pure.Fourier:irArts
+⚠ [18512/18520] Built O62Width.Pure.Block (2.4s)
+⚠ [18513/18520] Ran O62Width.Pure.Block:irArts
+⚠ [18514/18520] Built O62Width.Pure.Count (2.3s)
+⚠ [18515/18520] Ran O62Width.Pure.Count:irArts
+⚠ [18516/18520] Built O62Width.Pure.Main (1.0s)
+⚠ [18517/18520] Ran O62Width.Pure.Main:irArts
+⚠ [18518/18520] Built O62Width (1.8s)
+⚠ [18519/18520] Ran O62Width:irArts
+Build completed successfully (18520 jobs).
+build seconds: 49
 
 $ lake env lean AxiomsCheck.lean
 O62Width.width_lower : ∀ (p : ℕ),
@@ -687,3 +702,51 @@ fun p H x y V => ∀ (a b c : ZMod p), ∑ j, V c j * (x j a + y j b) ^ 2 = if a
 'O62Width.width_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'O62Width.width_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'O62Width.fitsConst_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+@O62Width.Pure.pure_width : ∀ {p H : ℕ} [inst : NeZero p],
+  3 ≤ p →
+    Odd p →
+      ∀ {x y : Fin H → ZMod p → ℝ} {V : ZMod p → Fin H → ℝ},
+        MAIS.O62.LowerBound.IsExactFitP p H x y V →
+          (∀ (j : Fin H), O62Width.Pure.Active V j → O62Width.Pure.PureTable p (x j)) →
+            (2 * p - 1 - if 3 ∣ p then 1 else 0) ≤ H
+@O62Width.Pure.mixed_both_sides : ∀ {p H : ℕ} [inst : NeZero p],
+  3 ≤ p →
+    Odd p →
+      5 ∣ p ∨ 7 ∣ p →
+        ∀ {x y : Fin H → ZMod p → ℝ} {V : ZMod p → Fin H → ℝ},
+          MAIS.O62.LowerBound.IsExactFitP p H x y V →
+            H ≤ 2 * p - 1 - O62Width.savings p →
+              (∃ j, O62Width.Pure.Active V j ∧ ¬O62Width.Pure.PureTable p (x j)) ∧
+                ∃ j, O62Width.Pure.Active V j ∧ ¬O62Width.Pure.PureTable p (y j)
+@O62Width.Pure.mixed_of_minimal : ∀ {p H : ℕ} [inst : NeZero p],
+  3 ≤ p →
+    Odd p →
+      5 ∣ p ∨ 7 ∣ p →
+        ∀ {x y : Fin H → ZMod p → ℝ} {V : ZMod p → Fin H → ℝ},
+          MAIS.O62.LowerBound.IsExactFitP p H x y V →
+            (∀ (H' : ℕ) (x' y' : Fin H' → ZMod p → ℝ) (V' : ZMod p → Fin H' → ℝ),
+                MAIS.O62.LowerBound.IsExactFitP p H' x' y' V' → H ≤ H') →
+              (∃ j, O62Width.Pure.Active V j ∧ ¬O62Width.Pure.PureTable p (x j)) ∧
+                ∃ j, O62Width.Pure.Active V j ∧ ¬O62Width.Pure.PureTable p (y j)
+@O62Width.Pure.mixed_indispensable : ∀ {p H : ℕ} [inst : NeZero p],
+  3 ≤ p →
+    Odd p →
+      5 ∣ p ∨ 7 ∣ p →
+        H ≤ 2 * p - 1 - O62Width.savings p →
+          ∀ (x y : Fin H → ZMod p → ℝ),
+            (∀ (W : ZMod p → Fin H → ℝ),
+                (∀ (c : ZMod p) (j : Fin H), ¬O62Width.Pure.PureTable p (x j) → W c j = 0) →
+                  ¬MAIS.O62.LowerBound.IsExactFitP p H x y W) ∧
+              ∀ (W : ZMod p → Fin H → ℝ),
+                (∀ (c : ZMod p) (j : Fin H), ¬O62Width.Pure.PureTable p (y j) → W c j = 0) →
+                  ¬MAIS.O62.LowerBound.IsExactFitP p H x y W
+O62Width.Pure.pure_satisfiable : ∃ H x y V,
+  MAIS.O62.LowerBound.IsExactFitP 5 H x y V ∧
+    ∀ (j : Fin H), O62Width.Pure.PureTable 5 (x j) ∧ O62Width.Pure.PureTable 5 (y j)
+O62Width.Pure.pure_nontrivial : ¬O62Width.Pure.PureTable 5 fun a => if a = 0 then 1 else 0
+'O62Width.Pure.pure_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O62Width.Pure.mixed_both_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O62Width.Pure.mixed_of_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O62Width.Pure.mixed_indispensable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O62Width.Pure.pure_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O62Width.Pure.pure_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
