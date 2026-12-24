@@ -65,4 +65,15 @@ python3 numerics/twopair.py 11 1 3 8 2,6 40 0   # control, one more neuron: expe
 
 The mathematics was produced by AI. A Codex lab (GPT-6.3 Astra), directed by Lorenzo Vella, ran for December 18–21, 2026. Claude Opus 5.5 audited it, ran the numerical test, commissioned the independent reviews, wrote the paper and explainer, formalized Theorem A in Lean with Claude Opus 5.5 subagents, and wrote a self-contained proof of Lemma E022 that a separate subagent refereed. On December 23 the lab, now run by Claude Opus 5.5 with Codex as a second checker, formalized Theorem D; a separate Codex session rebuilt and checked it. No human has refereed the proofs yet.
 
-Credit line: Lorenzo Vella, with GPT-6.3 Astra (Codex) and Claude Opus 5.5. License: CC BY 4.0, matching MAIS.
+Credit line: Lorenzo Vella, with GPT-6.3 Astra (Codex) and Claude Opus 5.5.
+
+## License
+
+Copyright 2026 Lorenzo Vella.
+
+- Our code, meaning the Lean, Python and shell files and the build files, is under [Apache 2.0](LICENSE), the licence of Lean and Mathlib.
+- Everything else (the paper, this README, the explainer site, the reviews, the lab record, data and logs) is under [CC BY 4.0](LICENSES/CC-BY-4.0.txt), matching MAIS.
+- Mitchell Owen's files in [`lean/Owen/`](lean/Owen/README.md) stay under CC BY 4.0, as described there.
+- [`lean/O62Width/Pure/Defs.lean`](lean/O62Width/Pure/Defs.lean) contains a short proof adapted from Seinari's `fit_swap`, under CC BY 4.0 (see the file).
+
+[`REUSE.toml`](REUSE.toml) maps every path to its licence. Until commit `8bd7549` this README put the whole repository under CC BY 4.0, and copies taken from those commits keep that licence.

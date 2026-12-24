@@ -1,0 +1,37 @@
+# Which licence covers which file (REUSE specification 3.2: the last matching annotation wins).
+version = 1
+
+# Prose, data, logs, the lab record and the explainer site: CC BY 4.0.
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Lorenzo Vella"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Our code: Lean, Python, shell and build files.
+[[annotations]]
+path = ["**/*.lean", "**/*.py", "**/*.sh", "**/*.toml", "**/lake-manifest.json", "**/lean-toolchain", "main.py", "Procfile", "requirements.txt", "**/requirements.txt"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Lorenzo Vella"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Contains a short proof copied from Seinari's MAIS.O62.LowerBound.fit_swap (CC BY 4.0, adapted there from Owen).
+[[annotations]]
+path = "lean/O62Width/Pure/Defs.lean"
+precedence = "aggregate"
+SPDX-FileCopyrightText = ["2026 Lorenzo Vella", "2026 Seinari", "2026 Mitchell Owen"]
+SPDX-License-Identifier = "Apache-2.0 AND CC-BY-4.0"
+
+# Mitchell Owen's files, vendored from his MAIS #2 archive: CC BY 4.0 (see lean/Owen/README.md).
+[[annotations]]
+path = "lean/Owen/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Mitchell Owen"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Our note describing Owen's files.
+[[annotations]]
+path = "lean/Owen/README.md"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Lorenzo Vella"
+SPDX-License-Identifier = "CC-BY-4.0"
